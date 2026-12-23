@@ -80,16 +80,16 @@ Call a two-prime term $u=pq<x$ ($p<q$) **$\varphi$-structured**, for an affine m
 
 The constants do not depend on $\varphi$. For the second consequence, apply the theorem to the $2(J+1)$ maps $n+1+j$, $0\le j\le J$, one for each prime. ∎
 
-**The exponent 5/6 is a barrier for this method.** Case (i) is exactly $\sum_{p<\sqrt x}|N_p|$, the average of Stewart's bound over whole intervals, whose best known estimate is $Y^{5/3}/\log Y$ at $Y=\sqrt x$. In case (ii), Lemma A is used near $M\approx Q\approx\sqrt x$, where it is no better than that average. Going below $x^{5/6}$ would need an average bound $\sum_{p<Y}|N_p|\ll Y^{5/3-\delta}$, and correspondingly for $M$ slightly below $Q$.
+**The exponent 5/6 is a barrier for Lemmas S and A** (Theorem T below moves it to $4/5$). Case (i) is exactly $\sum_{p<\sqrt x}|N_p|$, the average of Stewart's bound over whole intervals, whose best known estimate is $Y^{5/3}/\log Y$ at $Y=\sqrt x$. In case (ii), Lemma A is used near $M\approx Q\approx\sqrt x$, where it is no better than that average. Going below $x^{5/6}$ would need an average bound $\sum_{p<Y}|N_p|\ll Y^{5/3-\delta}$, and correspondingly for $M$ slightly below $Q$.
 
 **What it shows.** Every structured mechanism, Wilson's included, is provably $O(x^{5/6})$, while the model predicts about $\sqrt x/\log^2x$ for each. Together with the two remarks below, this splits the two-prime terms below $10^{14}$ ([region_shares.py](region_shares.py), on Rusakiewicz's list):
 
 | witness of $u=pq$ | share at $10^{10}$ | at $10^{12}$ | at $10^{14}$ | proved bound |
 |---|---|---|---|---|
-| structured (fixed fraction of $p-1$ or $q-1$) | 57.7% | 57.0% | 57.3% | $O(x^{5/6})$ |
+| structured (fixed fraction of $p-1$ or $q-1$) | 57.7% | 57.0% | 57.3% | $O(x^{4/5}(\log x)^{1/5})$ (Theorem S′) |
 | small, $n\le p^{2/3}$ | 1.7% | 1.0% | 0.5% | $O(x^{1-\delta})$ for $n\le p^{\theta}$, $\theta<\frac23$ |
 | near $p$, $p-1-n\le p^{1/2}$ | 0.5% | 0.2% | 0.1% | $O(x^{1-\delta})$ for $p-1-n\le p^\theta$, $\theta<\frac12$ |
-| generic, in $(p^{2/3},\,p-p^{1/2})$ | 40.1% | 41.8% | 42.1% | $O(x/\log x)$ only |
+| generic, in $(p^{2/3},\,p-p^{1/2})$ | 40.1% | 41.8% | 42.1% | $O(x/\log x)$ only (constant $0.538$, Theorem T) |
 
 The barrier at $x/\log x$ thus comes only from the generic middle range, where neither prime is determined by $n$, and from terms with $\Omega(u)\ge3$.
 
@@ -104,7 +104,65 @@ The barrier at $x/\log x$ thus comes only from the generic middle range, where n
 
 In each case there are at most $n^{s-2}$ choices of the middle factors. This gives $O_s(x^{1-1/(3s)})$, which is $x^{5/6}$ for $s=2$ and $x^{8/9}$ for $s=3$. The exponent tends to 1 as $s$ grows. Without information on how $W_p=((p-1)!+1)/p$ factors, the divisor count $\binom{p}{v}\approx(x/p)/v!$ cannot be beaten, so these methods give no saving uniform in $s$.
 
+## Triples of solutions: $\sum_{p<Y}|N_p|\ll Y^{8/5}$ unconditionally
+
+Stewart's argument uses *pairs* of consecutive solutions. A pair at gap $h$ makes the smaller one a root of $F_h(X)=(X+1)\cdots(X+h)-1$, and for a single prime the bound $h$ on the number of roots cannot be improved. A *triple* of consecutive solutions is a common root of two such polynomials, so the prime must divide their resultant, which is a fixed nonzero integer. A fixed integer has few prime factors in $(Q,2Q]$, so on average over primes this is much stronger.
+
+**Lemma T (23 December 2026).** For $h,h'\ge1$ let $R_{h,h'}=\mathrm{Res}\big(F_h(X),\,F_{h'}(X+h)\big)$.
+1. $R_{h,h'}\ne0$, and $\log|R_{h,h'}|\le h\big(h'\log(2h+h'+2)+1\big)$.
+2. Let $p$ be prime, $\lambda\not\equiv0\pmod p$, and $I\subseteq[0,p-1]$ a set of $M$ consecutive integers. Then for every $H\ge1$
+$$\#\{n\in I:\ n!\equiv\lambda\pmod p\}\ \le\ 2+\frac{2M}{H+1}+\sum_{h,h'\le H}v_p(R_{h,h'}).$$
+
+*Proof.*
+* *$R_{h,h'}\ne0$.* $F_h$ is irreducible (Lemma I below), and so is its shift $F_{h'}(X+h)$. Two monic irreducible polynomials with a common root are equal. These two are not: for $h\ne h'$ the degrees differ, and $F_h(X+h)=F_h(X)$ is impossible for a non-constant polynomial.
+* *Size.* $F_h$ is monic, so $R_{h,h'}=\prod_\theta F_{h'}(\theta+h)$ over the roots $\theta$ of $F_h$. Every root has $|\theta|<h+2$, since otherwise every factor $|\theta+i|\ge2$. Hence $|F_{h'}(\theta+h)|\le(2h+h'+2)^{h'}+1$, which gives the bound.
+* *Common roots and valuations.* Let $f,g\in\mathbb Z[X]$ be monic. Over $\mathbb F_p$ the Sylvester matrix of $f,g$ has rank $\deg f+\deg g-\deg\gcd(\bar f,\bar g)$. By the Smith normal form over $\mathbb Z$, $p^{\deg\gcd(\bar f,\bar g)}$ divides its determinant $\mathrm{Res}(f,g)$. So $\bar f$ and $\bar g$ have at most $v_p(\mathrm{Res}(f,g))$ common roots in $\mathbb F_p$.
+* *Triples.* Let $n_1<\dots<n_k$ be the solutions in $I$ and $g_i=n_{i+1}-n_i$. If $(g_i,g_{i+1})=(h,h')$, then
+$$(n_i+1)\cdots(n_i+h)\equiv\frac{n_{i+1}!}{n_i!}\equiv1,\qquad(n_i+h+1)\cdots(n_i+h+h')\equiv\frac{n_{i+2}!}{n_{i+1}!}\equiv1,$$
+so $n_i$ is a common root mod $p$ of $F_h(X)$ and $F_{h'}(X+h)$. Distinct $i$ give distinct residues. Hence at most $v_p(R_{h,h'})$ of the $k-2$ consecutive triples have gaps $(h,h')$.
+* *Long gaps.* Since $\sum g_i\le M-1$, fewer than $M/(H+1)$ gaps exceed $H$. Each lies in at most two triples, and every other triple has both gaps $\le H$. ∎
+
+**Theorem T.** For $Q\ge2$ and $1\le M\le2Q$,
+$$\sum_{Q<p\le2Q}\ \max_{\lambda,\,I}\ \#\{n\in I:\ n!\equiv\lambda\pmod p\}\ \ll\ \frac{(MQ)^{4/5}}{(\log Q)^{4/5}}+\frac{Q}{\log Q},$$
+where the maximum is over $\lambda\not\equiv0$ and sets $I$ of $M$ consecutive integers in $[0,p-1]$. In particular
+$$G(Y)=\sum_{p<Y}|N_p|\ \ll\ Y^{8/5}(\log Y)^{-4/5},$$
+against $Y^{5/3}/\log Y$ from Lemma S and $Y^{13/8}\log Y$ from GRH (Theorem G below).
+
+*Proof.* The bound of Lemma T(2) does not depend on $\lambda$ or $I$. Sum it over $p\in(Q,2Q]$, using $\sum_pv_p(R)\log p\le\log|R|$:
+$$\sum_{Q<p\le2Q}\max_{\lambda,I}(\cdots)\ \le\ 2\pi_Q+\frac{2M\pi_Q}{H+1}+\frac1{\log Q}\sum_{h,h'\le H}h\big(h'\log(2h+h'+2)+1\big).$$
+The last sum is at most $\big(H(H+1)/2\big)^2\log(3H+2)+H^2(H+1)$. Take $H=\lceil(MQ/\log Q)^{1/5}\rceil$. Then $\log(3H+2)\ll\log Q$, because $MQ\le2Q^2$, and both main terms are $\ll(MQ)^{4/5}(\log Q)^{-4/5}$. For $G(Y)$ take $I=[0,p-1]$, with $M=2Q$, and sum over dyadic blocks. ∎
+
+For a single prime the bound is useless, because $v_p(R_{h,h'})$ can be as large as $\log|R_{h,h'}|/\log p$. Lemma S stays the best individual bound. The gain comes from the fact that large valuations are rare among the primes of $(Q,2Q]$.
+
+*Checks* ([triple_check.py](triple_check.py), [triple_aggregate.py](triple_aggregate.py), [triple_aggregate.log](triple_aggregate.log)):
+* Exact resultants for all $h,h'\le9$: none vanishes, and all satisfy the size bound (for example $\log|R_{9,9}|=169.1$, against $281.8$).
+* $\deg\gcd\le v_p(R_{h,h'})$ for every prime $p<3000$ and $h,h'\le9$: 75 cases with a common root, 64 of them with equality.
+* On the complete $N_p$, $p<10^7$: the start of every consecutive triple is a common root (20,000 sampled), and the per-prime inequality holds with $H\le9$ for every prime.
+* Consecutive triples with both gaps $\le20$ are almost absent from the data: 3 in all blocks $(Q,2Q]$ with $2^{10}\le Q\le2^{22}$, against proved bounds of $11{,}000$ to $24{,}000$ per block.
+
+**Consequences.**
+* *Rusakiewicz's constant, unconditionally.* His Remark 2.3.1 needs only $G(Y)\le CY^{1+\theta}$. With $\theta=3/5$,
+$$A(x)\ \le\ (0.537960\ldots+o(1))\,\frac{x}{\log x},$$
+against $0.592551$ from Stewart's bound and $0.558517$ from GRH ([c_theta.py](c_theta.py); terms $0.470004$, $0.063784$, $0.004023$, $0.000146$). The semiprimes $pq$ now enter only for $p\ge x^{5/13}$ instead of $x^{3/8}$.
+* *Almost all primes.* For all but $O(Q^{1-\varepsilon})$ primes $p\in(Q,2Q]$, every $\lambda\not\equiv0$ is taken by $n!$, $n<p$, at most $p^{3/5+\varepsilon}$ times.
+* *Structured witnesses (Theorem S′).* Use Theorem T in place of Lemmas S and A in the proof of Theorem S.
+  * Case (i) is $G(\sqrt x)\ll x^{4/5}(\log x)^{-4/5}$.
+  * In case (ii), the blocks $Q<\sqrt x$ give $\ll Q^{8/5}(\log Q)^{-4/5}$ each.
+  * The blocks $\sqrt x\le Q\le x^{4/5}$ give $\ll x^{4/5}(\log x)^{-4/5}+Q/\log Q$ each, with $M=x/Q$.
+  * The blocks $Q>x^{4/5}$ give at most $\frac34(x/Q)^2$ each, counting from $n$.
+
+  So the $\varphi$-structured two-prime terms number $O(x^{4/5}(\log x)^{1/5})$, uniformly in $\varphi$, and those with $r-1-n\le J$ number $O(Jx^{4/5}(\log x)^{1/5})$. The exponent $4/5$ is half of $8/5$, as before.
+* *Against Lemma A.* For $M<Q$, Theorem T beats Lemma A when $M>Q^{2/3}$. Lemma A stays better on shorter intervals, because it uses the size of $F_h(n)$ for small $n$. So the remark on small witnesses is unchanged.
+
+**Limits of the method.** The loss is in the step $\sum_pv_p(R)\log p\le\log|R|$, which allows every resultant to have all its prime factors in $(Q,2Q]$. A typical integer has about $\log2/\log Q$ prime factors there.
+* With $r\ge4$ consecutive solutions there are $H^{r-1}$ gap patterns, and one resultant still costs $\asymp H^2$ per pattern. The exponents get worse than $3/5$, so triples are the best case.
+* If the resultants $R_{h,h'}$ had, on average over $h,h'\le H$, a bounded number of prime factors in $(Q,2Q]$, the same argument would give $G(Y)\ll Y^{4/3+o(1)}$. We see no way to prove this.
+
+The generic two-prime terms keep the order $x/\log x$. Only the constant improves.
+
 ## Under GRH: the average of Stewart's bound improves to $Y^{13/8}$
+
+> **Superseded by Theorem T.** The unconditional bound $Y^{8/5}$ above is better than this conditional $Y^{13/8}$, and so are its consequences ($0.537960$ against $0.558517$; $x^{4/5}$ against $x^{9/11}$). The section is kept because Lemma I is used in Lemma T.
 
 Both the $x/\log x$ barrier (through Rusakiewicz's constant) and the exponent $5/6$ of Theorem S come from the single estimate $G(Y)=\sum_{p<Y}|N_p|\ll Y^{5/3}$. Its source is Stewart's gap argument: a gap $h$ between consecutive solutions mod $q$ makes the smaller one a root of
 $$F_h(X)=(X+1)(X+2)\cdots(X+h)-1,$$
@@ -158,7 +216,7 @@ In particular, if such an $E$ exists for every $\theta>0$, then $A(x)=o(x/\log x
 
 Adding up, $\limsup_{x\to\infty}A(x)L/x\le\sum_{s\le s_0}I_s(1/(s+\theta))+\eta(s_0)$ for every $s_0$. ∎
 
-The point of the proposition is the shape of the missing input. It is enough to show that $g(p)\le p^{\theta}$ outside a sparse set of primes, rather than to control the average $G(Y)$. Stewart's bound does not give this. Markov's inequality applied to $G(Y)\le3Y^{5/3}$ bounds the exceptional set by $3Y^{5/3-\theta}$, which is $o(Y/\log Y)$ only when $\theta>2/3$. The model predicts $g(p)\le3$ for about 84% of primes, and $g(p)\le\log p$ outside a set of density zero.
+The point of the proposition is the shape of the missing input. It is enough to show that $g(p)\le p^{\theta}$ outside a sparse set of primes, rather than to control the average $G(Y)$. Stewart's bound does not give this. Markov's inequality applied to $G(Y)\le3Y^{5/3}$ bounds the exceptional set by $3Y^{5/3-\theta}$, which is $o(Y/\log Y)$ only when $\theta>2/3$. Theorem T gives it for every $\theta>3/5$, although its average bound already suffices for Remark 2.3.1. The model predicts $g(p)\le3$ for about 84% of primes, and $g(p)\le\log p$ outside a set of density zero.
 
 [Ru26] J. Rusakiewicz, github.com/AshSparkSoftware/erdos-1073, `proof.md` (21 Dec 2026).
 
