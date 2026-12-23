@@ -1,0 +1,549 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Fp}{\mathbb{F}_p}
+\newcommand{\QM}{\mathcal{Q}_M}
+
+\begin{document}
+
+\title[Composite divisors of $n!+1$]{Composite divisors of $n!+1$: an average form of Stewart's bound, criteria for a negative answer, and a random model for Erd\H{o}s Problem 1073}
+
+\author{Mateo Cebri\'an Fraile}
+\date{23 December 2026}
+
+\begin{abstract}
+Let $A(x)$ be the number of composite $u<x$ that divide $n!+1$ for some $n$. Erd\H{o}s asked whether $A(x)\le x^{o(1)}$. We do not settle the question; this paper collects what we can prove and what we can measure about it.
+
+On the side of upper bounds we show, without any hypothesis, that $\sum_{p<Y}\#\{n<p:\ n!\equiv-1\pmod p\}\ll Y^{8/5}(\log Y)^{-4/5}$, against $Y^{5/3}$ from Stewart's lemma. The proof bounds triples of consecutive solutions of $n!\equiv\lambda\pmod p$ by resultants of fixed polynomials, on average over primes. Combined with a reduction of Rusakiewicz, this gives $A(x)\le(0.537960\ldots+o(1))\,x/\log x$. It also gives the bound $O(x^{4/5}(\log x)^{1/5})$ for every family of two-prime terms whose witness determines one of the primes, and statements about $n!\bmod p$ for almost all primes $p$.
+
+On the side of a negative answer we give two criteria: the answer is no as soon as $(p-1)!\equiv-1\pmod q$ for $y^{c}$ pairs of primes $p\le y<q\le y^{K}$, or as soon as $n!+1$ has on average slightly more than one prime factor below $n^K$. We also exhibit a family in which both congruences are forced by structure, which reduces a negative answer to the Bateman--Horn conjecture for two quadratics plus a condition at a single prime.
+
+Finally we study a random model that keeps Wilson's theorem, the reflection formula and Mordell's theorem. In it $A(x)\sim(16+2\sqrt2)\sqrt x/(\log x)^2$ almost surely, with mean $(16+2\sqrt2)\frac{\sqrt x}{L^2}\bigl(1+\frac4L+\frac{31.66}{L^2}+\cdots\bigr)$, $L=\log x$. Using the complete sets $\{n<p:\ n!\equiv-1\}$ for all primes $p\le10^7$, we test every ingredient of the model on the known terms up to $10^{14}$. All agree with the model; the largest deviation is $1.5$ of its standard deviations. We also state predictions for $10^{15}$ and $10^{16}$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+For $x\ge1$ let
+\[
+A(x)=\#\{u<x:\ u\text{ composite},\ u\mid n!+1\text{ for some }n\ge0\}.
+\]
+The sequence of such $u$ is OEIS A256519: $25, 121, 169, 437, 551,\dots$ Hardy and Subbarao \cite{HaSu02} raised the question, and Erd\H{o}s asked whether $A(x)\le x^{o(1)}$ (Problem 1073 in Bloom's collection \cite{Bloom}). Write $N_p=\{1\le n<p:\ n!\equiv-1\pmod p\}$ for a prime $p$, $g(p)=|N_p|$, and $G(Y)=\sum_{p<Y}g(p)$.
+
+\subsection*{Prior work}
+The following was known before this paper, as far as we are aware.
+\begin{itemize}[leftmargin=*]
+\item Elementary bounds $\log x/(\log\log x)^2\ll A(x)\ll x/\log\log x$, and certified values up to $2\cdot10^8$ \cite{EPAD}.
+\item B.~Jain \cite{Ja26}: $A(x)\ll x/\sqrt{\log x\log\log x}$, the complete list of the $29{,}985$ composite $u<10^{12}$, and the conjecture $A(x)\sim(16+2\sqrt2)\sqrt x/(\log x)^2$.
+\item J.~Rusakiewicz \cite{Ru26}: $A(x)\le(0.592551\ldots+o(1))\,x/\log x$, the complete list up to $10^{14}$ ($A(10^{14})=211{,}588$), and the observation that the model of Beeren, Harvey and Trudgian \cite{BHT} for $n!\equiv+1$ transfers to $g(p)$.
+\item Stewart \cite{St04}: an interval of length $N$ contains $\ll N^{2/3}$ solutions of $n!\equiv\lambda\pmod p$; hence $g(p)\ll p^{2/3}$ and $G(Y)\ll Y^{5/3}/\log Y$. See also Garaev, Luca and Shparlinski \cite{GLS}.
+\end{itemize}
+The present paper was written independently of \cite{Ja26} at first. Our upper bound of the same order as Jain's, our list up to $10^{12}$, and our form of the conjectured constant coincide with his and are not claimed here. Our list agrees term by term with those of \cite{Ja26,Ru26}.
+
+\subsection*{Results}
+\begin{enumerate}[leftmargin=*,label=(\roman*)]
+\item \emph{An average form of Stewart's bound} (Theorem~\ref{thm:T}). For $1\le M\le2Q$,
+\[
+\sum_{Q<p\le2Q}\ \max_{\lambda,I}\#\{n\in I:\ n!\equiv\lambda\pmod p\}\ll\frac{(MQ)^{4/5}}{(\log Q)^{4/5}}+\frac{Q}{\log Q},
+\]
+the maximum being over $\lambda\not\equiv0$ and intervals $I\subseteq[0,p-1]$ of length $M$. In particular $G(Y)\ll Y^{8/5}(\log Y)^{-4/5}$.
+\item \emph{Consequences for $A(x)$} (Section~\ref{sec:upper}). First, $A(x)\le(0.537960\ldots+o(1))\,x/\log x$. Second, the two-prime terms whose witness determines one of the primes by a fixed affine map number $O\bigl(x^{4/5}(\log x)^{1/5}\bigr)$. Third, for almost all $p$, no value of $n!\bmod p$ is taken more than twice on any interval of length $p^{1/4-\delta}$.
+\item \emph{Criteria for a negative answer} (Section~\ref{sec:criteria}). A power of $y$ many ``Wilson coincidences'' suffice, and so does a slight excess of small prime factors of $n!+1$ on average. We also prove lemmas on factorials at the indices $\frac{p-1}4$, $\frac{p-1}3$ and $\frac{3(p-1)}8$, and give a doubly forced family of terms.
+\item \emph{A random model} (Section~\ref{sec:model}), with an almost-sure asymptotic, its second-order term, and the variance structure of the counts.
+\item \emph{Numerical evidence} (Section~\ref{sec:numerics}): the complete sets $N_p$ for $p\le10^7$, out-of-sample tests up to $10^{14}$, and predictions for $10^{15}$ and $10^{16}$.
+\end{enumerate}
+
+Code and data are in the repository \cite{Repo}; every number below is reproduced by a script there.
+
+\section{Elementary facts}
+
+\begin{lemma}\label{lem:witness}
+If $u>1$ divides $n!+1$, every prime factor of $u$ exceeds $n$. If $u$ is composite, then $n<P^-(u)\le\sqrt u$ and $u\le n!+1$.
+\end{lemma}
+\begin{proof}
+A prime $r\le n$ divides $n!$. The rest is immediate.
+\end{proof}
+So $u$ is counted exactly when it is composite and $n!\equiv-1\pmod u$ for some $n<P^-(u)$; such $n$ are its \emph{witnesses}.
+
+\begin{lemma}[reflection]\label{lem:reflection}
+For a prime $p$ and $0\le n\le p-1$, $n!\,(p-1-n)!\equiv(-1)^{n+1}\pmod p$.
+\end{lemma}
+\begin{proof}
+$(p-1)!=n!\prod_{j=1}^{p-1-n}(p-j)\equiv(-1)^{p-1-n}n!\,(p-1-n)!$, and $(p-1)!\equiv-1$.
+\end{proof}
+Hence $\{1,\dots,p-2\}$ splits into orbits $\{n,p-1-n\}$. For odd $n$, $n\in N_p$ if and only if $p-1-n\in N_p$; for even $n$, $n\in N_p$ if and only if $(p-1-n)!\equiv1$. Always $p-1\in N_p$ (Wilson). The middle index satisfies $((p-1)/2)!^2\equiv(-1)^{(p+1)/2}$, so it is never in $N_p$ for $p\equiv1\pmod4$; for $p\equiv3\pmod4$, $p>3$, Mordell \cite{Mo61} showed $((p-1)/2)!\equiv(-1)^{(h(-p)+1)/2}$, where $h(-p)$ is the class number of $\mathbb{Q}(\sqrt{-p})$.
+
+\begin{lemma}\label{lem:wilsonpairs}
+For primes $5\le p<q$, the following are equivalent: $q\mid(p-1)!+1$; $p-1\in N_q$; $q\mid(q-p)!-1$; $(p-1)!\equiv-1\pmod{pq}$. In that case $pq$ is counted by $A$. Moreover, for every prime $p\ge5$ the number $p\cdot P^-\bigl(\frac{(p-1)!+1}{p}\bigr)$ is counted, and these numbers are distinct.
+\end{lemma}
+\begin{proof}
+The first equivalences follow from Lemma~\ref{lem:reflection} and Wilson's theorem. For the last claim, all prime factors of $(p-1)!+1$ are $\ge p$ by Lemma~\ref{lem:witness}, and the least prime factor of $p\cdot P^-(\cdot)$ is $p$.
+\end{proof}
+
+\section{Factorials modulo almost all primes}\label{sec:T}
+
+Let $F_h(X)=(X+1)(X+2)\cdots(X+h)-1$. Stewart's argument rests on the following observation: if $n<m$ are consecutive solutions of $n!\equiv\lambda\not\equiv0\pmod p$ at gap $h=m-n$, then $(n+1)\cdots(n+h)\equiv1$, so $n$ is a root of $F_h$ modulo $p$. For one prime, the bound $h$ on the number of roots cannot be improved. We use \emph{triples} of consecutive solutions instead: a triple is a common root of two such polynomials, so $p$ divides their resultant, which is a fixed nonzero integer. A fixed integer has few prime factors in $(Q,2Q]$, and on average over primes this is much stronger.
+
+\begin{lemma}[Schur]\label{lem:schur}
+$F_h$ is irreducible over $\mathbb{Q}$ for every $h\ge1$.
+\end{lemma}
+\begin{proof}
+This is the classical irreducibility of $\prod_{i=1}^h(X-a_i)-1$ for distinct integers $a_i$. If $F_h=gk$ with $g,k\in\mathbb{Z}[X]$ monic of positive degree, then $g(-i)k(-i)=F_h(-i)=-1$, so $g(-i)=-k(-i)=\pm1$ for $1\le i\le h$. Then $g+k$ has degree $<h$ and $h$ roots, so $k=-g$, which contradicts both being monic.
+\end{proof}
+
+\begin{lemma}\label{lem:T}
+For $h,h'\ge1$ let $R_{h,h'}=\Res\bigl(F_h(X),F_{h'}(X+h)\bigr)$.
+\begin{enumerate}[label=(\arabic*)]
+\item $R_{h,h'}\ne0$, and $\log|R_{h,h'}|\le h\bigl(h'\log(2h+h'+2)+1\bigr)$.
+\item Let $p$ be prime, $\lambda\not\equiv0\pmod p$, and $I\subseteq[0,p-1]$ a set of $M$ consecutive integers. Then for every $H\ge1$,
+\[
+\#\{n\in I:\ n!\equiv\lambda\pmod p\}\le2+\frac{2M}{H+1}+\sum_{h,h'\le H}v_p(R_{h,h'}).
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) By Lemma~\ref{lem:schur}, $F_h(X)$ and $F_{h'}(X+h)$ are monic and irreducible. If they had a common root they would be equal. They are not: for $h\ne h'$ the degrees differ, and for $h=h'$ the polynomials $F_h(X)+1$ and $F_h(X+h)+1$ have the different root sets $\{-1,\dots,-h\}$ and $\{-h-1,\dots,-2h\}$. Since $F_h$ is monic, $R_{h,h'}=\prod_\theta F_{h'}(\theta+h)$ over the roots $\theta$ of $F_h$. Every root satisfies $|\theta|<h+2$, for otherwise each factor $|\theta+i|$ would be at least $2$. Hence $|F_{h'}(\theta+h)|\le(2h+h'+2)^{h'}+1$, and the bound follows.
+
+(2) First, for monic $f,g\in\mathbb{Z}[X]$ the reductions $\bar f,\bar g$ have at most $v_p(\Res(f,g))$ common roots in $\Fp$. Indeed, over $\Fp$ the Sylvester matrix has rank $\deg f+\deg g-\deg\gcd(\bar f,\bar g)$, and by the Smith normal form over $\mathbb{Z}$ the power $p^{\deg\gcd(\bar f,\bar g)}$ divides its determinant.
+
+Let $n_1<\dots<n_k$ be the solutions in $I$ and $g_i=n_{i+1}-n_i$. If $(g_i,g_{i+1})=(h,h')$, then $(n_i+1)\cdots(n_i+h)\equiv n_{i+1}!/n_i!\equiv1$ and $(n_i+h+1)\cdots(n_i+h+h')\equiv n_{i+2}!/n_{i+1}!\equiv1$. So $n_i$ is a common root of $F_h(X)$ and $F_{h'}(X+h)$ modulo $p$. Distinct $i$ give distinct residues, so at most $v_p(R_{h,h'})$ of the $k-2$ consecutive triples have gaps $(h,h')$. Since $\sum g_i\le M-1$, fewer than $M/(H+1)$ gaps exceed $H$. Each of them lies in at most two triples, and every other triple has both gaps $\le H$.
+\end{proof}
+
+\begin{theorem}\label{thm:T}
+For $Q\ge2$ and $1\le M\le2Q$,
+\[
+\sum_{Q<p\le2Q}\ \max_{\lambda,I}\ \#\{n\in I:\ n!\equiv\lambda\pmod p\}\ \ll\ \frac{(MQ)^{4/5}}{(\log Q)^{4/5}}+\frac{Q}{\log Q},
+\]
+where the maximum is over $\lambda\not\equiv0$ and sets $I$ of $M$ consecutive integers in $[0,p-1]$. In particular $G(Y)\ll Y^{8/5}(\log Y)^{-4/5}$.
+\end{theorem}
+
+\begin{proof}
+The bound of Lemma~\ref{lem:T}(2) does not depend on $\lambda$ or $I$. Sum it over $p\in(Q,2Q]$, and use $\sum_{p>Q}v_p(R)\le\log|R|/\log Q$. With $\pi_Q=\pi(2Q)-\pi(Q)$ the left side is at most
+\begin{align*}
+&2\pi_Q+\frac{2M\pi_Q}{H+1}+\frac{1}{\log Q}\sum_{h,h'\le H}h\bigl(h'\log(2h+h'+2)+1\bigr)\\
+&\qquad\le2\pi_Q+\frac{2M\pi_Q}{H+1}+\frac{H^2(H+1)^2\log(3H+2)+4H^3}{4\log Q}.
+\end{align*}
+Take $H=\lceil(MQ/\log Q)^{1/5}\rceil$. Since $MQ\le2Q^2$, $\log(3H+2)\ll\log Q$, and both main terms are $\ll(MQ)^{4/5}(\log Q)^{-4/5}$. For $G(Y)$ take $I=[0,p-1]$, $\lambda=-1$, $M=2Q$, and sum over dyadic blocks.
+\end{proof}
+
+For a single prime the bound is useless, since $v_p(R_{h,h'})$ can be as large as $\log|R_{h,h'}|/\log p$; Stewart's bound remains the best individual one. The gain comes from the rarity of large valuations among the primes of $(Q,2Q]$. The same device gives statements for almost all primes.
+
+\begin{corollary}\label{cor:almostall}
+Let $Q$ be large.
+\begin{enumerate}[label=(\alph*)]
+\item Let $\delta>0$. For all but $O(Q^{1-4\delta})$ primes $p\in(Q,2Q]$: for every interval $I$ of length at most $Q^{1/4-\delta}$ and every $\lambda\not\equiv0$, at most two $n\in I$ satisfy $n!\equiv\lambda\pmod p$.
+\item Let $\varepsilon>0$. For all but $O(Q^{1-\varepsilon}\log Q)$ primes $p\in(Q,2Q]$, every interval of length $N\in[Q^{1/4},2Q]$ contains at most $N^{4/5}Q^{-1/5+\varepsilon}$ solutions of $n!\equiv\lambda$ for each $\lambda\not\equiv0$, and at least $(NQ)^{1/5}Q^{-\varepsilon}$ distinct values of $n!\bmod p$. In particular every $\lambda\not\equiv0$ is taken by $n!$, $n<p$, at most $p^{3/5+2\varepsilon}$ times.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(a) Let $N_0=\lfloor Q^{1/4-\delta}\rfloor$ and call $p$ exceptional if it divides some $R_{h,h'}$ with $h+h'\le N_0-1$. Their number in $(Q,2Q]$ is at most $\sum_{h+h'<N_0}\log|R_{h,h'}|/\log Q\le N_0^4$ for large $Q$. If $p$ is not exceptional and $n_1<n_2<n_3$ in an interval of length $\le N_0$ have equal factorials modulo $p$, then $n_1$ is a common root of $F_{n_2-n_1}(X)$ and $F_{n_3-n_2}(X+n_2-n_1)$ modulo $p$, so $p\mid R_{n_2-n_1,n_3-n_2}$, a contradiction.
+
+(b) For $N\ge Q^{1/4}$ Theorem~\ref{thm:T} gives $\sum_{Q<p\le2Q}\max_{\lambda,|I|=N}\#\{\cdots\}\ll(NQ)^{4/5}$. By Markov's inequality all but $O(Q^{1-\varepsilon})$ primes have maximum at most $N^{4/5}Q^{-1/5+\varepsilon}$. Apply this to $N=2^j$ for the $O(\log Q)$ relevant $j$; an interval of length $N$ lies in one of length at most $2N$. The number of distinct values is at least $N$ divided by the maximal multiplicity.
+\end{proof}
+
+\begin{remark}[Limits of the method]\label{rem:limits}
+The loss is in the step $\sum_pv_p(R)\log p\le\log|R|$, which allows every resultant to have all its prime factors in $(Q,2Q]$; a typical integer has about $\log2/\log Q$ of them there. If $\sum_{Q<p\le2Q}\sum_{h,h'\le H}\#\{\text{common roots of }F_h(X),F_{h'}(X+h)\bmod p\}\ll H^aQ^{o(1)}$, the argument gives $G(Y)\ll Y^{1+\theta+o(1)}$ with $\theta=(a-1)/(a+1)$; Lemma~\ref{lem:T} gives $a=4$. A random model predicts $a=2$, and the data agree: the number of $n<p$ with $n!\equiv(n+h)!\equiv(n+h+h')!\pmod p$, $h,h'\le64$, summed over $p\in(Q,2Q]$, is $316$, $289$, $262$ for $Q=2^{12},2^{14},2^{16}$, against the predictions $309$, $269$, $238$. Using four or more consecutive solutions makes the exponent worse.
+\end{remark}
+
+\section{Upper bounds for $A(x)$}\label{sec:upper}
+
+\subsection{The constant}
+Rusakiewicz \cite[Theorem~1 and Remark~2.3.1]{Ru26} proved the following reduction. For $s\ge2$ and $0<\alpha<1/s$ let $I_2(\alpha)=\log\frac{1-\alpha}{\alpha}$ and
+\[
+I_s(\alpha)=\int_{\alpha/(1-\alpha)}^{1/(s-1)}I_{s-1}(\beta)\,\frac{d\beta}{\beta},
+\]
+so that $I_s(\alpha)\,x/\log x$ is asymptotically the number of $u<x$ with exactly $s$ prime factors, all at least $x^{\alpha}$.
+
+\begin{theorem}[Rusakiewicz]\label{thm:Ru}
+If $G(Y)\ll Y^{1+\theta}$ for some $0<\theta\le2/3$, then $A(x)\le(c(\theta)+o(1))\,x/\log x$ with $c(\theta)=\sum_{s\ge2}I_s\bigl(1/(s+\theta)\bigr)$.
+\end{theorem}
+
+The idea is as follows. A composite $u$ with $\Omega(u)=s$, least prime factor $p$ and witness $n\in N_p$ is determined by $p$, $n$ and a multiset of $s-1$ primes dividing $n!+1$, of which there are at most $n-1<p$. So the $u$ with $P^-(u)<Y$ number at most $\sum_{p<Y}g(p)\binom{p+s-4}{s-1}\ll Y^{s-1}G(Y)$. Choosing $Y_s=x^{1/(s+\theta)-o(1)}$ makes this $o(x/\log x)$, and the $u$ without prime factors below $Y_s$ are counted by $I_s$. Stewart's bound ($\theta=2/3$) gives $c(2/3)=0.592551\ldots$
+
+\begin{corollary}\label{cor:constant}
+$A(x)\le(0.537960\ldots+o(1))\,x/\log x$.
+\end{corollary}
+\begin{proof}
+Theorem~\ref{thm:T} gives $\theta=3/5$. The terms of $c(3/5)$ are $0.470004$ ($=\log\frac85$), $0.063784$, $0.004023$, $0.000146$, and the rest is below $10^{-5}$. We computed them by two different quadratures (a log-grid trapezoid rule and Gauss--Legendre at each level of the recursion), which agree to six digits; the same code reproduces Rusakiewicz's $0.592551$.
+\end{proof}
+
+The semiprimes $pq$ now enter only for $p\ge x^{5/13}$ instead of $x^{3/8}$. An average bound is not even needed: an almost-all bound suffices.
+
+\begin{proposition}\label{prop:almostall}
+Let $0<\theta\le2/3$, and suppose that $g(p)\le Cp^\theta$ for all primes $p$ outside a set $E$ with $\#(E\cap(Y,2Y])=o(Y/\log Y)$. Then $A(x)\le(c(\theta)+o(1))\,x/\log x$. In particular, if such sets exist for every $\theta>0$, then $A(x)=o(x/\log x)$.
+\end{proposition}
+\begin{proof}[Sketch]
+Follow the proof of \cite[Theorem~1]{Ru26}, splitting the counted $u$ according to whether $P^-(u)\in E$. For $P^-(u)\notin E$ the counting lemma with $g(p)\le Cp^\theta$ gives thresholds $Y_s=x^{1/(s+\theta)-o(1)}$. For $P^-(u)\in E$ below the thresholds of \cite{Ru26}, Stewart's bound suffices. For $P^-(u)\in E$ above them, the count is $\ll(x/\log x)\sum_{p\in E,\,p\ge x^{c}}1/p$; each dyadic block contributes $o(1/\log Y)$ to this sum and there are $O(\log x)$ blocks, so it is $o(x/\log x)$. Terms with many prime factors are handled as in \cite{Ru26}.
+\end{proof}
+
+By Corollary~\ref{cor:almostall}(b) the hypothesis holds for every $\theta>3/5$. With $a=2$ in Remark~\ref{rem:limits} one would obtain $\theta=1/3$ and the constant $c(1/3)=0.311180$.
+
+\subsection{Structured witnesses}
+Call a two-prime term $u=pq<x$ ($p<q$) \emph{$\varphi$-structured}, for an affine map $\varphi(n)=(an+b)/c$ with integers $a,c\ge1$, if some witness $n$ of $u$ has $\varphi(n)\in\{p,q\}$. Examples are Wilson's $n=p-1$, Mordell's $n=\frac{p-1}2$ and $n=\frac{q-1}2$, the third and sixth indices of Section~\ref{sec:forced}, and $n=r-1-j$ for fixed $j$ and $r\in\{p,q\}$.
+
+\begin{theorem}\label{thm:S}
+There are $O\bigl(x^{4/5}(\log x)^{1/5}\bigr)$ $\varphi$-structured two-prime terms below $x$, uniformly in $\varphi$. For $J\ge1$, there are $O\bigl(Jx^{4/5}(\log x)^{1/5}\bigr)$ two-prime terms with a witness $n$ such that $r-1-n\le J$ for some $r\in\{p,q\}$.
+\end{theorem}
+
+\begin{proof}
+If $\varphi(n)=q$, the term is determined by the pair $(p,n)$ with $p<\sqrt x$ and $n\in N_p$; there are $G(\sqrt x)\ll x^{4/5}(\log x)^{-4/5}$ such pairs. If $\varphi(n)=p$, the term is determined by the pair $(n,q)$ with $q\mid n!+1$, and $n<p<\min(q,x/q)$. Group the primes $q$ into dyadic blocks $(Q,2Q]$. For $Q<\sqrt x$, Theorem~\ref{thm:T} with $M=2Q$ gives $\ll Q^{8/5}(\log Q)^{-4/5}$ per block. For $\sqrt x\le Q\le x^{4/5}$, Theorem~\ref{thm:T} with $M=x/Q$ gives $\ll x^{4/5}(\log x)^{-4/5}+Q/\log Q$ per block. For $Q>x^{4/5}$ count from $n<x/Q$: each $n$ gives at most $\log(n!+1)/\log Q\le\frac32n$ primes $q$, so at most $\frac34(x/Q)^2$ per block. The second statement follows by applying the first to the $2(J+1)$ maps $n\mapsto n+1+j$.
+\end{proof}
+
+The model predicts about $\sqrt x/(\log x)^2$ terms of each structured type. In the complete list below $10^{14}$, structured witnesses (a fixed fraction of $p-1$ or $q-1$) account for $57.3\%$ of the two-prime terms. Witnesses $n\le p^{2/3}$ account for $0.5\%$, and witnesses with $p-1-n\le p^{1/2}$ for $0.1\%$; both families also admit a power saving, by an averaged form of Stewart's lemma for short intervals \cite{Repo}. The remaining $42.1\%$, with generic witnesses in $(p^{2/3},p-p^{1/2})$, are the only two-prime terms for which no bound better than $x/\log x$ is known. Together with the terms with three or more prime factors, they are what keeps the bound at order $x/\log x$.
+
+\section{Criteria for a negative answer}\label{sec:criteria}
+
+\subsection{Two criteria}
+\begin{hypothesis}[W($K,c$)]
+There are infinitely many $y$ with $\#\{(p,q):\ p\le y<q\le y^K\text{ primes},\ (p-1)!\equiv-1\pmod q\}\ge y^c$.
+\end{hypothesis}
+
+\begin{theorem}\label{thm:W}
+If W($K,c$) holds for some $K>1$ and $c>0$, then $A(x)\ge\frac12x^{c/(K+1)}$ for infinitely many $x$. In particular the answer to Erd\H{o}s's question is negative.
+\end{theorem}
+\begin{proof}
+Each pair has $p\ge5$ and $pq\le y^{K+1}$, and gives a distinct counted $u=pq$ by Lemma~\ref{lem:wilsonpairs}.
+\end{proof}
+
+In the random model of Section~\ref{sec:model} the number of such pairs is about $\pi(y)\log K$, so W($K,c$) asks for a fraction $y^{c-1}\log y$ of the expected count. By Lemma~\ref{lem:wilsonpairs}, it is equivalent to ask that at least $y^c$ of the even solutions $n<y$ of $n!\equiv-1\pmod q$, $y<q\le y^K$, have $n+1$ prime. A second criterion does not involve primality. Let $I(N,Q)=\sum_{q\le Q}\#(N_q\cap[1,N])$.
+
+\begin{theorem}\label{thm:F}
+If $I(N,N^K)\ge N+N^{2/3+\delta}$ for infinitely many $N$, for some $K>1$ and $\delta>0$, then $A(x)\ge x^{\delta/(2K)+o(1)}$ for infinitely many $x$.
+\end{theorem}
+\begin{proof}
+Let $n\le N$ have $k_n$ prime factors $q_1<\dots<q_{k_n}\le N^K$. The products $q_1q_j$, $2\le j\le k_n$, are $k_n-1$ distinct composite divisors of $n!+1$ below $N^{2K}$. This gives at least $\sum_n(k_n-1)_+\ge I(N,N^K)-N$ pairs $(n,u)$. A fixed $u=qq'$ occurs for at most $\#\{n\le N:\ q\mid n!+1\}\ll N^{2/3}$ values of $n$, by Stewart's lemma applied to $[1,\min(N,q-1)]$.
+\end{proof}
+
+The model predicts $I(N,N^K)\approx\frac94\pi(N)+N\log K$, which exceeds $N$ for $K>e$. The complete data give $I(1000,10^9)=1.48\cdot1000$. Unconditionally only $I(N,N^K)\ge\pi(N+1)$ is known, from Wilson's theorem. A proof of Theorem~\ref{thm:F}'s hypothesis would need an equidistribution statement for $n!\bmod q$ at level $q\approx N^K$ with $K>e$, which is beyond current methods.
+
+\begin{proposition}\label{prop:positive}
+Suppose $A(x)\le x^{o(1)}$. Then for every fixed $K>1$:
+\begin{enumerate}[label=(\arabic*)]
+\item all but $y^{o(1)}$ pairs $(n,q)$ with $n<y$ even, $y<q\le y^K$ and $n!\equiv-1\pmod q$ satisfy $n!\not\equiv-1\pmod{n+1}$;
+\item $I(N,N^K)\le N+N^{2/3+o(1)}$;
+\item all but $y^{o(1)}$ primes $p\le y$ have no prime factor of $((p-1)!+1)/p$ below $p^K$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) and (2) are the contrapositives of Theorems~\ref{thm:W} and \ref{thm:F}, with Lemma~\ref{lem:wilsonpairs}; (3) follows from the last part of Lemma~\ref{lem:wilsonpairs}.
+\end{proof}
+
+So a positive answer would force the residues of the same integer $n!$ modulo the coprime moduli $n+1$ and $q$ to be almost exclusive at $-1$. In the data they are independent. Among the even elements of $N_q$, $q\le10^6$, the frequency with which $n+1$ is prime is $0.985$--$1.007$ times the probability $2/\log(n+1)$ for a random odd number, in each decade of $n$ from $10$ to $10^6$.
+
+\subsection{Forced solutions at fractional indices}\label{sec:forced}
+The model below treats $n!\bmod p$ as uniform except at $n=p-1$ and $n=\frac{p-1}2$. At fractional indices $n=k\frac{p-1}{M}$, however, $n!$ is tied to Gauss and Jacobi sums, and can be forced or forbidden.
+
+\begin{lemma}[quarter indices]\label{lem:quarter}
+For a prime $p\equiv1\pmod4$, $p>5$, $((p-1)/4)!\not\equiv\pm1\pmod p$. Hence neither $\frac{p-1}4$ nor $\frac{3(p-1)}4$ lies in $N_p$.
+\end{lemma}
+\begin{proof}
+Let $m=\frac{p-1}4$ and $p=a^2+b^2$ with $a\equiv1\pmod4$. Gauss's congruence $\binom{2m}{m}\equiv2a$ \cite{BEW} and $((2m)!)^2\equiv-1$ give $(m!)^4\equiv-1/(4a^2)$. If $m!\equiv\pm1$ then $4a^2\equiv-1$, and since $a^2\equiv-b^2$, $(2b)^2\equiv1$, so $2b\equiv\pm1\pmod p$, which is impossible as $0<2b<p-1$. For $3m$, Lemma~\ref{lem:reflection} gives $(3m)!\,m!\equiv(-1)^{m+1}$.
+\end{proof}
+
+\begin{lemma}[third indices]\label{lem:third}
+Let $p\equiv1\pmod3$, $m=\frac{p-1}3$, and $4p=r^2+27s^2$ with $r\equiv1\pmod3$. Then
+\begin{enumerate}[label=(\arabic*)]
+\item $(m!)^3\equiv r^{-1}\pmod p$;
+\item $\frac{p-1}3\notin N_p$;
+\item $\frac{2(p-1)}3\in N_p$ if and only if $m!\equiv1$, which forces $r=1$, that is $4p=1+27s^2$;
+\item if $r=1$, then $m!$ is a cube root of unity modulo $p$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Lemma~\ref{lem:reflection} with $n=m$ (even) gives $m!\,(2m)!\equiv-1$. Jacobi's congruence $\binom{2m}{m}\equiv-r$ \cite{BEW} then gives (1). If $m!\equiv-1$, then $r\equiv-1\pmod p$, so $r=-1$ since $|r|<2\sqrt p$, contradicting $r\equiv1\pmod3$. Next, $(2m)!\equiv-1/m!$, so $(2m)!\equiv-1$ if and only if $m!\equiv1$, which gives $r\equiv1$ and hence $r=1$. Part (4) is (1) with $r=1$.
+\end{proof}
+
+Parts (1) and (4) are known: the primes with $4p=1+27s^2$ are the level-0 Jacobi primes of Cosgrave and Dilcher \cite{CD17}. Among the $66$ primes $p\le2\cdot10^6$ with $r=1$, $24$ have $m!\equiv1$.
+
+\begin{lemma}[eighth indices]\label{lem:eighth}
+Let $p=8f+1$ be prime, $p=a^2+b^2$ with $a\equiv1\pmod4$, and $p=c^2+2d^2$. Then $\bigl((3f)!\bigr)^4\equiv a\bigl(\frac{p-1}2\bigr)!/(4d^2)\equiv\pm b/(4d^2)\pmod p$. Consequently, $\frac{3(p-1)}8$ or $\frac{5(p-1)}8$ lies in $N_p$ only for $O(X^{3/4})$ primes $p\le X$.
+\end{lemma}
+\begin{proof}
+Write $g_k=(kf)!$ and $m=4f$. We use $g_4^2\equiv-1$; Gauss's $\binom{4f}{2f}=g_4/g_2^2\equiv2a$; the classical congruence $\binom{4f}{f}=g_4/(g_1g_3)\equiv C$ with $4p=C^2+8D^2$, $C=\pm2c$ \cite[Thm.~9.4.5]{BEW}, \cite{Ev01}; and the duplication identity $(2k)!\equiv(-1)^k4^kk!\,m!/(m-k)!$ for $0\le k\le m$, which follows from $j-\frac12\equiv-(m+1-j)$. With $k=f$ the last gives $g_2g_3\equiv\pm g_1g_4$. Multiplying by $g_3$ and using $g_1g_3\equiv g_4/C$, we get $g_2g_3^2\equiv\pm g_4^2/C$; squaring, $g_2^2g_3^4\equiv1/(4c^2)$. Substituting $g_2^2\equiv g_4/(2a)$ and $1/g_4\equiv-g_4$ gives $g_3^4\equiv-ag_4/(2c^2)$. Finally $c^2\equiv-2d^2$, and $ag_4\equiv\pm b$ since $b^2\equiv-a^2$. If $3f\in N_p$ (or $5f$, by Lemma~\ref{lem:reflection}), then $g_3^4\equiv1$, so $4d^2\equiv\pm b$. Since $0<4d^2<2p$ and $|b|<\sqrt p$, this forces one of $4d^2=|b|$, $c^2-2d^2=\pm|b|$, or $c^2=|b|/2$, and each allows $O(X^{3/4})$ primes up to $X$.
+\end{proof}
+
+Below $10^7$ exactly three primes have such a solution: $555097$, $7579657$ and $8899441$. A scan of all $1101$ fractions $k/M$, $M\le60$, against the complete sets $N_p$ for $10^3<p\le10^7$ finds only $\frac12$ ($166{,}084$ hits, Mordell), $\frac23$ ($46$), $\frac16$ ($8$) and $\frac56$ ($7$) significant after a Bonferroni correction. So up to denominator $60$ there are no forced mechanisms beyond Wilson, Mordell, the third and sixth indices, and the sparse eighth-index set; only the first two act on a positive proportion of primes.
+
+\subsection{A doubly forced family}
+In every term $pq$, one witness $n$ must solve $n!\equiv-1$ modulo two primes at once. Usually at least one of the two congruences holds ``by chance''. In the following family both are forced by structure, up to a single cube-root condition.
+
+\begin{proposition}\label{prop:jacobi}
+Let $s$ be odd, $p=\frac{9s^2+1}2$ and $q=\frac{27s^2+1}4$ (so $p-1=\frac{2(q-1)}3$). If $p$ and $q$ are prime, then $pq\mid(p-1)!+1$ if and only if $\bigl(\frac{q-1}3\bigr)!\equiv1\pmod q$. In that case $pq\le35s^4$ is counted by $A$.
+\end{proposition}
+\begin{proof}
+$p\mid(p-1)!+1$ by Wilson's theorem. Since $4q=1+27s^2$, Lemma~\ref{lem:third}(3) applies with $r=1$, and $\frac{2(q-1)}3=p-1$.
+\end{proof}
+
+\begin{theorem}\label{thm:BH}
+Suppose that for some $c>0$ and arbitrarily large $S$, at least $S^c$ odd $s\le S$ have $p$, $q$ prime and $((q-1)/3)!\equiv1\pmod q$. Then $A(x)\ge(x/35)^{c/4}$ for arbitrarily large $x$, and the answer to Erd\H{o}s's question is negative.
+\end{theorem}
+\begin{proof}
+Distinct $s$ give distinct least prime factors $p$, and every member is at most $35S^4$.
+\end{proof}
+
+The hypothesis splits into the Bateman--Horn conjecture \cite{BH62} for the admissible pair $18t^2+18t+5$, $27t^2+27t+7$ (note $3g_1-2g_2=1$), and a condition on which cube root of unity $((q-1)/3)!$ is. Up to $s\le20{,}000$ there are $278$ pairs with both primes, against $247.6$ from Bateman--Horn, and the root equals $1$ in $92$ of them ($33.1\%$, against $\frac13$). The members below $10^{14}$ are $s=23,115,193,623,873,1005,1057,1327$; the first is $2381\cdot3571=8502551$. We found no rule for the cube root: it is not a product of cubic residue symbols over the primes of $\mathbb{Z}[\omega]$ of norm at most $200$. Equating the indices of the structural mechanisms (Wilson, Mordell, third and sixth indices) at two primes shows that this is the only doubly forced family whose single non-standard input is one cube-root condition. The family has about $x^{1/4}/(\log x)^2$ members below $x$, so it does not affect the asymptotics. Its interest is logical: a negative answer would follow from Bateman--Horn and a statement about a single prime.
+
+\section{A random model}\label{sec:model}
+
+\begin{definition}
+For each prime $p\ge5$, independently, let $N_p^*\subseteq\{1,\dots,p-1\}$ be random as follows (all choices independent): $p-1\in N_p^*$; if $p\equiv3\pmod4$, $\frac{p-1}2\in N_p^*$ with probability $\frac12$, and never if $p\equiv1\pmod4$; for each odd $n<\frac{p-1}2$, with probability $\frac1{p-1}$ both $n$ and $p-1-n$ are in $N_p^*$; for each even $n$, $2\le n<\frac{p-1}2$, with probability $\frac1{p-1}$ exactly $n$, and with probability $\frac1{p-1}$ exactly $p-1-n$, is in $N_p^*$. Let $A^*(x)$ be the number of squarefree $u<x$ with $\omega(u)\ge2$, $P^-(u)\ge5$, and some $n<P^-(u)$ in $N_r^*$ for every prime $r\mid u$, and let $A_2^*(x)$ count those with $\omega(u)=2$.
+\end{definition}
+
+The model encodes Lemma~\ref{lem:reflection} and Mordell's theorem; independence over $p$ models the Chinese remainder theorem. It gives $e_p:=\E|N_p^*|=2+\frac12[p\equiv3\ (4)]-\frac2{p-1}$, with average $\frac94$. Write $L=\log x$ and $h_x(p)=\sum_{p<q<x/p}1/q$.
+
+\begin{theorem}\label{thm:RM}
+As $x\to\infty$:
+\begin{enumerate}[label=(\arabic*)]
+\item $\E A^*(x)=(16+2\sqrt2+o(1))\sqrt x/L^2$.
+\item $\Var A_2^*(x)\le\E A_2^*(x)+O(\sqrt x/L^3)$, and $\E(A^*-A_2^*)\ll x^{1/3}L^2$.
+\item Almost surely, $A^*(x)\sim(16+2\sqrt2)\sqrt x/L^2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Sketch]
+For $5\le p<q$ let $X_{pq}$ indicate that $N_p^*\cap N_q^*$ contains some $n<p$. For $n<p<q$ one has $\Pr(n\in N_q^*)=\frac1{q-1}$ unless $n=\frac{q-1}2$, which requires $q\equiv3\pmod4$ and $p>\frac{q-1}2$. A union bound and Bonferroni's inequality give
+\[
+\Pr(X_{pq}=1)=\frac{e_p}{q-1}+\frac{[q\equiv3\ (4),\ \frac{q-1}2<p]}{2(p-1)}+O\Bigl(\frac1{pq}+\frac1{q^2}\Bigr).
+\]
+Summing over $pq<x$, the prime number theorem (in progressions modulo $4$) gives $\sum_pe_ph_x(p)=(18+o(1))\sqrt x/L^2$ and the Mordell term $(2\sqrt2-2+o(1))\sqrt x/L^2$; see Proposition~\ref{prop:SO} for the exact integrals. Terms with three or more prime factors have least prime factor below $x^{1/3}$ and contribute $\ll x^{1/3}L^2$. For the variance, $X_u$ and $X_{u'}$ are independent unless $u,u'$ share a prime $s$, and then conditionally independent given $N_s^*$. Bounding $\Pr(X_u=1\mid N_s^*)$ by explicit functions of $N_s^*$ and summing over the three configurations of a shared prime gives $O(\sqrt x/L^3)$. Part (3) follows from Chebyshev's inequality along $x_k=(1+\varepsilon)^k$, Markov's inequality for $A^*-A_2^*$, Borel--Cantelli, and monotonicity.
+\end{proof}
+
+\subsection{The second-order term}
+The leading term is $16$--$29\%$ below the data for $10^9\le x\le10^{14}$. The model's correction terms explain this in closed form.
+
+\begin{proposition}\label{prop:SO}
+With $\lambda=L/2$,
+\[
+\E A_2^*(x)=\frac{\sqrt x}{L^2}\bigl(F_W(L)+F_M(L)\bigr)+O\bigl(\sqrt x\,e^{-c\sqrt L}\bigr),
+\]
+where
+\begin{align*}
+F_W(L)&=\tfrac94L^2\int_0^{\lambda-\log2}\log\frac{\lambda+w}{\lambda-w}\,\frac{e^{-w}\,dw}{\lambda-w},\\
+F_M(L)&=\tfrac14L^2\Bigl[\int_0^{\lambda-\log7}\log\frac{\lambda-w}{\lambda-w-\log2}\,\frac{e^{-w}\,dw}{\lambda-w}+\int_0^{\frac12\log2}\log\frac{\lambda-v}{\lambda+v-\log2}\,\frac{e^{v}\,dv}{\lambda+v}\Bigr].
+\end{align*}
+As $L\to\infty$,
+\[
+F_W=18\Bigl(1+\frac4L+\frac{32}{L^2}+\frac{256}{L^3}+\cdots\Bigr),\qquad F_M=(2\sqrt2-2)\Bigl(1+\frac4L+\frac{24.174\ldots}{L^2}+\cdots\Bigr),
+\]
+so $\E A^*(x)=(16+2\sqrt2)\frac{\sqrt x}{L^2}\bigl(1+\frac4L+\frac{31.656\ldots}{L^2}+O(L^{-3})\bigr)$.
+\end{proposition}
+
+\begin{proof}
+The mean is $\sum_pe_ph_x(p)+\sum b_{pq}+O((\log L)^2)$ by the proof of Theorem~\ref{thm:RM}. Replacing $h_x(p)$ by $G(p)=\log\frac{\log(x/p)}{\log p}$ and the prime sums by integrals against $dt/\log t$ costs $O(\sqrt x\,e^{-c\sqrt L})$ by the prime number theorem with de la Vall\'ee Poussin's error term, in progressions modulo $4$. The substitutions $t=\sqrt x\,e^{-w}$ and $q=\sqrt x\,e^{\pm v}$ give the integrals. For $F_W$, expand $\log\frac{\lambda+w}{\lambda-w}\cdot\frac1{\lambda-w}=\frac{2w}{\lambda^2}+\frac{2w^2}{\lambda^3}+\frac{8w^3}{3\lambda^4}+\cdots$ and integrate termwise against $e^{-w}$ (Watson's lemma). For $F_M$, with $\ell=\log2$, the first integral is $\frac{\ell}{\lambda^2}+\frac{2\ell+\ell^2/2}{\lambda^3}+O(\lambda^{-4})$. In the second, put $g_1=\ell-2v$; it equals $\frac{I_0}{\lambda^2}+\frac{J_1}{\lambda^3}+O(\lambda^{-4})$ with $I_0=\int_0^{\ell/2}e^vg_1\,dv=2\sqrt2-2-\ell$ and $J_1=\frac12\int_0^{\ell/2}e^vg_1^2\,dv$. Integration by parts, using $g_1(\ell/2)=0$, $g_1(0)=\ell$ and $g_1'=-2$, gives $J_1=-\frac{\ell^2}2+2I_0$. Hence the $1/\lambda$ coefficient of $F_M$ is exactly $2(\ell+I_0)=2(2\sqrt2-2)$, that is $4/L$ in relative terms. The $L^{-2}$ coefficient was evaluated numerically.
+\end{proof}
+
+The coefficient of $1/L$ is $4$ in both parts, so the correction factor $1+4/L$ does not depend on the split between mechanisms. The model also predicts the effective exponent
+\[
+\frac{\log A(x)}{\log x}=\frac12-\frac{2\log L}{L}+\frac{\log\bigl((16+2\sqrt2)(1+4/L+31.66/L^2)\bigr)}L+\cdots,
+\]
+which is $0.3800$ at $10^{14}$ (observed: $0.3803$), and reaches $0.45$ only near $x=10^{61}$. No feasible computation can distinguish this growth from $x^{o(1)}$, or from $x^{0.4}$.
+
+\subsection{Conditional asymptotics}
+Classify the witness $n$ of a two-prime term $u=pq$ as type W if $n=p-1$, type B if $q=2n+1$, and type A otherwise. Let $R_W,R_A,R_B$ count the incidences $(p,q,n)$ of each type with $pq<x$, and let $\QM$ be the set of primes $q\equiv3\pmod4$ with $((q-1)/2)!\equiv-1\pmod q$ (by Mordell, $h(-q)\equiv1\pmod4$).
+
+\begin{theorem}\label{thm:cond}
+Consider the hypotheses
+\begin{itemize}[leftmargin=3.2em]
+\item[(W*)] $R_W(x)\sim\sum_{5\le p\le\sqrt x}h_x(p)$;
+\item[(A*)] $R_A(x)\sim\sum_{p\le\sqrt x}(g(p)-1)h_x(p)$, and $\sum_{p\le t}(g(p)-1)\sim\frac54\pi(t)$;
+\item[(B*)] $R_B(x)\sim\sum_{q\in\QM,\ q<\sqrt{2x}}\ \sum_{(q-1)/2<p<\min(q,x/q)}\frac1p$, and $\#(\QM\cap[1,t])\sim\frac14\pi(t)$;
+\item[(O)] the number of witnesses beyond the first, summed over $u<x$, is $o(\sqrt x/L^2)$;
+\item[(T)] the counted $u<x$ that are not products of two distinct primes number $o(\sqrt x/L^2)$.
+\end{itemize}
+Then:
+\begin{enumerate}[label=(\arabic*)]
+\item Under (W*), $A(x)\ge(8+o(1))\sqrt x/L^2$; in particular $A(x)\ge x^{1/2-o(1)}$.
+\item Under (W*), (A*), (B*) and (O), $A(x)\ge(16+2\sqrt2+o(1))\sqrt x/L^2$.
+\item Under (W*), (A*), (B*) and (T), $A(x)\le(16+2\sqrt2+o(1))\sqrt x/L^2$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}[Sketch]
+By partial summation and the prime number theorem, if $a_p\ge0$ and $\sum_{p\le t}a_p\sim\alpha\pi(t)$, then $\sum_{p\le\sqrt x}a_ph_x(p)=(8\alpha+o(1))\sqrt x/L^2$. Likewise the Mordell double sum is $\bigl(\beta(8\sqrt2-8)+o(1)\bigr)\sqrt x/L^2$ when the set of $q$ has relative density $\beta$. With $\alpha=1,\frac54$ and $\beta=\frac14$, the three types give $8+10+(2\sqrt2-2)=16+2\sqrt2$. Since the types partition the witnesses, (O) and (T) turn incidence counts into the counts of terms.
+\end{proof}
+
+\subsection{Problem \#1072}
+The same model predicts the law of $f(p)=\min N_p$ (Problem 1072): $\Pr(f(p)>tp)\to e^{-t}$ for $0<t<\frac12$, and $\to c_pe^{-1/4-t/2}$ for $\frac12<t<1$, where $c_p=1$ for $p\equiv1$ and $c_p=\frac12$ for $p\equiv3\pmod4$. In particular the primes with $f(p)=p-1$ have density $\frac34e^{-3/4}=0.3543$. This density is also implied by the transferred BHT model \cite{Ru26}.
+
+\section{Numerical evidence}\label{sec:numerics}
+
+\subsection{Data}
+We computed the complete sets $N_p$ for all $664{,}577$ primes $5\le p\le10^7$, and $((q-1)/2)!\bmod q$ for the further primes $q\le1.4142\cdot10^7$. Only $n\le\frac{p-1}2$ is computed; Lemma~\ref{lem:reflection} gives the rest. These sets agree with our independent enumeration of all terms below $10^{12}$ for every prime $10^3<p\le10^6$. Every witness in Rusakiewicz's list up to $10^{14}$ whose primes lie below $10^7$ lies in our sets: $326{,}522$ checks, with no failure. The known values of $A$ are
+\begin{gather*}
+A(10^9)=1837,\qquad A(10^{10})=4562,\qquad A(10^{11})=11602,\\
+A(10^{12})=29985,\qquad A(10^{13})=78773,\qquad A(10^{14})=211588.
+\end{gather*}
+At $10^{14}$ the terms are $210{,}892$ products of two distinct primes, $7$ prime squares, $648$ terms with $\Omega=3$ and $41$ with $\Omega\ge4$. No term has two witnesses.
+
+\subsection{Ingredients of the model}
+Table~\ref{tab:ingr} gives the mean size of $N_p$ and its parts, which the model predicts from Wilson's theorem, the reflection orbits and Mordell's theorem.
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+range of $p$ & mean of $g(p)-1$ & generic part & $\Pr(\frac{p-1}2\in N_p\mid p\equiv3\ (4))$\\
+\midrule
+$3\cdot10^4\le p<10^6$ & $1.2509$ & $1.0009$ & $0.4991$\\
+$10^6\le p<3\cdot10^6$ & $1.2472$ & $0.9969$ & $0.5003$\\
+$3\cdot10^6\le p<10^7$ & $1.2491$ & $0.9992$ & $0.4998$\\
+\midrule
+model & $1.25$ & $1$ & $0.5$\\
+\bottomrule
+\end{tabular}
+\captionof{table}{The mean size of $N_p$. The share of primes $q\le1.4142\cdot10^7$ lying in $\QM$ is $0.2501$ (model $\frac14$); among $q\equiv3\pmod4$ it is $0.5001$, so $h(-q)\equiv1$ and $\equiv3\pmod4$ are equally frequent in this range.}\label{tab:ingr}
+\end{center}
+
+\subsection{The three mechanisms out of sample}
+The hypotheses of Theorem~\ref{thm:cond} were formulated and first tested with data up to $10^{12}$. Table~\ref{tab:mech} tests them up to $10^{14}$ with the true sets $N_p$ and $\QM$.
+
+\begin{center}
+\begin{tabular}{@{}llrrc@{}}
+\toprule
+$x$ & type & observed & model & ratio\\
+\midrule
+$10^{12}$ & W & 12565 & 12610.9 & 0.996\\
+ & A & 15901 & 15767.4 & 1.008\\
+ & B & 1292 & 1289.6 & 1.002\\
+ & total & 29758 & 29667.8 & 1.003\\
+\midrule
+$10^{13}$ & W & 33138 & 33399.7 & 0.992\\
+ & A & 41821 & 41746.8 & 1.002\\
+ & B & 3411 & 3422.8 & 0.997\\
+ & total & 78370 & 78569.3 & 0.997\\
+\midrule
+$10^{14}$ & W & 89305 & 89751.2 & 0.995\\
+ & A & 112433 & 112118.0 & 1.003\\
+ & B & 9154 & 9211.8 & 0.994\\
+ & total & 210892 & 211081.0 & 0.999\\
+\bottomrule
+\end{tabular}
+\captionof{table}{Two-prime terms by type of witness against the model sums of Theorem~\ref{thm:cond}.}\label{tab:mech}
+\end{center}
+
+At $10^{14}$ the three deviations are $-1.5$, $+0.9$ and $-0.6$ Poisson standard deviations, and smaller once the clustering below is taken into account. The Wilson incidences of hypothesis W($K,c$) are also as predicted: $186$ against $181.7$ for $y=10^3$, $K=3$; $892$ against $849.0$ for $y=10^4$, $K=2$; and $2578$ against $2562.2$ for $y=10^{4.8}$, $K=1.5$.
+
+\subsection{Second order and second moment}
+\begin{center}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+$x$ & $10^9$ & $10^{10}$ & $10^{11}$ & $10^{12}$ & $10^{13}$ & $10^{14}$\\
+\midrule
+two-prime terms & 1786 & 4483 & 11469 & 29758 & 78370 & 210892\\
+ratio to leading term & 1.288 & 1.262 & 1.236 & 1.207 & 1.179 & 1.164\\
+ratio to $\times(1+4/L)$ & 1.080 & 1.076 & 1.067 & 1.054 & 1.040 & 1.036\\
+ratio to $\times(1+4/L+31.66/L^2)$ & 1.017 & 1.024 & 1.024 & 1.017 & 1.009 & 1.008\\
+ratio to integral $F_W+F_M$ & 0.965 & 0.987 & 0.998 & 0.998 & 0.995 & 0.998\\
+\bottomrule
+\end{tabular}
+\captionof{table}{The expansion of Proposition~\ref{prop:SO} against the counts.}
+\end{center}
+
+A witness $n$ for which $n!+1$ has $k$ prime factors in range yields up to $\binom k2$ terms at once, so the counts fluctuate more than Poisson counts with the same mean. Let $D(x)=\sum_nc_n^2/\sum_nc_n$, where $c_n$ is the number of two-prime terms below $x$ with witness $n$. In the model, the primes $r>n$ with $n\in N_r^*$ are independent; computing $\E T_n$ and $\E T_n^2$ for the number $T_n$ of terms with witness $n$ gives a parameter-free prediction for $D$ (Table~\ref{tab:disp}).
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+$x$ & witnesses & $D$ observed & $D$ model\\
+\midrule
+$10^{12}$ & 23{,}067 & 1.870 & 1.874\\
+$10^{14}$ & 171{,}258 & 1.677 & 1.689\\
+\bottomrule
+\end{tabular}
+\captionof{table}{Dispersion of the two-prime terms by witness.}\label{tab:disp}
+\end{center}
+This is consistent with Theorem~\ref{thm:RM}(2): the ratio of variance to mean tends to $1$, but only like $1+O(1/L)$. For the terms with $\Omega\ge3$ the clustering is stronger ($D=6.75$ at $10^{14}$). With it, their excess at $10^{14}$ ($689$ observed against $627.5$) is $+0.95$ standard deviations.
+
+\subsection{Problem 1072 up to $10^7$}
+Table~\ref{tab:1072} compares the law of $f(p)=\min N_p$ with the prediction of Section~\ref{sec:model}, separately for the two classes of $p\bmod4$.
+\begin{center}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+& & \multicolumn{5}{c}{$\Pr(f(p)>tp)$}\\
+\cmidrule(l){3-7}
+$p\bmod4$ & $\Pr(f(p)=p-1)$ & $t=0.1$ & $t=0.3$ & $t=0.5$ & $t=0.7$ & $t=0.9$\\
+\midrule
+1, observed & 0.4719 & 0.9050 & 0.7402 & 0.6058 & 0.5483 & 0.4961\\
+1, model & 0.4724 & 0.9048 & 0.7408 & 0.6065 & 0.5488 & 0.4966\\
+3, observed & 0.2363 & 0.9045 & 0.7419 & 0.3040 & 0.2744 & 0.2483\\
+3, model & 0.2362 & 0.9048 & 0.7408 & 0.3033 & 0.2744 & 0.2483\\
+\bottomrule
+\end{tabular}
+\captionof{table}{The $586{,}081$ primes $10^6\le p<10^7$. Standard errors are $0.0008$--$0.0009$. All entries agree within $1.5$ standard errors; overall $\Pr(f=p-1)=0.3541$ against $0.3543$.}\label{tab:1072}
+\end{center}
+
+\subsection{Predictions}
+Run with the true $N_p$ for $p\le10^7$, the true $\QM$ up to $1.4142\cdot10^7$ and model values beyond, the finite model gives $29{,}667.9$, $78{,}570.0$ and $211{,}086.8$ two-prime terms at $10^{12}$, $10^{13}$, $10^{14}$. The observed counts deviate by $z=+0.38$, $-0.54$ and $-0.33$ of the model's own standard deviation. For larger $x$ it predicts
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+$x$ & two-prime terms & standard deviation & $D$\\
+\midrule
+$10^{15}$ & $574{,}380$ & $966$ & $1.624$\\
+$10^{16}$ & $1{,}579{,}859$ & $1{,}576$ & $1.571$\\
+\bottomrule
+\end{tabular}
+\captionof{table}{Predicted number of two-prime terms.}
+\end{center}
+Adding the expected terms with three or more prime factors gives $A(10^{15})\approx575{,}500\pm2{,}000$ and $A(10^{16})\approx1{,}581{,}800\pm3{,}400$ (about $95\%$). A count outside these ranges would point to structure that the model lacks.
+
+\section{What remains open}
+Everything in the model has now been tested out of sample: the mean, the variance, each of the three mechanisms, and the second-order term. The data give no hint against $A(x)\asymp\sqrt x/(\log x)^2$. A negative answer to Erd\H{o}s's question needs a lower bound for simultaneous solutions of $n!\equiv-1$ modulo two primes, even in the very weak form W($K,c$) of Theorem~\ref{thm:W}, or the Bateman--Horn-type input of Theorem~\ref{thm:BH}. Known results on factorials modulo primes control one modulus at a time and give upper bounds; none gives such a lower bound. On the side of upper bounds, any improvement of the exponent $a=4$ in Remark~\ref{rem:limits} improves the constant in Corollary~\ref{cor:constant}. Going below the order $x/\log x$ requires information about the generic two-prime terms, whose witnesses are not determined by either prime.
+
+\subsection*{How this work was done}
+All mathematics, code, computations and text in this paper were produced by Claude (Anthropic; Claude Opus models) in sessions directed by the author. The proofs have been checked by separate sessions of the same model, and every computation is reproducible from the repository \cite{Repo}. No human mathematician and no model of another family has reviewed the proofs.
+
+\begin{thebibliography}{99}
+
+\bibitem{BHT} A. Beeren, D. Harvey, T. Trudgian, \emph{An incomplete variant of Wilson's congruence}, arXiv:1310.2691 (2013).
+
+\bibitem{BH62} P. T. Bateman, R. A. Horn, \emph{A heuristic asymptotic formula concerning the distribution of prime numbers}, Math. Comp. 16 (1962), 363--367.
+
+\bibitem{BEW} B. C. Berndt, R. J. Evans, K. S. Williams, \emph{Gauss and Jacobi Sums}, Wiley, New York, 1998.
+
+\bibitem{Bloom} T. F. Bloom, \emph{Erd\H{o}s Problem \#1073}, \url{https://www.erdosproblems.com/1073}.
+
+\bibitem{CD17} J. B. Cosgrave, K. Dilcher, \emph{A role for generalized Fermat numbers}, Math. Comp. 86 (2017), 899--933.
+
+\bibitem{EPAD} Erd\H{o}s Problem a Day, \emph{Working report on Problem 1073} (28 July 2026), \url{https://erdosproblemaday.com/report/1073}.
+
+\bibitem{Ev01} R. Evans, \emph{Extensions of classical congruences for parameters in binary quadratic forms}, Acta Arith. 100 (2001), 349--364.
+
+\bibitem{GLS} M. Z. Garaev, F. Luca, I. E. Shparlinski, \emph{Character sums and congruences with $n!$}, Trans. Amer. Math. Soc. 356 (2004), 5089--5102.
+
+\bibitem{HaSu02} G. E. Hardy, M. V. Subbarao, \emph{A modified problem of Pillai and some related questions}, Amer. Math. Monthly 109 (2002), 554--559.
+
+\bibitem{Ja26} B. Jain, preprint, Zenodo, doi:10.5281/zenodo.25141004 (12 December 2026).
+
+\bibitem{Mo61} L. J. Mordell, \emph{The congruence $((p-1)/2)!\equiv\pm1\pmod p$}, Amer. Math. Monthly 68 (1961), 145--146.
+
+\bibitem{Repo} M. Cebri\'an Fraile, \emph{erdos-1073-research}, \url{https://github.com/mateocebrian2-afk/erdos-1073-research}.
+
+\bibitem{Ru26} J. Rusakiewicz, \emph{erdos-1073}, \url{https://github.com/AshSparkSoftware/erdos-1073}, and \url{https://erdosproblemaday.com/submission/xwnxwp} (21 December 2026).
+
+\bibitem{St04} C. L. Stewart, \emph{On the greatest and least prime factors of $n!+1$, II}, Publ. Math. Debrecen 65 (2004), 461--480.
+
+\end{thebibliography}
+
+\end{document}

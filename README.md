@@ -11,6 +11,8 @@ Its finite form matches the exact count to within 3% for $10^8\le x\le10^{12}$. 
 * $n!\bmod q$ is uniform for the larger prime $q$.
 * A secondary family with witness $n=(q-1)/2$.
 
+**Paper:** [paper/erdos1073.pdf](paper/erdos1073.pdf) ([LaTeX source](paper/erdos1073.tex)) collects all results of this repository in one place, with proofs, data and predictions (23 December 2026, not submitted).
+
 See [NOTE.md](NOTE.md). Submissions to erdosproblemaday.com: [SUBMISSION.md](SUBMISSION.md) (23 December 2026, reference hqfz4c) the update [SUBMISSION_2.md](SUBMISSION_2.md) (same day, reference xuwyyx), which supersedes it, and [SUBMISSION_3.md](SUBMISSION_3.md) (Theorem T, reference ffvjqc), which replaces the upper-bound parts of xuwyyx. The prediction is heuristic. **The problem remains open.**
 
 **Proved results.**
