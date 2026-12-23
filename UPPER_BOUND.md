@@ -104,6 +104,42 @@ The barrier at $x/\log x$ thus comes only from the generic middle range, where n
 
 In each case there are at most $n^{s-2}$ choices of the middle factors. This gives $O_s(x^{1-1/(3s)})$, which is $x^{5/6}$ for $s=2$ and $x^{8/9}$ for $s=3$. The exponent tends to 1 as $s$ grows. Without information on how $W_p=((p-1)!+1)/p$ factors, the divisor count $\binom{p}{v}\approx(x/p)/v!$ cannot be beaten, so these methods give no saving uniform in $s$.
 
+## Under GRH: the average of Stewart's bound improves to $Y^{13/8}$
+
+Both the $x/\log x$ barrier (through Rusakiewicz's constant) and the exponent $5/6$ of Theorem S come from the single estimate $G(Y)=\sum_{p<Y}|N_p|\ll Y^{5/3}$. Its source is Stewart's gap argument: a gap $h$ between consecutive solutions mod $q$ makes the smaller one a root of
+$$F_h(X)=(X+1)(X+2)\cdots(X+h)-1,$$
+and Stewart bounds the number of roots by the degree $h$. On average over $q$ the right number is $1$, because $F_h$ is irreducible.
+
+**Lemma I (Schur).** For every $h\ge1$, $F_h$ is irreducible over $\mathbb Q$.
+
+*Proof.* This is the classical fact that $\prod_{i=1}^h(X-a_i)-1$ is irreducible for distinct integers $a_i$. If $F_h=gk$ with $g,k\in\mathbb Z[X]$ monic of positive degree, then $g(-i)k(-i)=-1$, so $g(-i)=-k(-i)=\pm1$ for $i=1,\dots,h$. Then $g+k$ has degree $<h$ and $h$ roots, so $k=-g$. But then $F_h=-g^2$ would have a negative leading coefficient. ∎
+
+(For $q\in(2\cdot10^4,4\cdot10^4]$ and $h\le14$, $\sum_q\rho_h(q)/\pi_Q$ lies between 0.98 and 1.05, where $\rho_h(q)$ is the number of roots of $F_h$ mod $q$.)
+
+**Theorem G (conditional on GRH for Dedekind zeta functions).** $G(Y)\ll Y^{13/8}\log Y$.
+
+*Proof.* Let $K_h=\mathbb Q[X]/(F_h)$, of degree $h$.
+* *Size of the field.* Every root $\theta$ of $F_h$ has $|\theta|<h+2$; otherwise every factor $|\theta+i|\ge2$. Hence $\log d_{K_h}\le\log|\mathrm{disc}F_h|\le h^2\log(2h+4)$.
+* *Roots mod $q$.* For $q$ not dividing $\mathrm{disc}F_h$, $\rho_h(q)$ is the number of degree-one prime ideals of $K_h$ above $q$. The prime ideal theorem under GRH (Lagarias–Odlyzko 1977) gives
+$$\textstyle\sum_{q\in(Q,2Q]}\rho_h(q)=\pi_Q+O\big(\sqrt Q\,h^2\log(hQ)\big),$$
+with an absolute constant. Prime ideals of degree $\ge2$ contribute $O(h\sqrt Q)$, and primes dividing the discriminant contribute $O(h^3\log h)$.
+* *Gap argument.* For $q\in(Q,2Q]$, the consecutive solutions in $N_q$ at gap $h$ are distinct roots of $F_h$ mod $q$, and fewer than $2Q/H$ gaps exceed $H$. So $|N_q|\le1+\sum_{h<H}\rho_h(q)+2Q/H$. Summing over $q$:
+$$\textstyle\sum_{q\in(Q,2Q]}|N_q|\le\pi_Q(1+H+2Q/H)+O(\sqrt Q\,H^3\log(HQ)).$$
+* Take $H=\lceil Q^{3/8}\rceil$: the right side is $\ll Q^{13/8}\log Q$. Sum over dyadic blocks. ∎
+
+Unconditionally, the needed uniformity in $h$ (up to $Q^{3/8}$, with fields of degree $h$) is far out of reach. Counting from $n$, as in Lemma A, loses a factor $\log Q$ in this range instead of gaining.
+
+**Consequences under GRH.**
+* *Rusakiewicz's constant.* His Remark 2.3.1 turns $G(Y)\ll Y^{1+\theta+o(1)}$ into $A(x)\le(c(\theta)+o(1))x/\log x$ with $c(\theta)=\sum_{s\ge2}I_s(1/(s+\theta))$. With $\theta=5/8$:
+$$A(x)\le(0.558517\ldots+o(1))\,\frac{x}{\log x}\qquad\text{(GRH)},$$
+against the unconditional $0.592551\ldots$ ([c_theta.py](c_theta.py), which reproduces his value term by term). The other values are $c(1/2)=0.454626$, and $c(\theta)\to0$ as $\theta\to0$.
+* *Theorem S.* Run the gap argument on an interval $[1,M]$, $M<q$: it gives $\sum_{q\in(Q,2Q]}k_q(M)\ll Q^{7/8}M^{3/4}\log Q+Q^{9/8}M^{1/4}$ (with $H=Q^{1/8}M^{1/4}$). This beats Lemma A when $M>Q^{5/6}$.
+  * In case (i) of the proof, $G(\sqrt x)\ll x^{13/16}\log x$.
+  * In case (ii), the worst block is $Q=x^{6/11}$, where the two bounds meet at $x^{9/11}$.
+  * So under GRH the structured two-prime terms number $O(x^{9/11}\log x)$, with $9/11\approx0.818<5/6$.
+
+As far as we know this conditional estimate is not in the literature on $n!\bmod p$. The ingredients (Schur's irreducibility, effective Chebotarev) are standard.
+
 ## An almost-all bound for $g(p)$ would suffice
 
 Write $g(p)=|N_p|$. Rusakiewicz's proof of $A(x)\le(0.5926+o(1))x/\log x$ ([Ru26], Theorem 1) uses $g$ only through $G(Y)=\sum_{p<Y}g(p)$. His Remark 2.3.1 shows that an average bound $G(Y)\ll Y^{1+\theta}$ gives the constant $c(\theta)=\sum_{s\ge2}I_s(1/(s+\theta))$, with $c(\theta)\approx\theta$ as $\theta\to0$. It adds that a bound for almost all $p$ would not suffice. That is true for his counting lemma alone, but the trivial bound on the exceptional primes closes the gap.
