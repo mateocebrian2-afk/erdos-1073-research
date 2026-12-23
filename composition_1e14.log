@@ -1,0 +1,8 @@
+# Source: github.com/AshSparkSoftware/erdos-1073 data/list_100000000000000.txt (J. Rusakiewicz)
+# Model: truncated values E2,E3,E4+E5+E6 at x=1e14 from that repository's data/model_1e14.txt
+composition: {'prime square': 7, 'O2': 210892, 'O3': 644, 'O3_nonsqfree': 4, 'O4+': 41}
+two-prime witnesses: {'wilson n=p-1': 89305, 'generic': 89978, 'n=(p-1)/2': 22455, 'n=(q-1)/2': 9154}
+two distinct primes: observed 210892, model 211127.1, ratio 0.9989, z -0.51
+Omega=3: observed 648, model 599.9, ratio 1.0802, z +1.96
+Omega>=4: observed 41, model 27.6, ratio 1.4871, z +2.56
+(q-1)/2 share 0.0434, predicted 0.0440

@@ -1,29 +1,25 @@
-# Erdős #1073 · Draft for submission
+# Erdős #1073 · Draft for submission (not submitted)
 
-**Mateo Cebrián Fraile** · 23 December 2026 · Heuristic answer and computations, for review
+**Mateo Cebrián Fraile** · 23 December 2026 · Partial results building on prior work, for review
 
-Let $A(x)$ count the composite $u<x$ dividing some $n!+1$. I would like to submit the following for evaluation.
+**Prior work, which this submission does not claim.** B. Jain (Zenodo doi:10.5281/zenodo.25141004, 12 Dec 2026) has $A(x)\ll x/\sqrt{\log x\log\log x}$, the list to $10^{12}$ and the conjecture $A(x)\sim(16+2\sqrt2)\sqrt x/\log^2x$. J. Rusakiewicz ([submission xwnxwp](https://erdosproblemaday.com/submission/xwnxwp)) has $A(x)\le(0.5926+o(1))x/\log x$, the list to $10^{14}$, the BHT model for $g(p)$, and the route through pairs $q\mid(p-1)!+1$. We obtained the first three independently; our data agree with both. Details: [PRIOR_WORK.md](PRIOR_WORK.md).
 
-1. **Predicted answer: no.** A parameter-free random model predicts $A(x)\sim(16+2\sqrt2)\sqrt x/(\log x)^2$, hence $A(x)=x^{1/2+o(1)}$. Its ingredients are checked separately against data:
-   * Wilson's theorem;
-   * the reflection $n!(p-1-n)!\equiv(-1)^{n+1}\pmod p$;
-   * Mordell's theorem on $((p-1)/2)!$, which gives a mean of $9/4$ solutions $n<p$ of $n!\equiv-1\pmod p$ (observed 2.25);
-   * a secondary family with witness $n=(q-1)/2$, which accounts for 4.3% of the terms (4.4% predicted).
+**What we add.**
 
-   The finite form of the model matches the exact count to within 3% for $10^8\le x\le10^{12}$. See the [note](NOTE.md).
-2. **Exact enumeration to $10^{12}$: $A(10^{12})=29985$.** All composite $u<10^{12}$ with their least witnesses. This is checked by brute force to $10^7$, by an independent program to $10^8$, by direct re-verification of all 29,985 terms, and by agreement with the OEIS b-files ($A(10^8)=719$, $A(10^{10})=4562$).
-3. **Elementary facts.** Lemma 3 of the note gives the bound $A(x)\ge\#\{p: p\,P^-(((p-1)!+1)/p)<x\}$. So a positive answer would force Wilson quotients to have almost no prime factors below any fixed power of $p$. The trivial bound $A(x)\ll x/\log\log x$ is also included.
+1. **Incidence criterion** ([PIGEONHOLE.md](PIGEONHOLE.md)). Let $I(N,Q)=\#\{(n,q): n\le N,\ q\le Q\text{ prime},\ q\mid n!+1\}$. If $I(N,N^K)\ge N+N^{2/3+\delta}$ for infinitely many $N$, then $A(x)\ge x^{\delta/(2K)+o(1)}$ infinitely often. It uses every witness, not only $n=p-1$; Stewart's bound controls multiplicity. Unconditionally only $I\ge\pi(N+1)$ is known; the model predicts $\approx N\log K$, and the data give $1.48N$ at $N=1000$, $K=3$. The missing input is an equidistribution of $n!\bmod q$ at level $N^K$, $K>e$.
+2. **Conditional results** ([CONDITIONAL.md](CONDITIONAL.md), Theorems 2–4):
+   * a negative answer from a positive proportion of predicted incidences, with no primality condition;
+   * a positive answer would force the residues of $n!$ modulo $n+1$ and modulo a prime $q>n+1$ to be almost exclusive at $-1$; in the data they are independent;
+   * the conditional asymptotic $(16+2\sqrt2)\sqrt x/\log^2x$ assembled mechanism by mechanism, each hypothesis tested to $10^{12}$ (ratios 0.996, 1.009, 1.002).
+3. **Theorem in the random model** ([RANDOM_MODEL.md](RANDOM_MODEL.md)). In the model that keeps Wilson, the reflection orbits and Mordell, $A^*(x)\sim(16+2\sqrt2)\sqrt x/\log^2x$ almost surely, with variance $O(\sqrt x/\log^2x)$.
+4. **Out-of-sample test at $10^{14}$** on Rusakiewicz's list ([PRIOR_WORK.md](PRIOR_WORK.md)):
+   * two-prime terms: 210,892 observed against 211,127 predicted (ratio 0.9989, $z=-0.51$);
+   * share of the witness family $n=(q-1)/2$: 4.34%, against 4.40% predicted;
+   * terms with $\Omega\ge3$: 689 observed against 628 predicted, flagged as a possible correlation not in the model.
+5. **Special indices** ([SPECIAL_INDICES.md](SPECIAL_INDICES.md)), short consequences of Gauss's congruences:
+   * $\frac{p-1}4,\frac{3(p-1)}4,\frac{p-1}3$ never satisfy $n!\equiv-1\pmod p$;
+   * $\frac{2(p-1)}3$ does only when $4p=1+27s^2$, and then $((p-1)/3)!$ is a cube root of unity;
+   * checked for all primes $p\equiv1\pmod3$ up to $2\cdot10^6$. Probably classical.
+6. **#1072** ([SIDE_1072.md](SIDE_1072.md)): the model's limiting distribution of $f(p)/p$ matches the data for $p\le10^6$ to two or three decimals; this includes the density $\frac34e^{-3/4}$ of primes with $f(p)=p-1$ (also implied by the BHT model).
 
-4. **Upper bound** ([proof](UPPER_BOUND.md)): $A(x)\le(2e^{-\gamma}/\sqrt3+o(1))\,x/\sqrt{\log x\log\log x}$. It combines a divisor count of $n!+1$ with Stewart's bound $|N_p|\ll p^{2/3}$. We know of no earlier bound better than $x/\log\log x$.
-5. **Conditional negative answer** ([proofs and tests](CONDITIONAL.md)).
-   * If $(p-1)!\equiv-1\pmod q$ holds for at least $y^c$ pairs of primes $p\le y<q\le y^K$ (some fixed $K$ and $c>0$), then $A(x)\ge\frac12x^{c/(K+1)}$ infinitely often. The model predicts $\approx\pi(y)\log K$ such pairs.
-   * The answer is also no under a hypothesis free of primality ([incidence criterion](PIGEONHOLE.md)).
-   * Under asymptotic forms of the hypotheses, $A(x)\sim(16+2\sqrt2)\sqrt x/\log^2x$.
-   * Each hypothesis is tested separately up to $10^{12}$: the three mechanisms give ratios 0.996, 1.009 and 1.002 to their models.
-   * A positive answer would force the residues of $n!$ modulo $n+1$ and modulo a prime $q>n+1$ to be almost exclusive at $-1$. In the data they are independent.
-
-6. **Random-model theorem** ([proof](RANDOM_MODEL.md)): in the structured random model (Wilson, reflection orbits, Mordell), $A^*(x)\sim(16+2\sqrt2)\sqrt x/\log^2x$ almost surely, with variance $O(\sqrt x/\log^2x)$. The data at $10^{12}$ are within one standard deviation of each model mechanism.
-
-The model also predicts the full limiting distribution of $f(p)/p$ in #1072, including the density $\frac34e^{-3/4}\approx0.354$ of primes with $f(p)=p-1$. The data for $p\le10^6$ agree to two or three decimal places ([details](SIDE_1072.md)).
-
-The problem remains open: neither $A(x)\ge x^{c}$ unconditionally nor any power-saving upper bound is proved. These computations and arguments were developed with Claude (Anthropic). Independent review would be welcome.
+The problem remains open. All of this was done with Claude (Anthropic, Opus models). No human mathematician has reviewed it.

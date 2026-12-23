@@ -2,7 +2,9 @@
 
 [Problem 1073](https://www.erdosproblems.com/1073) asks: let $A(x)$ count the composite $u<x$ with $u\mid n!+1$ for some $n$. Is $A(x)\le x^{o(1)}$? The sequence is OEIS [A256519](https://oeis.org/A256519): 25, 121, 169, 437, 551, …
 
-**Prediction (23 December 2026): the answer is no.** A parameter-free random model gives
+> **Prior work (see [PRIOR_WORK.md](PRIOR_WORK.md)).** The upper bound $x/\sqrt{\log x\log\log x}$, the list to $10^{12}$ and the constant $16+2\sqrt2$ were obtained earlier by B. Jain (Zenodo, 12 Dec 2026). J. Rusakiewicz (21 Dec 2026) proved the stronger bound $A(x)\le(0.5926+o(1))x/\log x$ and extended the list to $10^{14}$. Their data agree with ours. On his data the model's two-prime count is within 0.11% at $10^{14}$.
+
+**Prediction: the answer is no** (as also predicted by Jain). A parameter-free random model gives
 $$A(x)\sim(16+2\sqrt2)\,\frac{\sqrt x}{(\log x)^2}.$$
 Its finite form matches the exact count to within 3% for $10^8\le x\le10^{12}$. The model has three ingredients, each checked against the data:
 * $\mathbb E|N_p|=9/4$, where $N_p=\{n<p: n!\equiv-1 \bmod p\}$. This comes from Wilson's theorem, a reflection pairing, and Mordell's theorem on $((p-1)/2)!$.
@@ -12,7 +14,7 @@ Its finite form matches the exact count to within 3% for $10^8\le x\le10^{12}$. 
 See [NOTE.md](NOTE.md). The prediction is heuristic. **The problem remains open.**
 
 **Proved results.**
-* **Upper bound** ([UPPER_BOUND.md](UPPER_BOUND.md)): $A(x)\le(0.6484+o(1))\,x/\sqrt{\log x\log\log x}$. We know of no earlier bound better than the trivial $x/\log\log x$. It combines a divisor count of $n!+1$ with Stewart's lemma $|N_p|\ll p^{2/3}$.
+* **Upper bound** ([UPPER_BOUND.md](UPPER_BOUND.md)): $A(x)\le(0.6484+o(1))\,x/\sqrt{\log x\log\log x}$, via a divisor count of $n!+1$ and Stewart's lemma. The same order was obtained earlier by Jain, and it is superseded by Rusakiewicz's $x/\log x$.
 * **Incidence criterion** ([PIGEONHOLE.md](PIGEONHOLE.md)): the answer is no as soon as $\#\{(n,q): n\le N,\ q\le N^K \text{ prime},\ q\mid n!+1\}\ge N+N^{2/3+\delta}$ infinitely often, for some fixed $K$. The data give $1.48N$ at $N=1000$, $K=3$, in agreement with the model $\approx\frac94\pi(N)+N\log K$. Unconditionally only $\pi(N)$ is known. Closing this gap, which amounts to equidistribution of $n!\bmod q$ at level $N^K$ with $K>e$, is where a solution would have to come from.
 * **Wilson quotients:** $A(x)\ge\#\{p: p\,P^-(\tfrac{(p-1)!+1}{p})<x\}$.
 * **Conditional answer** ([CONDITIONAL.md](CONDITIONAL.md)):
@@ -51,6 +53,7 @@ See [NOTE.md](NOTE.md). The prediction is heuristic. **The problem remains open.
 | [incidences.c](incidences.c), [pigeonhole_check.py](pigeonhole_check.py) | incidence counts $I(N,Q)$ for the criterion |
 | [wilson_check.c](wilson_check.c), [mordell_primes.c](mordell_primes.c), [mechanism_check.py](mechanism_check.py), [hypothesis_check.py](hypothesis_check.py) | tests of the hypotheses of CONDITIONAL.md |
 | [model_terms.py](model_terms.py) | model expectation of three-prime terms and size of fluctuations |
+| [composition_1e14.log](composition_1e14.log) | out-of-sample test of the model on Rusakiewicz's list to $10^{14}$ |
 | [side_1072.py](side_1072.py) | distribution of $f(p)/p$ for problem #1072 |
 | [fractional_indices.py](fractional_indices.py), [third_indices.c](third_indices.c) | solutions at fractional indices $j(p-1)/m$; check of the third-index lemma to $2\cdot10^6$ |
 

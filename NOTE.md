@@ -10,7 +10,7 @@ Let $A(x)$ count the composite $u<x$ such that $u\mid n!+1$ for some $n\ge 0$. E
 
 $$A(x)=(16+2\sqrt2+o(1))\,\frac{\sqrt x}{(\log x)^2}. \tag{1}$$
 
-The model has no free parameters. Its finite form $M(x)$ (§4) matches the exact values of $A(x)$ to within 3% for every $10^{8}\le x\le 10^{12}$. At $x=10^{12}$, $A=29985$ against $M=29664$. The exact values come from a complete enumeration up to $10^{12}$ (§5). The prediction is therefore that **the answer to Erdős's question is no**: $A(x)=x^{1/2+o(1)}$. We also prove some elementary structural facts (§2–3), including a reduction of any lower bound to the smallest prime factor of Wilson quotients. We prove the first non-trivial upper bound, $A(x)\ll x/\sqrt{\log x\log\log x}$ (Theorem 5). We also reduce a negative answer to an explicit statement about the small prime factors of $n!+1$ (§6, incidence criterion). We do **not** prove (1), nor even $A(x)\ge x^{c}$ for some fixed $c>0$. §6 explains why both directions seem to need new ideas.
+The model has no free parameters. Its finite form $M(x)$ (§4) matches the exact values of $A(x)$ to within 3% for every $10^{8}\le x\le 10^{12}$. At $x=10^{12}$, $A=29985$ against $M=29664$. The exact values come from a complete enumeration up to $10^{12}$ (§5). The prediction is therefore that **the answer to Erdős's question is no**: $A(x)=x^{1/2+o(1)}$. We also prove some elementary structural facts (§2–3), including a reduction of any lower bound to the smallest prime factor of Wilson quotients. We prove the upper bound $A(x)\ll x/\sqrt{\log x\log\log x}$ (Theorem 5), obtained earlier by Jain and since improved to $x/\log x$ by Rusakiewicz; the list to $10^{12}$ and the constant in (1) are also in Jain's preprint ([PRIOR_WORK.md](PRIOR_WORK.md)). We also reduce a negative answer to an explicit statement about the small prime factors of $n!+1$ (§6, incidence criterion). We do **not** prove (1), nor even $A(x)\ge x^{c}$ for some fixed $c>0$. §6 explains why both directions seem to need new ideas.
 
 Notation: $P^-(u)$ is the least prime factor of $u$. For a prime $p$,
 $$N_p=\{\,1\le n<p:\ n!\equiv-1 \pmod p\,\},\qquad W_p=\frac{(p-1)!+1}{p}.$$
@@ -41,7 +41,7 @@ Consequently, a positive answer to Erdős's question has a strong consequence fo
 
 *Proof.* At most $\sqrt x$ counted $u$ are $\le\sqrt x$. Let $u\in(\sqrt x,x)$ be counted with witness $n$. By Lemma 1, $n!+1\ge u>\sqrt x$, so $n\ge c\log x/\log\log x=:y$. Then $u$ has no prime factor $\le y$. The number of such integers below $x$ is $\ll x\prod_{p\le y}(1-1/p)+2^{\pi(y)}\ll x/\log y$. ∎
 
-**Theorem 5 (23 December 2026).** $A(x)\le(2e^{-\gamma}/\sqrt3+o(1))\,x/\sqrt{\log x\log\log x}$. For witnesses $n<P^-(u)\le z$, a divisor count of $n!+1$ is combined with Stewart's bound $|N_p|\ll p^{2/3}$ [St04]. The rough numbers $P^-(u)>z$ are bounded by the sieve, and the threshold $z$ is optimised. See [UPPER_BOUND.md](UPPER_BOUND.md). Going down to $x^{1-\delta}$ seems to need control of the divisors of $n!+1$ in a given range, which is not currently available (§6).
+**Theorem 5** (same order as [Ja26]; superseded by [Ru26]). $A(x)\le(2e^{-\gamma}/\sqrt3+o(1))\,x/\sqrt{\log x\log\log x}$. For witnesses $n<P^-(u)\le z$, a divisor count of $n!+1$ is combined with Stewart's bound $|N_p|\ll p^{2/3}$ [St04]. The rough numbers $P^-(u)>z$ are bounded by the sieve, and the threshold $z$ is optimised. See [UPPER_BOUND.md](UPPER_BOUND.md). Going down to $x^{1-\delta}$ seems to need control of the divisors of $n!+1$ in a given range, which is not currently available (§6).
 
 ## 3. The structure of $N_p$
 
@@ -133,5 +133,8 @@ These computations and arguments were developed with Claude (Anthropic). Indepen
 * [St04] C. L. Stewart, *On the greatest and least prime factors of n!+1, II*, Publ. Math. Debrecen 65 (2004), 461–480.
 * [La] L. Lai, *On the largest prime divisor of n!+1*, Bull. Aust. Math. Soc. (2025); arXiv:2103.14894.
 * [Mo61] L. J. Mordell, *The congruence $((p-1)/2)!\equiv\pm1\pmod p$*, Amer. Math. Monthly 68 (1961), 145–146.
+* [Ja26] B. Jain, preprint, Zenodo doi:10.5281/zenodo.25141004 (12 Dec 2026).
+* [Ru26] J. Rusakiewicz, github.com/AshSparkSoftware/erdos-1073; erdosproblemaday.com/submission/xwnxwp (21 Dec 2026).
+* [BHT] A. Beeren, D. Harvey, T. Trudgian, arXiv:1310.2691 (2013).
 * T. F. Bloom, Erdős Problem #1073, https://www.erdosproblems.com/1073.
 * OEIS A256519.
