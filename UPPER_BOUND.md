@@ -191,7 +191,7 @@ So an improvement must use some arithmetic fact about *which* primes divide the 
 | hypothesis, uniform for $Q<p\le2Q$ | $\theta$ | constant $c(\theta)$ |
 |---|---|---|
 | none (Theorem T) | $3/5$ | $0.537960$ |
-| $\sum_p\rho_h(p)\ll\pi_Qh^{\varepsilon}$ for $h\le Q^{1/2}$ (roots of $F_h$; GRH gives it only for $h\le Q^{1/8}$) | $1/2$ | $0.454626$ |
+| $\sum_p\rho_h(p)\ll\pi_Qh^{\varepsilon}$ for $h\le Q^{1/2}$ (roots of $F_h$; GRH gives it only for $h\le Q^{1/4-\varepsilon}$) | $1/2$ | $0.454626$ |
 | triples random: common roots of $F_h,F_{h'}(X+h)$ total $\ll H^2Q^{o(1)}$ | $1/3$ | $0.311180$ |
 | $r$ consecutive solutions random: $\ll H^{r-1}\pi_QQ^{2-r+o(1)}$ | $1/r$ | $\to0$ |
 
