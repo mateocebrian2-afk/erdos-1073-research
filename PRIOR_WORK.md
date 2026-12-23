@@ -59,4 +59,5 @@ Checked against the source of Jain's paper ([BhavJain07/open-problems-results](h
 * **Theorem G** ([UPPER_BOUND.md](UPPER_BOUND.md)): under GRH, $\sum_{p<Y}|N_p|\ll Y^{13/8}\log Y$. Superseded by Theorem T.
 * The remark that an **almost-all bound for $|N_p|$** suffices in Rusakiewicz's upper-bound argument ([UPPER_BOUND.md](UPPER_BOUND.md)), correcting his Remark 2.3.1.
 * The **limiting distribution of $f(p)/p$** for #1072 and its check to $10^6$ (SIDE_1072.md). The density $\tfrac34e^{-3/4}$ itself is implied by the BHT model as transferred by Rusakiewicz.
+* The **second-order term** $1+4/L+31.66/L^2$ of the model mean and its closed integral form ([SECOND_ORDER.md](SECOND_ORDER.md)); neither Jain's paper nor Rusakiewicz's write-up has a correction term.
 * The **out-of-sample test at $10^{14}$** above, which uses Rusakiewicz's data, including the clustering correction for $\Omega\ge3$.

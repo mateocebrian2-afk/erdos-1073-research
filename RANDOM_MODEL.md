@@ -89,6 +89,8 @@ Each of these sums is $O(\sqrt x/L^3)$. This uses $h_x(p)=G(p)+o(1)$ with $G(\sq
 
 Both are summable in $k$. By Borel–Cantelli, almost surely $A^\*(x_k)=(1+O(\varepsilon))E_k$ for all large $k$. $A^\*$ is non-decreasing, and $E_{k+1}/E_k\to\sqrt{1+\varepsilon}$. So for $x_k\le x\le x_{k+1}$ the ratio $A^\*(x)/\big((16+2\sqrt2)\sqrt x/L^2\big)$ lies in $[(1-2\varepsilon)(1+\varepsilon)^{-1/2},(1+2\varepsilon)(1+\varepsilon)^{1/2}]$ eventually. Letting $\varepsilon\to0$ along a sequence proves (3). ∎
 
+*Remark.* The proof gives more than the leading term. The mean has a closed integral form and an expansion $(16+2\sqrt2)\frac{\sqrt x}{L^2}\big(1+\frac4L+\frac{31.66}{L^2}+\cdots\big)$; see [SECOND_ORDER.md](SECOND_ORDER.md).
+
 ## 3. Single-prime predictions (problem #1072)
 
 Let $f^\*(p)=\min N_p^\*$. Fix $0<t<1$.

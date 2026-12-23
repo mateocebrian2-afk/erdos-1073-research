@@ -42,6 +42,8 @@ See [NOTE.md](NOTE.md). Submissions to erdosproblemaday.com: [SUBMISSION.md](SUB
 
 **Random-model theorem** ([RANDOM_MODEL.md](RANDOM_MODEL.md)). In a random model for the sets $N_p$ that keeps Wilson's theorem, the reflection orbits and Mordell's theorem, we prove that $A^*(x)\sim(16+2\sqrt2)\sqrt x/\log^2x$ almost surely, with fluctuations of order $\sqrt{\text{mean}}$.
 
+**Second-order term** ([SECOND_ORDER.md](SECOND_ORDER.md)). In the model, $\mathbb EA^*(x)=(16+2\sqrt2)\frac{\sqrt x}{L^2}\big(1+\frac4L+\frac{31.66}{L^2}+\cdots\big)$. The coefficient 4 is exact for every mechanism. The leading term is 16–29% below the data; the closed-form integral behind the expansion is within 0.5% of the two-prime counts from $10^{11}$ to $10^{14}$. It predicts the effective exponent $\log A/\log x$ (0.3800 against 0.3803 observed at $10^{14}$), which reaches 0.45 only near $x=10^{61}$.
+
 **Second moment** ([SECOND_MOMENT.md](SECOND_MOMENT.md)). Two-prime terms cluster by witness: one $n$ can give many $u$. The dispersion $\sum_nc_n^2/\sum_nc_n$ is 1.870 at $10^{12}$ and 1.677 at $10^{14}$. The model predicts 1.874 and 1.689 with no free parameter. With this variance, the two-prime counts deviate from the model by $+0.53$ and $-0.39$ standard deviations.
 
 **Special indices** ([SPECIAL_INDICES.md](SPECIAL_INDICES.md)). The quarter indices $\frac{p-1}4,\frac{3(p-1)}4$ are never solutions of $n!\equiv-1$ (proved via Gauss's congruence). Likewise $\frac{p-1}3$ is never a solution, and $\frac{2(p-1)}3$ is one only if $4p=1+27s^2$. On those primes $((p-1)/3)!$ is a cube root of unity (proved via Gauss's binomial congruence; 24 of the 66 such primes below $2\cdot10^6$ have it equal to 1). This matches the Jacobi primes of Cosgrave–Dilcher. These thin families do not affect the asymptotics.
@@ -62,6 +64,7 @@ See [NOTE.md](NOTE.md). Submissions to erdosproblemaday.com: [SUBMISSION.md](SUB
 | [wilson_check.c](wilson_check.c), [mordell_primes.c](mordell_primes.c), [mechanism_check.py](mechanism_check.py), [hypothesis_check.py](hypothesis_check.py) | tests of the hypotheses of CONDITIONAL.md |
 | [np_scan.c](np_scan.c), [np_analysis.py](np_analysis.py), [Np_1e7.txt.gz](Np_1e7.txt.gz) | complete $N_p$ for $p\le10^7$ and the Mordell set to $1.414\cdot10^7$; tests of D\*, W\*, A\*, B\* to $10^{14}$ and of #1072 to $10^7$ |
 | [wilson_1e14.py](wilson_1e14.py) | out-of-sample test of the Wilson hypothesis W\* at $10^{13}$, $10^{14}$ |
+| [second_order.py](second_order.py) | expansion $1+4/L+31.66/L^2$ of the model mean and comparison with the counts to $10^{14}$ |
 | [second_moment.py](second_moment.py) | clustering of terms by witness: observed and predicted dispersion |
 | [model_terms.py](model_terms.py) | model expectation of three-prime terms and size of fluctuations |
 | [composition_1e14.log](composition_1e14.log) | out-of-sample test of the model on Rusakiewicz's list to $10^{14}$ |
