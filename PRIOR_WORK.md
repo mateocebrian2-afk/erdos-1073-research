@@ -2,6 +2,7 @@
 
 **23 December 2026.** Several of the results in this repository were obtained earlier, independently, by others. Both works below were also produced with Claude and are not peer reviewed.
 
+* **erdosproblemaday.com working report** on #1073 (28 July 2026, verdict PARTIAL): the elementary bound $A(x)\le(1+o(1))x/\log\log x$, the lower bound $A(x)\ge(1-o(1))\log x/(\log\log x)^2$ from Wilson's theorem, and the certified value $A(2\cdot10^8)=960$.
 * **B. Jain**, preprint, Zenodo doi:10.5281/zenodo.25141004 (12 December 2026). It contains:
   * the upper bound $A(x)\ll x/\sqrt{\log x\log\log x}$ (our [UPPER_BOUND.md](UPPER_BOUND.md));
   * the complete list of the 29,985 composite $u<10^{12}$ (our [enum_1e12.txt](enum_1e12.txt));

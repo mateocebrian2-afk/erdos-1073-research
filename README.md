@@ -11,7 +11,7 @@ Its finite form matches the exact count to within 3% for $10^8\le x\le10^{12}$. 
 * $n!\bmod q$ is uniform for the larger prime $q$.
 * A secondary family with witness $n=(q-1)/2$.
 
-See [NOTE.md](NOTE.md). The prediction is heuristic. **The problem remains open.**
+See [NOTE.md](NOTE.md). The text submitted to erdosproblemaday.com is [SUBMISSION.md](SUBMISSION.md). The prediction is heuristic. **The problem remains open.**
 
 **Proved results.**
 * **Upper bound** ([UPPER_BOUND.md](UPPER_BOUND.md)): $A(x)\le(0.6484+o(1))\,x/\sqrt{\log x\log\log x}$, via a divisor count of $n!+1$ and Stewart's lemma. The same order was obtained earlier by Jain, and it is superseded by Rusakiewicz's $x/\log x$.
@@ -64,7 +64,7 @@ See [NOTE.md](NOTE.md). The prediction is heuristic. **The problem remains open.
 | [composition_1e14.log](composition_1e14.log) | out-of-sample test of the model on Rusakiewicz's list to $10^{14}$ |
 | [side_1072.py](side_1072.py) | distribution of $f(p)/p$ for problem #1072 |
 | [fractional_indices.py](fractional_indices.py), [third_indices.c](third_indices.c) | solutions at fractional indices $j(p-1)/m$; check of the third-index lemma to $2\cdot10^6$ |
-| [jacobi_family.c](jacobi_family.c), [jacobi_bh.py](jacobi_bh.py), [structured_scan.py](structured_scan.py) | the doubly forced family: cube roots $((q-1)/3)!$ for $s\le12000$ ([jf_12000.txt](jf_12000.txt)), Bateman–Horn comparison, members ([jacobi_members.txt](jacobi_members.txt)), scan of the $10^{14}$ list for fractional witnesses |
+| [jacobi_family.c](jacobi_family.c), [jacobi_bh.py](jacobi_bh.py), [structured_scan.py](structured_scan.py), [verify_family.c](verify_family.c), [stewart_check.py](stewart_check.py) | the doubly forced family: cube roots $((q-1)/3)!$ for $s\le12000$ ([jf_12000.txt](jf_12000.txt)), Bateman–Horn comparison, members ([jacobi_members.txt](jacobi_members.txt)), scan of the $10^{14}$ list for fractional witnesses |
 
 Build: `gcc -O3 -march=native -fopenmp -o enumerate enumerate.c -lm`.
 
