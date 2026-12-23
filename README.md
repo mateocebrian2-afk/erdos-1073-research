@@ -34,7 +34,9 @@ See [NOTE.md](NOTE.md). The prediction is heuristic. **The problem remains open.
 |---|---|---|---|---|---|
 | $A(x)$ | 131 | 719 | 4562 | 11602 | **29985** |
 
-**Random-model theorem** ([RANDOM_MODEL.md](RANDOM_MODEL.md)). In a random model for the sets $N_p$ that keeps Wilson's theorem, the reflection orbits and Mordell's theorem, we prove that $A^*(x)\sim(16+2\sqrt2)\sqrt x/\log^2x$ almost surely, with Poisson-size fluctuations. The data at $10^{12}$ lie within $0.54$ standard deviations of the model for two-prime terms; three-prime terms give 204 observed against 217 predicted.
+**Random-model theorem** ([RANDOM_MODEL.md](RANDOM_MODEL.md)). In a random model for the sets $N_p$ that keeps Wilson's theorem, the reflection orbits and Mordell's theorem, we prove that $A^*(x)\sim(16+2\sqrt2)\sqrt x/\log^2x$ almost surely, with fluctuations of order $\sqrt{\text{mean}}$.
+
+**Second moment** ([SECOND_MOMENT.md](SECOND_MOMENT.md)). Two-prime terms cluster by witness: one $n$ can give many $u$. The dispersion $\sum_nc_n^2/\sum_nc_n$ is 1.870 at $10^{12}$ and 1.677 at $10^{14}$. The model predicts 1.874 and 1.689 with no free parameter. With this variance, the two-prime counts deviate from the model by $+0.53$ and $-0.39$ standard deviations.
 
 **Special indices** ([SPECIAL_INDICES.md](SPECIAL_INDICES.md)). The quarter indices $\frac{p-1}4,\frac{3(p-1)}4$ are never solutions of $n!\equiv-1$ (proved via Gauss's congruence). Likewise $\frac{p-1}3$ is never a solution, and $\frac{2(p-1)}3$ is one only if $4p=1+27s^2$. On those primes $((p-1)/3)!$ is a cube root of unity (proved via Gauss's binomial congruence; 24 of the 66 such primes below $2\cdot10^6$ have it equal to 1). This matches the Jacobi primes of Cosgrave–Dilcher. These thin families do not affect the asymptotics.
 
@@ -52,6 +54,7 @@ See [NOTE.md](NOTE.md). The prediction is heuristic. **The problem remains open.
 | [heuristic2.py](heuristic2.py), [constant_check.py](constant_check.py) | model $M(x)$, $N_p$ statistics, comparison tables |
 | [incidences.c](incidences.c), [pigeonhole_check.py](pigeonhole_check.py) | incidence counts $I(N,Q)$ for the criterion |
 | [wilson_check.c](wilson_check.c), [mordell_primes.c](mordell_primes.c), [mechanism_check.py](mechanism_check.py), [hypothesis_check.py](hypothesis_check.py) | tests of the hypotheses of CONDITIONAL.md |
+| [second_moment.py](second_moment.py) | clustering of terms by witness: observed and predicted dispersion |
 | [model_terms.py](model_terms.py) | model expectation of three-prime terms and size of fluctuations |
 | [composition_1e14.log](composition_1e14.log) | out-of-sample test of the model on Rusakiewicz's list to $10^{14}$ |
 | [side_1072.py](side_1072.py) | distribution of $f(p)/p$ for problem #1072 |

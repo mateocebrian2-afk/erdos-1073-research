@@ -13,7 +13,8 @@
    * the conditional asymptotic $(16+2\sqrt2)\sqrt x/\log^2x$ assembled mechanism by mechanism, each hypothesis tested to $10^{12}$ (ratios 0.996, 1.009, 1.002).
 3. **Theorem in the random model** ([RANDOM_MODEL.md](RANDOM_MODEL.md)). In the model that keeps Wilson, the reflection orbits and Mordell, $A^*(x)\sim(16+2\sqrt2)\sqrt x/\log^2x$ almost surely, with variance $O(\sqrt x/\log^2x)$.
 4. **Out-of-sample test at $10^{14}$** on Rusakiewicz's list ([PRIOR_WORK.md](PRIOR_WORK.md)):
-   * two-prime terms: 210,892 observed against 211,127 predicted (ratio 0.9989, $z=-0.51$);
+   * two-prime terms: 210,892 observed against 211,127 predicted (ratio 0.9989, $z=-0.39$ with the model's own variance);
+   * second moment ([SECOND_MOMENT.md](SECOND_MOMENT.md)): the dispersion of terms by witness is 1.870 at $10^{12}$ and 1.677 at $10^{14}$; the model predicts 1.874 and 1.689, with no free parameter;
    * share of the witness family $n=(q-1)/2$: 4.34%, against 4.40% predicted;
    * terms with $\Omega\ge3$: 689 observed against 628 predicted. The excess is not significant ($z=+0.95$) once clustering is counted: the 689 terms come from 356 witnesses, with dispersion factor 6.75.
 5. **Special indices** ([SPECIAL_INDICES.md](SPECIAL_INDICES.md)), short consequences of Gauss's congruences:

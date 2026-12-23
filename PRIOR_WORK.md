@@ -24,7 +24,7 @@ The model has no free parameters, and our tests stopped at $10^{12}$. Rusakiewic
 
 | part | observed | model | ratio | $z$ (Poisson) |
 |---|---|---|---|---|
-| two distinct primes | 210,892 | 211,127.1 | 0.9989 | −0.51 |
+| two distinct primes | 210,892 | 211,127.1 | 0.9989 | −0.51 (Poisson); −0.39 with clustering ([SECOND_MOMENT.md](SECOND_MOMENT.md)) |
 | $\Omega=3$ | 648 | 599.9 | 1.080 | +1.96 (Poisson) |
 | $\Omega\ge4$ | 41 | 27.6 | 1.487 | +2.56 (Poisson) |
 | $\Omega\ge3$, clustering-corrected | 689 | 627.5 | 1.098 | **+0.95** |

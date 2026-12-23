@@ -2,7 +2,7 @@
 
 **Mateo Cebrián Fraile** · 23 December 2026 · A theorem about a probabilistic model, in the spirit of Cramér's model for primes. It does not prove anything about the true factorials. Not peer reviewed.
 
-The heuristic of [NOTE.md](NOTE.md) is made precise here. The model keeps every structural fact about the sets $N_p=\{n<p:\ n!\equiv-1\pmod p\}$ that we know (Wilson's theorem, the reflection, Mordell's theorem). Everything else is replaced by independent randomness. We prove that, almost surely, the model count satisfies the conjectured asymptotic $(16+2\sqrt2)\sqrt x/(\log x)^2$, with Poisson-size fluctuations. The same model predicts the full distribution of $f(p)=\min N_p$ in problem #1072. That prediction matches the data for $p\le10^6$ to two or three decimal places ([SIDE_1072.md](SIDE_1072.md)). This tests the single-prime part of the model. The two-prime part is tested in [CONDITIONAL.md](CONDITIONAL.md) §5.
+The heuristic of [NOTE.md](NOTE.md) is made precise here. The model keeps every structural fact about the sets $N_p=\{n<p:\ n!\equiv-1\pmod p\}$ that we know (Wilson's theorem, the reflection, Mordell's theorem). Everything else is replaced by independent randomness. We prove that, almost surely, the model count satisfies the conjectured asymptotic $(16+2\sqrt2)\sqrt x/(\log x)^2$, with fluctuations of order $\sqrt{\text{mean}}$ (asymptotically Poisson; at accessible $x$ the clustering of terms by witness roughly doubles the variance, [SECOND_MOMENT.md](SECOND_MOMENT.md)). The same model predicts the full distribution of $f(p)=\min N_p$ in problem #1072. That prediction matches the data for $p\le10^6$ to two or three decimal places ([SIDE_1072.md](SIDE_1072.md)). This tests the single-prime part of the model. The two-prime part is tested in [CONDITIONAL.md](CONDITIONAL.md) §5.
 
 ## 1. The model
 
@@ -34,7 +34,7 @@ This mirrors Lemma 1 of the note: $u\mid n!+1$ exactly when $n!\equiv-1$ modulo 
 2. $\operatorname{Var}A^\*(x)=O(\sqrt x/L^2)$.
 3. Almost surely, $A^\*(x)\sim(16+2\sqrt2)\sqrt x/L^2$ as $x\to\infty$.
 
-So in the model the answer to Erdős's question is "no" with probability 1, at the conjectured rate. The fluctuations are of order $\sqrt{\mathbb E A^\*}$. In the data, the deviations of the two-prime counts from their model values at $10^{12}$ are $-0.41$, $+1.08$, $+0.07$ standard deviations for the W, A, B mechanisms, and $+0.54$ overall ([model_terms.log](model_terms.log)).
+So in the model the answer to Erdős's question is "no" with probability 1, at the conjectured rate. The fluctuations are of order $\sqrt{\mathbb E A^\*}$, but the ratio of variance to mean tends to 1 only at the rate $1+O(1/\log x)$. At $10^{12}$–$10^{14}$ the clustering of terms by witness makes it 1.7–1.9, in the model and in the data alike ([SECOND_MOMENT.md](SECOND_MOMENT.md)). In the data, the two-prime counts at $10^{12}$ deviate from their model values by $-0.41$, $+1.08$ and $+0.07$ Poisson standard deviations for the W, A, B mechanisms, and $+0.54$ overall ([model_terms.log](model_terms.log)); with the clustering, the overall figure is about $+0.4$.
 
 ### Proof
 

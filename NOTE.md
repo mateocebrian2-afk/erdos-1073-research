@@ -121,7 +121,7 @@ The 1,292 terms of type (b), 4.3%, match the predicted share $(2\sqrt2-2)/(16+2\
 
   Each hypothesis is checked separately against the data up to $10^{12}$. The three mechanisms match their models with ratios 0.996, 1.009 and 1.002. A positive answer would force the residues of $n!$ modulo the coprime moduli $n+1$ and $q$ to be almost exclusive at $-1$. In the data they are independent (ratio 0.985–1.007).
 
-* **Rigorous random model** ([RANDOM_MODEL.md](RANDOM_MODEL.md)). In the structured random model that keeps Wilson, the reflection orbits and Mordell's theorem, we prove $A^*(x)\sim(16+2\sqrt2)\sqrt x/L^2$ almost surely, with variance $O(\sqrt x/L^2)$. In the data, the two-prime terms deviate by $+0.54$ standard deviations from the model at $10^{12}$, and the three-prime terms give 204 observed against 217 predicted.
+* **Rigorous random model** ([RANDOM_MODEL.md](RANDOM_MODEL.md)). In the structured random model that keeps Wilson, the reflection orbits and Mordell's theorem, we prove $A^*(x)\sim(16+2\sqrt2)\sqrt x/L^2$ almost surely, with variance $O(\sqrt x/L^2)$. In the data, the two-prime terms deviate by $+0.53$ standard deviations from the model at $10^{12}$ and $-0.39$ at $10^{14}$, once the clustering of terms by witness is counted. The model predicts that clustering to within 1% ([SECOND_MOMENT.md](SECOND_MOMENT.md)).
 
 Open directions: prove W(K, c) for some $K$ and $c>0$, i.e. a lower bound for solutions of $n!\equiv-1$ modulo $(n+1)q$; obtain any power-saving upper bound; extend the enumeration (the cost is linear in $x$).
 

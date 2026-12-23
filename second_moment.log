@@ -1,0 +1,6 @@
+x=1e12: two-prime terms 29758, witnesses 23067, largest cluster 17
+   dispersion observed 1.8702, model 1.8742; model mean (Mertens approx.) 29750
+   z against E2=29632.6: Poisson +0.73, with model dispersion +0.53
+x=1e14: two-prime terms 210892, witnesses 171258, largest cluster 24
+   dispersion observed 1.6768, model 1.6888; model mean (Mertens approx.) 211329
+   z against E2=211127.1: Poisson -0.51, with model dispersion -0.39
