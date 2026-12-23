@@ -1,0 +1,8 @@
+Q=65536 primes=5709
+  M= 8: primes with a value taken 3 times in some window of length M:     0  (0.00%)   proved bound 32
+  M=12: primes with a value taken 3 times in some window of length M:     1  (0.02%)   proved bound 196
+  M=16: primes with a value taken 3 times in some window of length M:     2  (0.04%)   proved bound 693
+  M=24: primes with a value taken 3 times in some window of length M:     5  (0.09%)   proved bound 4033
+  M=32: primes with a value taken 3 times in some window of length M:    20  (0.35%)   proved bound 13916
+  M=48: primes with a value taken 3 times in some window of length M:    65  (1.14%)   proved bound 78788
+  M=64: primes with a value taken 3 times in some window of length M:   122  (2.14%)   proved bound 267689

@@ -144,7 +144,7 @@ For a single prime the bound is useless, because $v_p(R_{h,h'})$ can be as large
 * *Rusakiewicz's constant, unconditionally.* His Remark 2.3.1 needs only $G(Y)\le CY^{1+\theta}$. With $\theta=3/5$,
 $$A(x)\ \le\ (0.537960\ldots+o(1))\,\frac{x}{\log x},$$
 against $0.592551$ from Stewart's bound and $0.558517$ from GRH ([c_theta.py](c_theta.py); terms $0.470004$, $0.063784$, $0.004023$, $0.000146$). The semiprimes $pq$ now enter only for $p\ge x^{5/13}$ instead of $x^{3/8}$.
-* *Almost all primes.* For all but $O(Q^{1-\varepsilon})$ primes $p\in(Q,2Q]$, every $\lambda\not\equiv0$ is taken by $n!$, $n<p$, at most $p^{3/5+\varepsilon}$ times.
+* *Almost all primes.* For all but $O(Q^{1-\varepsilon})$ primes $p\in(Q,2Q]$, every $\lambda\not\equiv0$ is taken by $n!$, $n<p$, at most $p^{3/5+\varepsilon}$ times. On short intervals more is true; see [FACTORIALS_MOD_P.md](FACTORIALS_MOD_P.md). For example, for almost all $p$ no value is taken more than twice on any interval of length $\le p^{1/4-\delta}$.
 * *Structured witnesses (Theorem S′).* Use Theorem T in place of Lemmas S and A in the proof of Theorem S.
   * Case (i) is $G(\sqrt x)\ll x^{4/5}(\log x)^{-4/5}$.
   * In case (ii), the blocks $Q<\sqrt x$ give $\ll Q^{8/5}(\log Q)^{-4/5}$ each.
