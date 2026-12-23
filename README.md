@@ -11,7 +11,7 @@ Its finite form matches the exact count to within 3% for $10^8\le x\le10^{12}$. 
 * $n!\bmod q$ is uniform for the larger prime $q$.
 * A secondary family with witness $n=(q-1)/2$.
 
-See [NOTE.md](NOTE.md). The text submitted to erdosproblemaday.com is [SUBMISSION.md](SUBMISSION.md). The prediction is heuristic. **The problem remains open.**
+See [NOTE.md](NOTE.md). The text submitted to erdosproblemaday.com on 23 December 2026 (reference hqfz4c, verdict pending) is [SUBMISSION.md](SUBMISSION.md). The prediction is heuristic. **The problem remains open.**
 
 **Proved results.**
 * **Upper bound** ([UPPER_BOUND.md](UPPER_BOUND.md)): $A(x)\le(0.6484+o(1))\,x/\sqrt{\log x\log\log x}$, via a divisor count of $n!+1$ and Stewart's lemma. The same order was obtained earlier by Jain, and it is superseded by Rusakiewicz's $x/\log x$.

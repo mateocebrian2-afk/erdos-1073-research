@@ -1,6 +1,6 @@
 **Erdős #1073 — structured witnesses: a power saving $O(x^{6/7})$, a doubly forced family, and conditional negative answers**
 
-Mateo Cebrián Fraile · 23 December 2026 · repository: https://github.com/mateocebrian2-afk/erdos-1073-research
+Mateo Cebrián Fraile · 23 December 2026 · submitted to erdosproblemaday.com on 23 December 2026 (reference hqfz4c, verdict pending) · repository: https://github.com/mateocebrian2-afk/erdos-1073-research
 
 **What is ours and what is not.** We do not settle the question.
 * *Not ours:*
