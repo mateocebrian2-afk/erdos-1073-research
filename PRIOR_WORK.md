@@ -31,6 +31,7 @@ The model has no free parameters, and our tests stopped at $10^{12}$. Rusakiewic
 
 * Witnesses of the two-prime terms: 89,305 Wilson ($n=p-1$), 22,455 with $n=(p-1)/2$, 9,154 with $n=(q-1)/2$ and 89,978 generic.
 * The share of the family $n=(q-1)/2$ is 4.34%, against the predicted $(2\sqrt2-2)/(16+2\sqrt2)=4.40\%$.
+* The Wilson terms alone: 89,305 against the hypothesis W\* value 89,751.2, ratio 0.995 ([wilson_1e14.log](wilson_1e14.log)).
 * No $u<10^{14}$ has two witnesses; there are 7 prime squares and 4 other non-squarefree terms.
 
 The two-prime part, which carries the asymptotic, is confirmed.

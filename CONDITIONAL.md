@@ -147,6 +147,10 @@ The total is $(8\sqrt2-8)\sqrt x/L^2$. ∎
 | $10^{10}$ | 1916 / 1897.4 | 1.010 | 2366 / 2324.0 | 1.018 | 201 / 193.2 | 1.040 | 1.73% |
 | $10^{11}$ | 4796 / 4843.3 | 0.990 | 6163 / 6024.3 | 1.023 | 510 / 496.5 | 1.027 | 1.15% |
 | $10^{12}$ | 12565 / 12610.9 | 0.996 | 15901 / 15765.1 | 1.009 | 1292 / 1289.6 | 1.002 | 0.76% |
+| $10^{13}$ | 33138 / 33399.7 | 0.992 | | | | | |
+| $10^{14}$ | 89305 / 89751.2 | 0.995 | | | | | |
+
+The rows for $10^{13}$ and $10^{14}$ are out of sample: they use J. Rusakiewicz's lists ([PRIOR_WORK.md](PRIOR_WORK.md)), with the model sum computed by [wilson_1e14.py](wilson_1e14.py) ([log](wilson_1e14.log)). A\* and B\* cannot be tested there yet, because they need $N_p$ for all $p\le10^7$ and $\mathcal Q_M$ up to $1.4\cdot10^7$. The Wilson counts run 0.4–0.8% below the model at all three points. The points are nested, so they are not independent; at $10^{14}$ the gap is 1.5 Poisson standard deviations, and less once clustering is counted.
 
 **D\*, D$_M$\*.**
 * Mean of $|N_p|-1$ over $30000\le p<10^6$: 1.2509, against 5/4.

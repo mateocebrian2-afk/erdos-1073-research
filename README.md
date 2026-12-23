@@ -54,6 +54,7 @@ See [NOTE.md](NOTE.md). The prediction is heuristic. **The problem remains open.
 | [heuristic2.py](heuristic2.py), [constant_check.py](constant_check.py) | model $M(x)$, $N_p$ statistics, comparison tables |
 | [incidences.c](incidences.c), [pigeonhole_check.py](pigeonhole_check.py) | incidence counts $I(N,Q)$ for the criterion |
 | [wilson_check.c](wilson_check.c), [mordell_primes.c](mordell_primes.c), [mechanism_check.py](mechanism_check.py), [hypothesis_check.py](hypothesis_check.py) | tests of the hypotheses of CONDITIONAL.md |
+| [wilson_1e14.py](wilson_1e14.py) | out-of-sample test of the Wilson hypothesis W\* at $10^{13}$, $10^{14}$ |
 | [second_moment.py](second_moment.py) | clustering of terms by witness: observed and predicted dispersion |
 | [model_terms.py](model_terms.py) | model expectation of three-prime terms and size of fluctuations |
 | [composition_1e14.log](composition_1e14.log) | out-of-sample test of the model on Rusakiewicz's list to $10^{14}$ |
