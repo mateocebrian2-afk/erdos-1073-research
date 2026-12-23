@@ -15,6 +15,11 @@ See [NOTE.md](NOTE.md). The prediction is heuristic. **The problem remains open.
 * **Upper bound** ([UPPER_BOUND.md](UPPER_BOUND.md)): $A(x)\le(0.6484+o(1))\,x/\sqrt{\log x\log\log x}$. This is the first bound better than the trivial $x/\log\log x$. It combines a divisor count of $n!+1$ with Stewart's lemma $|N_p|\ll p^{2/3}$.
 * **Incidence criterion** ([PIGEONHOLE.md](PIGEONHOLE.md)): the answer is no as soon as $\#\{(n,q): n\le N,\ q\le N^K \text{ prime},\ q\mid n!+1\}\ge N+N^{2/3+\delta}$ infinitely often, for some fixed $K$. The data give $1.48N$ at $N=1000$, $K=3$, in agreement with the model $\approx\frac94\pi(N)+N\log K$. Unconditionally only $\pi(N)$ is known. Closing this gap, which amounts to equidistribution of $n!\bmod q$ at level $N^K$ with $K>e$, is where a solution would have to come from.
 * **Wilson quotients:** $A(x)\ge\#\{p: p\,P^-(\tfrac{(p-1)!+1}{p})<x\}$.
+* **Conditional answer** ([CONDITIONAL.md](CONDITIONAL.md)):
+  * The answer is no if $(p-1)!\equiv-1\pmod q$ for at least $y^c$ pairs of primes $p\le y<q\le y^K$, for some fixed $K$ and $c>0$. The random model predicts $\approx\pi(y)\log K$ pairs.
+  * Under the asymptotic forms of the hypotheses, $A(x)\ge(8+o(1))\sqrt x/\log^2x$, and $A(x)\sim(16+2\sqrt2)\sqrt x/\log^2x$ with all three mechanisms.
+  * Every hypothesis is tested on the data up to $10^{12}$, with ratios 0.996, 1.009 and 1.002 for the three mechanisms.
+  * A positive answer would require the residues of $n!$ modulo $n+1$ and modulo a prime $q>n+1$ to be almost exclusive at $-1$. In the data they are independent.
 
 **Exact enumeration.** Every composite $u<10^{12}$ dividing some $n!+1$ is listed with its least witness $n$, in [enum_1e12.txt](enum_1e12.txt). Five checks were made:
 * brute force to $10^7$;
@@ -40,6 +45,7 @@ See [NOTE.md](NOTE.md). The prediction is heuristic. **The problem remains open.
 | [verify_terms.c](verify_terms.c) | re-checks each listed term directly |
 | [heuristic2.py](heuristic2.py), [constant_check.py](constant_check.py) | model $M(x)$, $N_p$ statistics, comparison tables |
 | [incidences.c](incidences.c), [pigeonhole_check.py](pigeonhole_check.py) | incidence counts $I(N,Q)$ for the criterion |
+| [wilson_check.c](wilson_check.c), [mordell_primes.c](mordell_primes.c), [mechanism_check.py](mechanism_check.py), [hypothesis_check.py](hypothesis_check.py) | tests of the hypotheses of CONDITIONAL.md |
 
 Build: `gcc -O3 -march=native -fopenmp -o enumerate enumerate.c -lm`.
 

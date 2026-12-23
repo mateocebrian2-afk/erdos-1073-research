@@ -114,7 +114,14 @@ The 1,292 terms of type (b), 4.3%, match the predicted share $(2\sqrt2-2)/(16+2\
 * **Disproof: the incidence criterion.** By [PIGEONHOLE.md](PIGEONHOLE.md), the answer is no as soon as $\#\{(n,q): n\le N,\ q\le N^K,\ q\mid n!+1\}\ge N+N^{2/3+\delta}$ for infinitely many $N$. That is, $n!+1$ should have on average slightly more than one prime factor below a fixed power of $N$. The model predicts $\approx N\log K$ for $K>e$, and the data agree within 1–3%: at $N=1000$, $K=3$ there are $1.48N$ incidences. Unconditionally only $\pi(N)$ is known. The statement needed is an equidistribution of $n!\bmod q$ at level $N^K$, $K>e$, above the reach of sieve methods. A second route, via Lemma 3: By Lemma 3 it would suffice to show that, for $\gg y^{c'}$ primes $p\le y$, $W_p$ has a prime factor below $p^{K}$. Equivalently, $(p-1)!\equiv-1\pmod q$ for some prime $q\in(p,p^K)$. Current results on factorials modulo primes give bounds on the number of solutions and on value sets (Garaev–Luca–Shparlinski and recent work). They do not give lower bounds of this kind.
 * **Upper bounds.** Theorem 5 is the limit of the divisor method. The loss comes from the $z$-rough integers, about which nothing factorial-specific is known. Even $|N_p|=O(1)$ would only bring the method down to about $x\log\log x/\log x$. A power saving would need genuinely new information on which rough integers divide some $n!+1$.
 
-Open directions: prove (1) under an explicit equidistribution hypothesis for $\{(p-1)!\bmod q\}$; obtain any power-saving upper bound; extend the enumeration (the cost is linear in $x$).
+* **Conditional answer** ([CONDITIONAL.md](CONDITIONAL.md)). The answer is no under any of the following hypotheses, each of which says that factorials modulo primes behave as in the random model:
+  * (Theorem 1) $(p-1)!\equiv-1\pmod q$ for at least $y^c$ pairs $p\le y<q\le y^K$. Only a vanishing fraction of the predicted $\pi(y)\log K$ is needed.
+  * (Theorem 2) a positive proportion of the predicted incidences, with no primality involved.
+  * (Theorem 4) Under the asymptotic forms, $A(x)\ge(8+o(1))\sqrt x/L^2$ from the Wilson mechanism alone, and $A(x)\sim(16+2\sqrt2)\sqrt x/L^2$ from all of them.
+
+  Each hypothesis is checked separately against the data up to $10^{12}$. The three mechanisms match their models with ratios 0.996, 1.009 and 1.002. A positive answer would force the residues of $n!$ modulo the coprime moduli $n+1$ and $q$ to be almost exclusive at $-1$. In the data they are independent (ratio 0.985–1.007).
+
+Open directions: prove W(K, c) for some $K$ and $c>0$, i.e. a lower bound for solutions of $n!\equiv-1$ modulo $(n+1)q$; obtain any power-saving upper bound; extend the enumeration (the cost is linear in $x$).
 
 These computations and arguments were developed with Claude (Anthropic). Independent review is welcome.
 

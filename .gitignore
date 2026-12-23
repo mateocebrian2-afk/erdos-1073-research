@@ -4,3 +4,5 @@ verify_independent
 verify_terms
 raw_*.txt
 incidences
+wilson_check
+mordell_primes
