@@ -140,6 +140,15 @@ For a single prime the bound is useless, because $v_p(R_{h,h'})$ can be as large
 * On the complete $N_p$, $p<10^7$: the start of every consecutive triple is a common root (20,000 sampled), and the per-prime inequality holds with $H\le9$ for every prime.
 * Consecutive triples with both gaps $\le20$ are almost absent from the data: 3 in all blocks $(Q,2Q]$ with $2^{10}\le Q\le2^{22}$, against proved bounds of $11{,}000$ to $24{,}000$ per block.
 
+*Independent check (second session, 23 December 2026).* We re-derived every step of Lemma T, Theorem T and Lemma I without finding a gap:
+* the Sylvester-rank/Smith-form step for the valuations;
+* the irreducibility argument that gives $R_{h,h'}\ne0$, including $h=h'$;
+* the root bound $|\theta|<h+2$ and the size bound;
+* the count of long gaps ($<M/(H+1)$, each in at most two triples);
+* the choice $H\asymp(MQ/\log Q)^{1/5}$.
+
+The constant was recomputed by a different method: Gauss–Legendre quadrature at each level of the recursion, in [c_theta_check.py](c_theta_check.py) ([log](c_theta_check.log)). The terms $s\le5$ give $0.537956$ for $\theta=3/5$, against $0.537960$ with all terms; for $\theta=2/3$ and $5/8$ they give $0.592546$ and $0.558513$. The remaining step, from $G(Y)\ll Y^{1+\theta}$ to $c(\theta)$, is Rusakiewicz's Remark 2.3.1, with thresholds $Y_s=x^{1/(s+\theta)-o(1)}$. We checked that only the exponent of $G$ enters it.
+
 **Consequences.**
 * *Rusakiewicz's constant, unconditionally.* His Remark 2.3.1 needs only $G(Y)\le CY^{1+\theta}$. With $\theta=3/5$,
 $$A(x)\ \le\ (0.537960\ldots+o(1))\,\frac{x}{\log x},$$
