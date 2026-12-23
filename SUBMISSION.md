@@ -2,6 +2,8 @@
 
 Mateo Cebrián Fraile · 23 December 2026 · submitted to erdosproblemaday.com on 23 December 2026 (reference hqfz4c, verdict pending) · repository: https://github.com/mateocebrian2-afk/erdos-1073-research
 
+*Added after submission (23 Dec 2026, 18:40): an averaged form of Stewart's lemma (Lemma A in UPPER_BOUND.md) improves Theorem S from $x^{6/7}$ to $x^{5/6}$; the text below is as submitted.*
+
 **What is ours and what is not.** We do not settle the question.
 * *Not ours:*
   * J. Rusakiewicz's $A(x)\le(0.5926+o(1))x/\log x$, his list to $10^{14}$, the BHT model for $|N_p|$, and the route to a negative answer via $N(y)\ge y^\delta$ (submission xwnxwp here, 21 Dec);

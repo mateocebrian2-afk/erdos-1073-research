@@ -34,13 +34,27 @@ Adding (a) and (b) gives $A(x)\le(e^{-\gamma}/\sqrt b+o(1))\,x/\sqrt{L\log L}$ f
 
 ## A power saving for structured witnesses
 
-All the general upper bounds (Theorem 5 above; Jain; Rusakiewicz's $0.5926\,x/\log x$) lose because a prime $p$ can carry up to $p^{2/3}$ witnesses $n$, and each $n!+1$ up to $n$ prime factors. When the witness *determines* one of the two primes, as in Wilson's mechanism $p=n+1$, one can count from the other prime instead, and Stewart's lemma then gives a power saving.
+All the general upper bounds (Theorem 5 above; Jain; Rusakiewicz's $0.5926\,x/\log x$) lose because a prime $p$ can carry up to $p^{2/3}$ witnesses $n$, and each $n!+1$ up to $n$ prime factors. When the witness *determines* one of the two primes, as in Wilson's mechanism $p=n+1$, one can count from the other prime instead. Stewart's lemma then gives a power saving, and an average form of it, Lemma A below, gives a better one.
 
 **Lemma S (Stewart, explicit).** Let $q$ be prime, $\lambda\not\equiv0$, and $I$ a set of $\ell\le q$ consecutive integers. Then $\#\{n\in I: n!\equiv\lambda\pmod q\}\le3\ell^{2/3}+2$.
 
 *Proof.* Let $n_1<\dots<n_k$ be the solutions. If $n_{i+1}-n_i=h$, then $(n_i+1)\cdots(n_i+h)\equiv1$, so $n_i$ is a root of the monic polynomial $(X+1)\cdots(X+h)-1$ of degree $h$. The $n_i$ are distinct mod $q$, so at most $h$ gaps equal $h$. Gaps larger than $H$ number less than $\ell/H$. Hence $k\le1+H(H+1)/2+\ell/H$. Take $H=\lceil\ell^{1/3}\rceil$. ∎
 
-(On all 664,411 sets $N_q$ with $10^3<q\le10^7$, the largest ratio of the number of solutions in a window to $3\ell^{2/3}+2$ is 0.21.)
+(On all 664,411 sets $N_q$ with $10^3<q\le10^7$, the largest ratio of the number of solutions in a window to $3\ell^{2/3}+2$ is 0.21; [stewart_check.py](stewart_check.py).)
+
+**Lemma A (Stewart on average over primes, 23 December 2026).** Let $M,Q\ge2$, let $\pi_Q$ be the number of primes in $(Q,2Q]$, and $\lambda=\log(2M)/\log Q$. Then
+$$K(M,Q):=\#\{(n,q): 1\le n\le M,\ q\in(Q,2Q]\text{ prime},\ q\mid n!+1\}\ \le\ 3.3\,\pi_Q^{2/3}\lambda^{1/3}M+\lambda M+4\pi_Q .$$
+
+*Proof.* Write $k_q$ for the number of $n\le M$ with $q\mid n!+1$, so $K=\sum_qk_q$.
+* *Pairs with a given gap.* If $q$ divides $n!+1$ and $(n+h)!+1$, then it divides $F_h(n)=(n+1)\cdots(n+h)-1$, since $(n+h)!+1-(n+1)\cdots(n+h)\,(n!+1)=-F_h(n)$. Now $1\le F_h(n)<(2M)^h$ for $n,h\le M$, so $F_h(n)$ has at most $h\lambda$ prime factors above $Q$. Summing over $n$, the pairs $(n,n+h)$ of solutions, counted over all $q\in(Q,2Q]$, number at most $\lambda hM$.
+* *Pigeonhole.* Cut $[1,M]$ into $\lceil M/H\rceil\le2M/H$ blocks of $H$ consecutive integers. A set of $k_q$ solutions has at least $k_q^2H/(4M)-k_q/2$ pairs inside one block, hence at gap $<H$.
+* Summing over $q$ and $h<H$: $\sum_q k_q^2\le2\lambda M^2H+2MK/H$.
+* Cauchy–Schwarz gives $K^2\le\pi_Q\sum_qk_q^2$.
+  * If $K\ge\lambda M$ and $H=\lceil\sqrt{K/(\lambda M)}\rceil\le M$, the right side is at most $6\pi_Q\sqrt{\lambda M^3K}$, so $K\le6^{2/3}\pi_Q^{2/3}\lambda^{1/3}M$.
+  * If that $H$ exceeds $M$, take $H=M$: then $K^2\le\pi_Q(2\lambda M^3+2K)\le4\pi_QK$.
+  * If $K<\lambda M$, there is nothing to prove. ∎
+
+Lemma S counts one prime at a time and gives $\pi_Q(3M^{2/3}+2)$. Lemma A is better when $M<\pi_Q$. Counting from $n$ gives $\sum_{n\le M}\log(n!+1)/\log Q\approx\lambda M^2/2$, and Lemma A is better than that when $\pi_Q^{2/3}<M$. So it wins in the range $Q^{2/3}\lesssim M\lesssim Q$. We have not found it in the literature (the published results on $n!\bmod p$ that we saw concern one prime at a time: Stewart, Garaev–Luca–Shparlinski, Klurman–Munsch, Garaev–Hernández). The argument is elementary, so it may well be known. It was checked against the complete sets $N_q$ for $Q=2^{17},\dots,2^{22}$ and $M=Q^{0.3},\dots,Q$ ([lemma_a_check.py](lemma_a_check.py)).
 
 Call a two-prime term $u=pq<x$ ($p<q$) **$\varphi$-structured**, for an affine map $\varphi(n)=(an+b)/c$ with integers $a,c\ge1$, if some witness $n$ of $u$ has $\varphi(n)\in\{p,q\}$. Examples:
 * Wilson: $\varphi(n)=n+1$ at $p$.
@@ -49,26 +63,46 @@ Call a two-prime term $u=pq<x$ ($p<q$) **$\varphi$-structured**, for an affine m
 * Sixth indices: $\varphi(n)=6n+1$ and $\varphi(n)=(6n+5)/5$.
 * Witness close to a prime: $\varphi(n)=n+1+j$ means $r-1-n=j$ for $r\in\{p,q\}$.
 
-**Theorem S (23 December 2026).** There is an absolute constant $C$ such that for every affine map $\varphi$ as above and every $x\ge2$, the number of $\varphi$-structured two-prime terms below $x$ is at most $C\,x^{6/7}$. Consequently:
-* the two-prime terms with witness $n=p-1$, $n=\frac{p-1}2$, $n=\frac{q-1}2$, $n=\frac{2(r-1)}3$, $n=\frac{r-1}6$ or $n=\frac{5(r-1)}6$ number $O(x^{6/7})$;
-* the two-prime terms with a witness $n$ such that $r-1-n\le J$ for $r=p$ or $r=q$ number $O(J\,x^{6/7})$, uniformly in $J$.
+**Theorem S.** There is an absolute constant $C$ such that for every affine map $\varphi$ as above and every $x\ge2$, the number of $\varphi$-structured two-prime terms below $x$ is at most $C\,x^{5/6}$. Consequently:
+* the two-prime terms with witness $n=p-1$, $n=\frac{p-1}2$, $n=\frac{q-1}2$, $n=\frac{2(r-1)}3$, $n=\frac{r-1}6$ or $n=\frac{5(r-1)}6$ number $O(x^{5/6})$;
+* the two-prime terms with a witness $n$ such that $r-1-n\le J$ for $r=p$ or $r=q$ number $O(J\,x^{5/6})$, uniformly in $J$.
+
+(The version submitted on 23 December 2026, reference hqfz4c, used only Lemma S and gave $x^{6/7}$. Lemma A improves this to $x^{5/6}$.)
 
 *Proof.* There are two cases, according to which prime $\varphi$ determines.
 
 *(i) $\varphi(n)=q$, the larger prime.* Count pairs $(p,n)$ with $p<\sqrt x$ and $n\in N_p$; then $q$ is determined by $n$. By Lemma S on $[1,p)$, $|N_p|\le3p^{2/3}+2$, so the number is at most $\sum_{p<\sqrt x}(3p^{2/3}+2)\ll x^{5/6}/\log x$.
 
-*(ii) $\varphi(n)=p$, the smaller prime.* Now $p$ is determined by $n$, and $n<p<q$, $n<p<x/q$. Group the terms by the dyadic block $(Q,2Q]$ containing $q$.
-* $Q<\sqrt x$: the witness lies in $N_q\cap[1,q)$, so by Lemma S at most $\pi(2Q)\,(3(2Q)^{2/3}+2)$ terms. Summed over these blocks: $\ll x^{5/6}/\log x$.
-* $\sqrt x\le Q\le x^{4/7}$: the witness lies in $N_q\cap[1,x/Q]$, an interval of length $x/Q\le Q<q$. By Lemma S there are at most $\pi(2Q)\,(3(x/Q)^{2/3}+2)\ll Q^{1/3}x^{2/3}/\log Q$ terms. Summed over these blocks: $\ll x^{4/21+2/3}/\log x=x^{6/7}/\log x$.
-* $Q>x^{4/7}$: count instead the pairs $(n,q)$ with $n<x/Q$ and $q\in(Q,2Q]$ a prime factor of $n!+1$. Each $n$ gives at most $\log(n!+1)/\log Q\le n\log x/\log Q\le\frac74n$ of them, so the block contributes at most $\frac78(x/Q)^2$. Summed over $Q>x^{4/7}$: $\ll x^{6/7}$.
+*(ii) $\varphi(n)=p$, the smaller prime.* Now $p$ is determined by $n$, and $n<p<q$, $n<p<x/q$. A term gives a pair $(n,q)$ with $q\mid n!+1$, and the pair gives back the term. Group the terms by the dyadic block $(Q,2Q]$ containing $q$.
+* $Q<\sqrt x$: here $n<2Q$, so Lemma A with $M=2Q$ (where $\lambda\le3$) gives $\ll Q^{5/3}(\log Q)^{-2/3}$ per block. Summed: $\ll x^{5/6}(\log x)^{-2/3}$.
+* $\sqrt x\le Q\le x^{2/3}$: here $n<x/Q$, so Lemma A with $M=x/Q$ gives $\ll xQ^{-1/3}(\log Q)^{-2/3}+x/Q+Q/\log Q$ per block. Summed: $\ll x^{5/6}(\log x)^{-2/3}$.
+* $Q>x^{2/3}$: count from $n$. Each $n<x/Q$ gives at most $\log(n!+1)/\log Q\le\frac32n$ primes $q$, so a block contributes at most $\frac34(x/Q)^2$. Summed: $\ll x^{2/3}$.
 
 The constants do not depend on $\varphi$. For the second consequence, apply the theorem to the $2(J+1)$ maps $n+1+j$, $0\le j\le J$, one for each prime. ∎
 
-**What it shows.** At $x=10^{14}$, 120,914 of the 210,892 two-prime terms have one of the witnesses $p-1$, $\frac{p-1}2$, $\frac{q-1}2$. Every structured mechanism, Wilson's included, is now provably $O(x^{6/7})$. The model predicts about $\sqrt x/\log^2x$ for each, so the barrier at $x/\log x$ comes only from **generic** witnesses, which are far from $p-1$ and from every fixed fraction of $p-1$ and $q-1$, and from terms with $\Omega(u)\ge3$. For a generic witness neither prime is determined by $n$, and this proof does not apply.
+**The exponent 5/6 is a barrier for this method.** Case (i) is exactly $\sum_{p<\sqrt x}|N_p|$, the average of Stewart's bound over whole intervals, whose best known estimate is $Y^{5/3}/\log Y$ at $Y=\sqrt x$. In case (ii), Lemma A is used near $M\approx Q\approx\sqrt x$, where it is no better than that average. Going below $x^{5/6}$ would need an average bound $\sum_{p<Y}|N_p|\ll Y^{5/3-\delta}$, and correspondingly for $M$ slightly below $Q$.
 
-**Remark (small witnesses).** Small generic witnesses are also harmless. If $n\le p^{\theta}$ with $p=P^-(u)$, then for each $p$ Lemma S gives at most $3p^{2\theta/3}+2$ such $n\in N_p$, and each $n$ gives at most $n\le p^\theta$ primes $q$. Summing over $p<\sqrt x$, the two-prime terms with a witness $n\le P^-(u)^\theta$ number $O(x^{1/2+5\theta/6})$, a power saving for every $\theta<3/5$. The terms that the methods of this repository cannot bound by a power of $x$ are therefore exactly the two-prime terms whose witnesses all lie in $[p^{3/5},\,p-J]$ and are not at a fixed fraction of $p-1$ or $q-1$, together with the terms with $\Omega(u)\ge3$.
+**What it shows.** Every structured mechanism, Wilson's included, is provably $O(x^{5/6})$, while the model predicts about $\sqrt x/\log^2x$ for each. Together with the two remarks below, this splits the two-prime terms below $10^{14}$ ([region_shares.py](region_shares.py), on Rusakiewicz's list):
 
-**Remark (more prime factors).** The same argument, counting from the largest prime factor $q$, bounds the Wilson-type terms with exactly $s$ prime factors ($n=P^-(u)-1$, $\Omega(u)=s$) by $O_s(x^{3s/(3s+1)})$. It balances Lemma S on $[1,(x/q)^{1/(s-1)}]$, with at most $n^{s-2}$ choices of the middle factors, against the count from $n$. The exponent tends to 1 as $s$ grows. Without information on how $W_p=((p-1)!+1)/p$ factors, the divisor count $\binom{p}{v}\approx(x/p)/v!$ cannot be beaten, so these methods give no saving uniform in $s$.
+| witness of $u=pq$ | share at $10^{10}$ | at $10^{12}$ | at $10^{14}$ | proved bound |
+|---|---|---|---|---|
+| structured (fixed fraction of $p-1$ or $q-1$) | 57.7% | 57.0% | 57.3% | $O(x^{5/6})$ |
+| small, $n\le p^{2/3}$ | 1.7% | 1.0% | 0.5% | $O(x^{1-\delta})$ for $n\le p^{\theta}$, $\theta<\frac23$ |
+| near $p$, $p-1-n\le p^{1/2}$ | 0.5% | 0.2% | 0.1% | $O(x^{1-\delta})$ for $p-1-n\le p^\theta$, $\theta<\frac12$ |
+| generic, in $(p^{2/3},\,p-p^{1/2})$ | 40.1% | 41.8% | 42.1% | $O(x/\log x)$ only |
+
+The barrier at $x/\log x$ thus comes only from the generic middle range, where neither prime is determined by $n$, and from terms with $\Omega(u)\ge3$.
+
+**Remark (small witnesses).** Let $n\le p^\theta$ with $p=P^-(u)$. For $p$ in a dyadic block $(P,2P]$, Lemma A with $M=(2P)^\theta$ bounds the pairs $(p,n)$ by $\ll P^{2/3+\theta}+P/\log P$. Each pair gives at most $n\le M$ primes $q$. Summing over $P<\sqrt x$, the two-prime terms with a witness $n\le P^-(u)^\theta$ number $O(x^{1/3+\theta}+x^{(1+\theta)/2})$, a power saving for every $\theta<2/3$. With Lemma S alone the range was $\theta<3/5$.
+
+**Remark (witnesses near $p$).** Let $j=p-1-n\le p^\theta$, $j\ge1$. By Wilson's reflection, $n\in N_p$ if and only if $p\mid D_j=j!-(-1)^j$. For $p\in(P,2P]$ and $j\le J=(2P)^\theta$, the pairs $(p,j)$ number at most $\sum_{j\le J}\log(j!)/\log P\le J^2$. Each gives at most $n<2P$ primes $q$. Summing, these terms number $O(x^{1/2+\theta})$, a power saving for $\theta<1/2$.
+
+**Remark (more prime factors).** Count the Wilson-type terms with exactly $s$ prime factors ($n=P^-(u)-1$, $\Omega(u)=s$) from the largest prime factor $q\in(Q,2Q]$:
+* for $Q<x^{1/s}$, use Lemma A with $M=2Q$;
+* for larger $Q$, use Lemma A with $M=(x/Q)^{1/(s-1)}$;
+* for large $Q$, count from $n$.
+
+In each case there are at most $n^{s-2}$ choices of the middle factors. This gives $O_s(x^{1-1/(3s)})$, which is $x^{5/6}$ for $s=2$ and $x^{8/9}$ for $s=3$. The exponent tends to 1 as $s$ grows. Without information on how $W_p=((p-1)!+1)/p$ factors, the divisor count $\binom{p}{v}\approx(x/p)/v!$ cannot be beaten, so these methods give no saving uniform in $s$.
 
 ## An almost-all bound for $g(p)$ would suffice
 
