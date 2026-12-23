@@ -118,6 +118,7 @@ The 1,292 terms of type (b), 4.3%, match the predicted share $(2\sqrt2-2)/(16+2\
   * (Theorem 1) $(p-1)!\equiv-1\pmod q$ for at least $y^c$ pairs $p\le y<q\le y^K$. Only a vanishing fraction of the predicted $\pi(y)\log K$ is needed.
   * (Theorem 2) a positive proportion of the predicted incidences, with no primality involved.
   * (Theorem 4) Under the asymptotic forms, $A(x)\ge(8+o(1))\sqrt x/L^2$ from the Wilson mechanism alone, and $A(x)\sim(16+2\sqrt2)\sqrt x/L^2$ from all of them.
+  * ([JACOBI_FAMILY.md](JACOBI_FAMILY.md), Theorem 2) the Bateman–Horn conjecture for $(9s^2+1)/2$ and $(27s^2+1)/4$, together with a positive proportion of $((q-1)/3)!\equiv1$ among those $q$. In that family Wilson's theorem at $p$ and the third-index lemma at $q$ force $pq\mid(p-1)!+1$, so no two-prime coincidence is needed. It gives $A(x)\ge x^{1/4-o(1)}$.
 
   Each hypothesis is checked separately against the data up to $10^{12}$. The three mechanisms match their models with ratios 0.996, 1.009 and 1.002. A positive answer would force the residues of $n!$ modulo the coprime moduli $n+1$ and $q$ to be almost exclusive at $-1$. In the data they are independent (ratio 0.985–1.007).
 

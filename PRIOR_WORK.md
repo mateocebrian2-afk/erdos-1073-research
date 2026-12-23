@@ -51,6 +51,8 @@ Checked against the source of Jain's paper ([BhavJain07/open-problems-results](h
 * The **incidence criterion** ([PIGEONHOLE.md](PIGEONHOLE.md)): $I(N,N^K)\ge N+N^{2/3+\delta}$ suffices. It uses all witnesses $n$, not only $n=p-1$, and Stewart's bound to control multiplicity.
 * **CONDITIONAL.md Theorems 2–4**: the primality-free hypothesis, the anti-correlation statement, and the conditional asymptotic built mechanism by mechanism, each tested on data.
 * The **almost-sure theorem in the random model** ([RANDOM_MODEL.md](RANDOM_MODEL.md)) with its variance bound.
-* The **special-index lemmas** ([SPECIAL_INDICES.md](SPECIAL_INDICES.md)): quarter and third indices. These are short consequences of Gauss's congruences and are very probably classical.
+* The **special-index lemmas** ([SPECIAL_INDICES.md](SPECIAL_INDICES.md)): quarter and third indices. Parts of the third-index lemma are classical (Jacobi's congruence; the level-0 Jacobi primes of Cosgrave–Dilcher), and the rest are short consequences.
+* The **doubly forced family** ([JACOBI_FAMILY.md](JACOBI_FAMILY.md)): Wilson at $p=(9s^2+1)/2$ and the third index at $q=(27s^2+1)/4$. It gives a negative answer from Bateman–Horn plus a one-prime cube-root condition, and it comes with a classification of all doubly forced witnesses. Neither Jain nor Rusakiewicz has it.
+* The remark that an **almost-all bound for $|N_p|$** suffices in Rusakiewicz's upper-bound argument ([UPPER_BOUND.md](UPPER_BOUND.md)), correcting his Remark 2.3.1.
 * The **limiting distribution of $f(p)/p$** for #1072 and its check to $10^6$ (SIDE_1072.md). The density $\tfrac34e^{-3/4}$ itself is implied by the BHT model as transferred by Rusakiewicz.
 * The **out-of-sample test at $10^{14}$** above, which uses Rusakiewicz's data, including the clustering correction for $\Omega\ge3$.

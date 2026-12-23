@@ -192,4 +192,6 @@ Known results on factorials modulo primes control one modulus at a time:
 
 None of them gives a lower bound for simultaneous solutions modulo two primes. That joint statement, even in the very weak form W(K, c), is the precise missing ingredient.
 
+**A structured special case** ([JACOBI_FAMILY.md](JACOBI_FAMILY.md), Theorem 2). For odd $s$, when $p=(9s^2+1)/2$ and $q=(27s^2+1)/4$ are prime, $q\mid(p-1)!+1$ holds exactly when the cube root of unity $((q-1)/3)!\bmod q$ equals 1. So there the two-prime coincidence becomes a condition at the single prime $q$. As a result, the answer is no under the Bateman–Horn conjecture for this pair of quadratics together with a lower bound for how often that cube root is 1. Both inputs are of a more standard kind than W(K, c). The family has about $x^{1/4}/\log^2x$ members, 8 of them below $10^{14}$.
+
 A natural first target: show that for infinitely many $y$ there are $\ge y^{c}$ primes $q\le y^K$ for which $N_q$ contains an even element $n<y$ with $n+1$ prime.

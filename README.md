@@ -22,6 +22,8 @@ See [NOTE.md](NOTE.md). The prediction is heuristic. **The problem remains open.
   * Under the asymptotic forms of the hypotheses, $A(x)\ge(8+o(1))\sqrt x/\log^2x$, and $A(x)\sim(16+2\sqrt2)\sqrt x/\log^2x$ with all three mechanisms.
   * Every hypothesis is tested on the data up to $10^{12}$, with ratios 0.996, 1.009 and 1.002 for the three mechanisms.
   * A positive answer would require the residues of $n!$ modulo $n+1$ and modulo a prime $q>n+1$ to be almost exclusive at $-1$. In the data they are independent.
+* **A doubly forced family** ([JACOBI_FAMILY.md](JACOBI_FAMILY.md)). For odd $s$, if $p=(9s^2+1)/2$ and $q=(27s^2+1)/4$ are prime and $((q-1)/3)!\equiv1\pmod q$, then $pq\mid(p-1)!+1$: Wilson at $p$ and the third-index lemma at $q$, with $p-1=\frac{2(q-1)}3$. Examples: $2381\cdot3571$, $59513\cdot89269$. So the answer is no under Bateman–Horn for this pair of quadratics plus a lower bound for how often the cube root of unity $((q-1)/3)!$ is 1; this replaces the two-prime coincidence by a one-prime condition. The data agree: 192 prime pairs with $s\le12000$ against 168 from Bateman–Horn; the cube root is 1 for 32% of the 1109 primes $q$; 8 members lie below $10^{14}$, all present in Rusakiewicz's list. It is one of three possible doubly forced families, and the only one with a single non-standard condition.
+* **Almost-all suffices for the upper bound** ([UPPER_BOUND.md](UPPER_BOUND.md)). If $|N_p|\le p^\theta$ outside a set of primes of relative density zero, then $A(x)\le(c(\theta)+o(1))x/\log x$ with Rusakiewicz's $c(\theta)\to0$. An average bound is not needed.
 
 **Exact enumeration.** Every composite $u<10^{12}$ dividing some $n!+1$ is listed with its least witness $n$, in [enum_1e12.txt](enum_1e12.txt). Five checks were made:
 * brute force to $10^7$;
@@ -61,6 +63,7 @@ See [NOTE.md](NOTE.md). The prediction is heuristic. **The problem remains open.
 | [composition_1e14.log](composition_1e14.log) | out-of-sample test of the model on Rusakiewicz's list to $10^{14}$ |
 | [side_1072.py](side_1072.py) | distribution of $f(p)/p$ for problem #1072 |
 | [fractional_indices.py](fractional_indices.py), [third_indices.c](third_indices.c) | solutions at fractional indices $j(p-1)/m$; check of the third-index lemma to $2\cdot10^6$ |
+| [jacobi_family.c](jacobi_family.c), [jacobi_bh.py](jacobi_bh.py), [structured_scan.py](structured_scan.py) | the doubly forced family: cube roots $((q-1)/3)!$ for $s\le12000$ ([jf_12000.txt](jf_12000.txt)), Bateman–Horn comparison, members ([jacobi_members.txt](jacobi_members.txt)), scan of the $10^{14}$ list for fractional witnesses |
 
 Build: `gcc -O3 -march=native -fopenmp -o enumerate enumerate.c -lm`.
 

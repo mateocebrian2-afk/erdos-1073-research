@@ -32,4 +32,26 @@ Adding (a) and (b) gives $A(x)\le(e^{-\gamma}/\sqrt b+o(1))\,x/\sqrt{L\log L}$ f
 1. Without Stewart's lemma, using only $|N_p|<p$, the same argument works for $b<1/2$ and gives the constant $\sqrt2e^{-\gamma}$. More generally, a bound $|N_p|\ll p^{\theta}$ gives $b<1/(2\theta)$.
 2. The loss is entirely in (a): there are many $z$-rough integers, and nothing is known about which of them divide some $n!+1$. Going beyond $x/(\log x)^{1/2+o(1)}$ with this method needs better control of $\Omega$ of the $p$-rough part of $n!+1$ than the trivial bound $\log(n!+1)/\log p$. Even under the heuristic $|N_p|=O(1)$ this method stops at about $x\log\log x/\log x$.
 
+## An almost-all bound for $g(p)$ would suffice
+
+Write $g(p)=|N_p|$. Rusakiewicz's proof of $A(x)\le(0.5926+o(1))x/\log x$ ([Ru26], Theorem 1) uses $g$ only through $G(Y)=\sum_{p<Y}g(p)$. His Remark 2.3.1 shows that an average bound $G(Y)\ll Y^{1+\theta}$ gives the constant $c(\theta)=\sum_{s\ge2}I_s(1/(s+\theta))$, with $c(\theta)\approx\theta$ as $\theta\to0$. It adds that a bound for almost all $p$ would not suffice. That is true for his counting lemma alone, but the trivial bound on the exceptional primes closes the gap.
+
+**Proposition (23 December 2026).** Let $0<\theta\le2/3$. Suppose there are a constant $C$ and a set $E$ of primes with $\#(E\cap(Y,2Y])=o(Y/\log Y)$ such that $g(p)\le Cp^\theta$ for every prime $p\notin E$. Then
+$$A(x)\le(c(\theta)+o(1))\,\frac{x}{\log x}.$$
+In particular, if such an $E$ exists for every $\theta>0$, then $A(x)=o(x/\log x)$.
+
+*Proof.* We follow the proof of [Ru26, Theorem 1] and use its notation: Lemma 5, Fact 7, Lemma 8, $L=\log x$, $S=\lceil3L/\log L\rceil$, and the thresholds $Y_s\ge x^{3/(3s+2)-o(1)}$. Classes (a) ($\Omega(u)\ge S$) and the non-squarefree $u$ are as there. Split the remaining $u$ by whether $p=P^-(u)$ lies in $E$.
+* *$p\notin E$.* Lemma 5, summed only over $p\notin E$, gives $H_s^{\notin E}(Y)\le C\,2^{s-1}Y^{s+\theta}/(s-1)!$. With the thresholds $Y'_s=\lfloor((s-1)!\,x/(C2^{s-1}L^2))^{1/(s+\theta)}\rfloor\ge x^{1/(s+\theta)-o(1)}$ of Remark 2.3.1:
+  * the $u$ with $p<Y'_s$ number at most $x/L^2$ for each $s<S$;
+  * for each fixed $s$, the $u$ with $p\ge Y'_s$ number at most $(I_s(1/(s+\theta))+o(1))\,x/L$, by Fact 7.
+* *$p\in E$, $p<Y_s$.* Lemma 5 with Stewart's bound (all $p$), as in [Ru26]: at most $x/L^2$ for each $s<S$.
+* *$p\in E$, $p\ge Y_s$, $s$ fixed.* Repeat the first step of the proof of Fact 7 with the sum restricted to $p\in E$. The count is at most $B_s\,(x/L)\sum_{p\in E,\ x^{3/(3s+2)-\varepsilon}\le p\le x^{1/s}}1/p$ with $B_s$ bounded. Each dyadic block $(Y,2Y]$ contributes $o(1/\log Y)$ to this sum, there are $O(L)$ blocks, and $\log Y\asymp L$ throughout, so the sum is $o(1)$.
+* *Large $s$.* For $s_0<s<S$, Lemma 8 bounds all squarefree $u$ with $P^-(u)\ge\min(Y_s,Y'_s)$, whether or not $p\in E$, by $\eta(s_0)\,x/L$ in total, with $\eta(s_0)\to0$.
+
+Adding up, $\limsup_{x\to\infty}A(x)L/x\le\sum_{s\le s_0}I_s(1/(s+\theta))+\eta(s_0)$ for every $s_0$. ∎
+
+The point of the proposition is the shape of the missing input. It is enough to show that $g(p)\le p^{\theta}$ outside a sparse set of primes, rather than to control the average $G(Y)$. Stewart's bound does not give this. Markov's inequality applied to $G(Y)\le3Y^{5/3}$ bounds the exceptional set by $3Y^{5/3-\theta}$, which is $o(Y/\log Y)$ only when $\theta>2/3$. The model predicts $g(p)\le3$ for about 84% of primes, and $g(p)\le\log p$ outside a set of density zero.
+
+[Ru26] J. Rusakiewicz, github.com/AshSparkSoftware/erdos-1073, `proof.md` (21 Dec 2026).
+
 [St04] C. L. Stewart, *On the greatest and least prime factors of n!+1, II*, Publ. Math. Debrecen 65 (2004), 461–480.

@@ -17,10 +17,12 @@
    * second moment ([SECOND_MOMENT.md](SECOND_MOMENT.md)): the dispersion of terms by witness is 1.870 at $10^{12}$ and 1.677 at $10^{14}$; the model predicts 1.874 and 1.689, with no free parameter;
    * by mechanism, using the complete sets $N_p$ for all $p\le10^7$ (computed here): Wilson 0.995, generic 1.003, Mordell family 0.994; every witness of his list agrees with our $N_p$ (326,522 checks);
    * terms with $\Omega\ge3$: 689 observed against 628 predicted. The excess is not significant ($z=+0.95$) once clustering is counted: the 689 terms come from 356 witnesses, with dispersion factor 6.75.
-5. **Special indices** ([SPECIAL_INDICES.md](SPECIAL_INDICES.md)), short consequences of Gauss's congruences:
+5. **A doubly forced family** ([JACOBI_FAMILY.md](JACOBI_FAMILY.md)). For odd $s$, if $p=(9s^2+1)/2$ and $q=(27s^2+1)/4$ are prime and $((q-1)/3)!\equiv1\pmod q$, then $pq\mid(p-1)!+1$, since $p-1=\frac{2(q-1)}3$. Hence the answer is no under the Bateman–Horn conjecture for this pair together with a lower bound for the frequency of that cube root; no two-prime coincidence is assumed. The data agree with Bateman–Horn (192 pairs with $s\le12000$, against 168 predicted). The root is 1 for 32% of the 1109 primes $q$. There are 8 members below $10^{14}$, all in Rusakiewicz's list. Among all ways a witness can be forced at two primes, this is the only one with a single non-standard condition.
+6. **Upper bound** ([UPPER_BOUND.md](UPPER_BOUND.md)): in Rusakiewicz's argument a bound $|N_p|\le p^\theta$ for all primes outside a set of relative density zero already gives the constant $c(\theta)$; an average bound is not needed.
+7. **Special indices** ([SPECIAL_INDICES.md](SPECIAL_INDICES.md)), short consequences of Gauss's and Jacobi's congruences (partly classical):
    * $\frac{p-1}4,\frac{3(p-1)}4,\frac{p-1}3$ never satisfy $n!\equiv-1\pmod p$;
    * $\frac{2(p-1)}3$ does only when $4p=1+27s^2$, and then $((p-1)/3)!$ is a cube root of unity;
-   * checked for all primes $p\equiv1\pmod3$ up to $2\cdot10^6$. Probably classical.
-6. **#1072** ([SIDE_1072.md](SIDE_1072.md)): the model's limiting distribution of $f(p)/p$ matches the data for $p\le10^7$ to within the statistical error ($\approx0.001$); this includes the density $\frac34e^{-3/4}$ of primes with $f(p)=p-1$ (also implied by the BHT model).
+   * checked for all primes $p\equiv1\pmod3$ up to $2\cdot10^6$.
+8. **#1072** ([SIDE_1072.md](SIDE_1072.md)): the model's limiting distribution of $f(p)/p$ matches the data for $p\le10^7$ to within the statistical error ($\approx0.001$); this includes the density $\frac34e^{-3/4}$ of primes with $f(p)=p-1$ (also implied by the BHT model).
 
 The problem remains open. All of this was done with Claude (Anthropic, Opus models). No human mathematician has reviewed it.
