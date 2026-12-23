@@ -4,7 +4,7 @@ Mateo Cebrián Fraile · 23 December 2026 · repository: https://github.com/mate
 
 **What is ours and what is not.** We do not settle the question.
 * *Not ours:*
-  * J. Rusakiewicz's $A(x)\le(0.5926+o(1))x/\log x$, his list to $10^{14}$, the BHT model for $|N_p|$, and the route "$N(y)\ge y^\delta\Rightarrow$ no" (submission xwnxwp here, 21 Dec);
+  * J. Rusakiewicz's $A(x)\le(0.5926+o(1))x/\log x$, his list to $10^{14}$, the BHT model for $|N_p|$, and the route to a negative answer via $N(y)\ge y^\delta$ (submission xwnxwp here, 21 Dec);
   * B. Jain's $A(x)\ll x/\sqrt{\log x\log\log x}$, list to $10^{12}$, and conjecture $A(x)\sim(16+2\sqrt2)\sqrt x/\log^2x$ (Zenodo 10.5281/zenodo.25141004, 12 Dec);
   * this site's July report ($x/\log\log x$; $A(2\cdot10^8)=960$);
   * Stewart's $O(\ell^{2/3})$ lemma;
@@ -12,27 +12,27 @@ Mateo Cebrián Fraile · 23 December 2026 · repository: https://github.com/mate
   We found Jain's three results independently and claim none of them.
 * *Ours:* Theorem S (§1, proved); the doubly forced family with its classification (§2, proved) and the conditional negative answer it gives (§2); the incidence criterion (§3); the almost-all remark (§4); the conditional and random-model theorems and the out-of-sample tests (§5–6).
 
-**Statement.** $A(x)=\#\{u<x\text{ composite}: u\mid n!+1\text{ for some }n\}$ (Erdos1073.A in Formal Conjectures). Is $A(x)\le x^{o(1)}$? Write $N_p=\{1\le n<p: p\mid n!+1\}$. Every witness $n$ of $u$ satisfies $n<P^-(u)$.
+**Statement.** $A(x)$ is the number of composite $u<x$ with $u\mid n!+1$ for some $n$ (Erdos1073.A in Formal Conjectures). Is $A(x)\le x^{o(1)}$? Write $N_p$ for the set of $n$ with $1\le n<p$ and $p\mid n!+1$. Every witness $n$ of $u$ satisfies $n<P^-(u)$.
 
 ## 1. Theorem S: a power saving for structured witnesses [proved]
 
 **Lemma S** (Stewart, explicit). For $q$ prime, $\lambda\not\equiv0$ and $\ell\le q$ consecutive integers, at most $3\ell^{2/3}+2$ of them satisfy $n!\equiv\lambda\pmod q$.
 *Proof.* Consecutive solutions at distance $h$ make $n_i$ a root of $(X+1)\cdots(X+h)-1$, which is monic of degree $h$. So at most $h$ gaps equal $h$, and fewer than $\ell/H$ gaps exceed $H$. Take $H=\lceil\ell^{1/3}\rceil$. ∎ [On all 664,411 sets $N_q$, $10^3<q\le10^7$, the worst window reaches 0.21 of this bound.]
 
-A two-prime term $u=pq<x$ ($p<q$) is *$\varphi$-structured*, for $\varphi(n)=(an+b)/c$ with $a,c\ge1$, if some witness $n$ has $\varphi(n)\in\{p,q\}$.
+A two-prime term $u=pq<x$ ($p<q$) is called $\varphi$-structured, for $\varphi(n)=(an+b)/c$ with $a,c\ge1$, if some witness $n$ has $\varphi(n)\in\lbrace p,q\rbrace $.
 
 **Theorem S.** There is an absolute $C$ such that, for every such $\varphi$, the $\varphi$-structured two-prime terms below $x$ number at most $Cx^{6/7}$.
 
 *Proof.* There are two cases.
-* *$\varphi$ determines $q$.* Each pair $(p,n)$ with $p<\sqrt x$, $n\in N_p$ gives at most one term, and $|N_p|\le3p^{2/3}+2$. Total $\ll x^{5/6}/\log x$.
-* *$\varphi$ determines $p$.* Then $n<p<\min(q,x/q)$. Split $q$ into dyadic blocks $(Q,2Q]$:
+* Case $\varphi(n)=q$. Each pair $(p,n)$ with $p<\sqrt x$, $n\in N_p$ gives at most one term, and $|N_p|\le3p^{2/3}+2$. Total $\ll x^{5/6}/\log x$.
+* Case $\varphi(n)=p$. Then $n<p<\min(q,x/q)$. Split $q$ into dyadic blocks $(Q,2Q]$:
   * $Q<\sqrt x$: Lemma S on $[1,q)$ gives $\ll x^{5/6}/\log x$ in total.
   * $\sqrt x\le Q\le x^{4/7}$: Lemma S on $[1,x/Q]$ (length $<q$) gives $\ll\pi(2Q)(x/Q)^{2/3}\ll Q^{1/3}x^{2/3}/\log Q$ per block. Summing the blocks gives $\ll x^{6/7}/\log x$.
   * $Q>x^{4/7}$: count the pairs $(n,q)$ with $n<x/Q$ and $q\in(Q,2Q]$ dividing $n!+1$. There are at most $\sum_{n<x/Q}\log(n!+1)/\log Q\le\frac78(x/Q)^2$, and these blocks sum to $\ll x^{6/7}$.
 
 No constant depends on $\varphi$. ∎
 
-*Consequences.* The two-prime terms with a witness $n=p-1$ (Wilson), $\frac{p-1}2$, $\frac{q-1}2$ (Mordell), $\frac{2(r-1)}3$ or $\frac{r-1}6,\frac{5(r-1)}6$ number $O(x^{6/7})$. Those with $r-1-n\le J$ for $r\in\{p,q\}$ number $O(Jx^{6/7})$, using the $2(J+1)$ maps $n+1+j$. At $10^{14}$ the first three kinds are 120,914 of the 210,892 two-prime terms. Two more remarks:
+*Consequences.* The two-prime terms with a witness $n=p-1$ (Wilson), $\frac{p-1}2$, $\frac{q-1}2$ (Mordell), $\frac{2(r-1)}3$ or $\frac{r-1}6,\frac{5(r-1)}6$ number $O(x^{6/7})$. Those with $r-1-n\le J$ for $r\in\lbrace p,q\rbrace $ number $O(Jx^{6/7})$, using the $2(J+1)$ maps $n+1+j$. At $10^{14}$ the first three kinds are 120,914 of the 210,892 two-prime terms. Two more remarks:
 * A witness $n\le P^-(u)^\theta$ gives $O(x^{1/2+5\theta/6})$ terms (Lemma S on $[1,p^\theta]$, at most $n$ primes $q$ per $n$). This is a power saving for $\theta<3/5$.
 * Wilson-type terms with exactly $s$ prime factors number $O_s(x^{3s/(3s+1)})$, by the same argument counted from $P^+(u)$.
 
@@ -75,11 +75,11 @@ The other pairs reduce to congruences that fail mod 3 or mod 4. Wilson×third is
 
 ## 3. Incidence criterion [proved]
 
-Let $I(N,Q)=\#\{(n,q): n\le N, q\le Q\text{ prime}, q\mid n!+1\}$. **If $I(N,N^K)\ge N+N^{2/3+\delta}$ for infinitely many $N$, then $A(x)\ge x^{\delta/(2K)+o(1)}$ infinitely often.** By pigeonhole, many $n$ have two prime factors below $N^K$. Lemma S bounds how many $n\le N$ can share a prime $q$, so many distinct composites $u<N^{2K}$ arise. Unconditionally only $I\ge\pi(N+1)$ is known. The model predicts $\approx N\log K$, and the data give $1.48N$ at $N=1000$, $K=3$.
+Let $I(N,Q)$ be the number of pairs $(n,q)$ with $n\le N$, $q\le Q$ prime and $q\mid n!+1$. **If $I(N,N^K)\ge N+N^{2/3+\delta}$ for infinitely many $N$, then $A(x)\ge x^{\delta/(2K)+o(1)}$ infinitely often.** By pigeonhole, many $n$ have two prime factors below $N^K$. Lemma S bounds how many $n\le N$ can share a prime $q$, so many distinct composites $u<N^{2K}$ arise. Unconditionally only $I\ge\pi(N+1)$ is known. The model predicts $\approx N\log K$, and the data give $1.48N$ at $N=1000$, $K=3$.
 
 ## 4. An almost-all bound would suffice [proved, within Rusakiewicz's proof]
 
-Suppose $|N_p|\le p^\theta$ for all primes outside a set $E$ with $\#E\cap(Y,2Y]=o(Y/\log Y)$. Then $A(x)\le(c(\theta)+o(1))x/\log x$, with his $c(\theta)\to0$. For $p\in E$, the trivial count of integers without small prime factors costs $o(x/\log x)$. This corrects his Remark 2.3.1, which says that an almost-all bound would not suffice.
+Suppose $|N_p|\le p^\theta$ for all primes outside a set $E$ with $|E\cap(Y,2Y]|=o(Y/\log Y)$. Then $A(x)\le(c(\theta)+o(1))x/\log x$, with his $c(\theta)\to0$. For $p\in E$, the trivial count of integers without small prime factors costs $o(x/\log x)$. This corrects his Remark 2.3.1, which says that an almost-all bound would not suffice.
 
 ## 5. Conditional theorems and a model theorem [proved, conditional / in a model]
 
