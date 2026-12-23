@@ -170,6 +170,33 @@ against $0.592551$ from Stewart's bound and $0.558517$ from GRH ([c_theta.py](c_
 * The resultants themselves look like random integers. For $h,h'\le12$, primes below $2\cdot10^5$ account for 17.6% of $\log|R_{h,h'}|$ in total, and the share falls as $h,h'$ grow. So there is no hidden smooth factor to remove.
 * With $a=2$ one would get $\theta=1/3$ and $A(x)\le(0.311180+o(1))\,x/\log x$. We see no way to prove any $a<4$: the primes where two fixed polynomials have a common root are the prime factors of one fixed integer, and neither GRH nor a sieve says more about them than its size.
 
+**Proposition B (the exponent $3/5$ is a barrier for this method).** The proof of Theorem T uses two facts about the solution sets $S_p$, $Q<p\le2Q$:
+* (i) Lemma T(2): consecutive triples of $S_p$ with gaps $(h,h')$, $h,h'\le H$, number at most $c_p(h,h')$;
+* (ii) the budget $\sum_pc_p(h,h')\log p\le h\big(h'\log(2h+h'+2)+1\big)$ for each pattern.
+
+There are sets $S_p\subseteq[0,p-1]$ satisfying (i) and (ii), with $c_p(h,h')$ defined as the number of consecutive triples of $S_p$ with those gaps, and with $\sum_p|S_p|\gg Q^{8/5}(\log Q)^{-4/5}$. So any argument that uses only (i) and (ii) gets the exponent $3/5$ at best.
+
+*Construction.* Take $H\asymp(Q^2/\log Q)^{1/5}$ and the alphabet $(H/2,H]$. Give every prime a gap sequence of length about $Q/H$ taken from a cyclic sequence whose consecutive pairs run through all pairs of the alphabet equally often (an Eulerian circuit of the complete digraph with loops). Each pattern then occurs about $\pi_QQ/H^3$ times in total. This is within its budget $\asymp H^2\log H/\log Q$ exactly when $H^5\gg Q\pi_Q\log Q/\log H$. [barrier_construction.py](barrier_construction.py) ([log](barrier_construction.log)) builds these sets for $Q=10^5$ and $10^6$ and checks (ii) pattern by pattern. They reach $\sum_p|S_p|=0.47\,Q^{8/5}(\log Q)^{-4/5}$ in both cases, using every prime of the block.
+
+So an improvement must use some arithmetic fact about *which* primes divide the resultants, or about factorials, beyond their size. The ones we know of all fail:
+* *GRH* says nothing about the prime factors of one fixed integer, such as $R_{h,h'}$. Applied to pairs it gives Theorem G, which is weaker.
+* *Effective Chebotarev without GRH* controls the roots of $F_h$ modulo primes only for $h\ll(\log Q)^{1/5}$, because $\log d_{K_h}\asymp h^2\log h$.
+* *Equidistribution of roots of polynomials modulo primes* is known only in degree 2 (Duke–Friedlander–Iwaniec, Tóth).
+* *Lattice reduction* (writing the common root as $a/b$ with $|a|,|b|\le\sqrt p$, or using higher-degree relations with small coefficients) saves only powers of $\log Q$.
+* *More points*: configurations of $r\ge4$ solutions, non-consecutive triples with Hölder's inequality, or the reflected set $S_p\cup(p-1-S_p)$ all lead back to $3/5$ or worse. The reflected set changes only the constant.
+* *Stewart's bound* $3p^{2/3}$ for a single prime has not been improved, as far as we know.
+
+**What would suffice.** Each line is a hypothesis about factorials modulo primes, with the exponent it gives through the same argument.
+
+| hypothesis, uniform for $Q<p\le2Q$ | $\theta$ | constant $c(\theta)$ |
+|---|---|---|
+| none (Theorem T) | $3/5$ | $0.537960$ |
+| $\sum_p\rho_h(p)\ll\pi_Qh^{\varepsilon}$ for $h\le Q^{1/2}$ (roots of $F_h$; GRH gives it only for $h\le Q^{1/8}$) | $1/2$ | $0.454626$ |
+| triples random: common roots of $F_h,F_{h'}(X+h)$ total $\ll H^2Q^{o(1)}$ | $1/3$ | $0.311180$ |
+| $r$ consecutive solutions random: $\ll H^{r-1}\pi_QQ^{2-r+o(1)}$ | $1/r$ | $\to0$ |
+
+The data support all of them ([window_triples.log](window_triples.log)). Only the last, for every $r$, would reach $o(x/\log x)$, and none would reach the true order $\sqrt x/(\log x)^2$ of the random model.
+
 The generic two-prime terms keep the order $x/\log x$. Only the constant improves.
 
 ## Under GRH: the average of Stewart's bound improves to $Y^{13/8}$
