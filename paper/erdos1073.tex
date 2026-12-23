@@ -338,7 +338,28 @@ Suppose that for some $c>0$ and arbitrarily large $S$, at least $S^c$ odd $s\le 
 Distinct $s$ give distinct least prime factors $p$, and every member is at most $35S^4$.
 \end{proof}
 
-The hypothesis splits into the Bateman--Horn conjecture \cite{BH62} for the admissible pair $18t^2+18t+5$, $27t^2+27t+7$ (note $3g_1-2g_2=1$), and a condition on which cube root of unity $((q-1)/3)!$ is. Up to $s\le20{,}000$ there are $278$ pairs with both primes, against $247.6$ from Bateman--Horn, and the root equals $1$ in $92$ of them ($33.1\%$, against $\frac13$). The members below $10^{14}$ are $s=23,115,193,623,873,1005,1057,1327$; the first is $2381\cdot3571=8502551$. We found no rule for the cube root: it is not a product of cubic residue symbols over the primes of $\mathbb{Z}[\omega]$ of norm at most $200$. Equating the indices of the structural mechanisms (Wilson, Mordell, third and sixth indices) at two primes shows that this is the only doubly forced family whose single non-standard input is one cube-root condition. The family has about $x^{1/4}/(\log x)^2$ members below $x$, so it does not affect the asymptotics. Its interest is logical: a negative answer would follow from Bateman--Horn and a statement about a single prime.
+The hypothesis splits into the Bateman--Horn conjecture \cite{BH62} for the admissible pair $18t^2+18t+5$, $27t^2+27t+7$ (note $3g_1-2g_2=1$), and a condition on which cube root of unity $((q-1)/3)!$ is. Up to $s\le20{,}000$ there are $278$ pairs with both primes, against $247.6$ from Bateman--Horn, and the root equals $1$ in $92$ of them ($33.1\%$, against $\frac13$). The members below $10^{14}$ are $s=23,115,193,623,873,1005,1057,1327$; the first is $2381\cdot3571=8502551$. We found no rule for the cube root in terms of residue symbols: it is not a product of cubic residue symbols over the primes of $\mathbb{Z}[\omega]$ of norm at most $200$, nor of cubic characters of simple expressions in $s$. It does, however, have a description of the same kind as Mordell's theorem, through a Bernoulli number modulo $3$.
+
+\begin{proposition}[a cubic analogue of Mordell's theorem]\label{prop:cubicmordell}
+Let $q$ be prime with $4q=1+27s^2$, $m=\frac{q-1}3$, $\chi$ a cubic character modulo $q$, $\psi=(\frac{\cdot}{3})$ and $\omega=e^{2\pi i/3}$. Let $N_j=\#\{0<a<q/3:\ \chi(a)=\omega^j\}$ and
+\[
+T=\sum_{0<a<q/3}\chi(a)=(N_0-N_2)+(N_1-N_2)\,\omega\in\mathbb{Z}[\omega].
+\]
+\begin{enumerate}[label=(\arabic*)]
+\item $m!\equiv1\pmod q$ if and only if $N_1\equiv N_2\pmod3$, that is, if and only if $T\in\mathbb{Z}+3\mathbb{Z}[\omega]$.
+\item $T=\frac{\sqrt3}{2\pi}\tau(\chi)L(1,\bar\chi\psi)=-\frac12\bar\chi(3)B_{1,\chi\psi}$.
+\item $N(T)=h^-(K)/Q_K$, where $K$ is the imaginary sextic field of conductor $3q$ cut out by $\chi\psi$ and $Q_K\in\{1,2\}$ is its unit index.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) From $4q\equiv1\pmod{27}$ we get $q\equiv7\pmod{27}$, so $3\nmid m$, and $\chi$ is injective on the cube roots of unity modulo $q$. By Lemma~\ref{lem:third}(4), $m!$ is one of them, so $m!\equiv1$ if and only if $\chi(m!)=1$. Moreover $\chi(m!)=\prod_{a\le m}\chi(a)=\omega^{N_1+2N_2}$.
+(2) Since $\chi$ is even, Dirichlet's expansion gives $\sum_{0<a<q/3}\chi(a)=\frac{\tau(\chi)}{\pi}\sum_n\bar\chi(n)\frac{\sin(2\pi n/3)}{n}$, and $\sin(2\pi n/3)=\frac{\sqrt3}2\psi(n)$. For the odd primitive character $\varphi=\bar\chi\psi$ of conductor $3q$ we have $L(1,\varphi)=\pi i\tau(\varphi)B_{1,\bar\varphi}/(3q)$, and $\tau(\varphi)=\bar\chi(3)\psi(q)\tau(\bar\chi)\tau(\psi)$ with $\tau(\psi)=i\sqrt3$, $\tau(\chi)\tau(\bar\chi)=q$ and $\psi(q)=1$.
+(3) The odd characters of $K$ are $\psi$, $\chi\psi$ and $\bar\chi\psi$, with $B_{1,\psi}=-\frac13$, and $K$ has $6$ roots of unity. The analytic class number formula $h^-=Q_Kw_K\prod_{\varphi\text{ odd}}(-\frac12B_{1,\varphi})$ gives $h^-(K)=Q_K|B_{1,\chi\psi}|^2/4=Q_KN(T)$.
+\end{proof}
+
+Part (1) agrees with the directly computed $m!$ for all $87$ level-$0$ primes $q\le3\cdot10^6$, and part (2) holds numerically for the smallest ones; for $q=7,61,331,547$ the norms $N(T)$ are $1,4,67,52$. So the non-standard input of Theorem~\ref{thm:BH} is a statement about $L$-values modulo $3$: that $-2T=\bar\chi(3)B_{1,\chi\psi}$ lies in $\mathbb{Z}+3\mathbb{Z}[\omega]$ for a proportion $\ge S^{-o(1)}$ of the family. This is a question of Cohen--Lenstra type, just as Mordell's sign depends on $h(-p)$ modulo $4$. We have not seen the proposition stated, although its ingredients are classical.
+
+Equating the indices of the structural mechanisms (Wilson, Mordell, third and sixth indices) at two primes shows that this is the only doubly forced family whose single non-standard input is one cube-root condition. The family has about $x^{1/4}/(\log x)^2$ members below $x$, so it does not affect the asymptotics. Its interest is logical: a negative answer would follow from Bateman--Horn and a statement about a single prime.
 
 \section{A random model}\label{sec:model}
 

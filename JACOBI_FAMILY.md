@@ -53,6 +53,25 @@ Together they give $A(x)\ge x^{1/4-o(1)}$. If the root is equidistributed, they 
 * it is not a combination of cubic characters of expressions in $s$ either: $as+b$ for 20 pairs $(a,b)$ with $|a|\le27$, $|b|\le3$, $(3s\pm1)/2$, $(s\pm1)/2$, $(9s^2+1)/2$, together with the primes up to 13. The system over $\mathbb F_3$ has 724 inconsistent rows out of 1107, against 727 for random labels ([cube_rule_s_test.py](cube_rule_s_test.py), [log](cube_rule_s_test.log)).
 * it is not a product of cubic residue symbols $(\beta/\pi)_3$, $\pi=(1+3s\sqrt{-3})/2$, over $\omega$ and the 41 smallest primes $\beta$ of $\mathbb Z[\omega]$ (norm $\le200$). The linear system over $\mathbb F_3$ is inconsistent in 729 of 1107 equations, and no single symbol does better than the maximum expected by chance ([cubic_symbol_test.py](cubic_symbol_test.py)). So the condition is not a Chebotarev condition in any small Kummer extension, and it cannot be absorbed into a Bateman–Horn conjecture with splitting conditions.
 
+**A cubic analogue of Mordell's theorem (23 December 2026).** Mordell's theorem decides the sign of $((p-1)/2)!$ by the class number $h(-p)$ modulo 4. For the level-0 Jacobi primes the cube root has the same kind of description, through a generalized Bernoulli number modulo 3.
+
+*Proposition C.* Let $q$ be prime with $4q=1+27s^2$, $m=\frac{q-1}3$, $\chi$ a cubic character mod $q$, $\psi=(\frac{\cdot}{3})$, $\omega=e^{2\pi i/3}$, and $N_j=\#\{0<a<q/3:\ \chi(a)=\omega^j\}$. Put
+$$T=\sum_{0<a<q/3}\chi(a)=(N_0-N_2)+(N_1-N_2)\,\omega\ \in\mathbb Z[\omega].$$
+1. $m!\equiv1\pmod q$ if and only if $N_1\equiv N_2\pmod 3$, that is, $T\in\mathbb Z+3\mathbb Z[\omega]$.
+2. $T=\frac{\sqrt3}{2\pi}\,\tau(\chi)\,L(1,\bar\chi\psi)=-\frac12\,\bar\chi(3)\,B_{1,\chi\psi}$.
+3. $N(T)=h^-(K)/Q_K$, where $K$ is the imaginary sextic field of conductor $3q$ cut out by $\chi\psi$, and $Q_K\in\{1,2\}$ is its unit index.
+
+*Proof.*
+* (1) From $4q\equiv1\pmod{27}$ we get $q\equiv7\pmod{27}$, so $3\nmid m$. Hence $\chi$ is injective on the cube roots of unity mod $q$: for $\zeta=g^m$, $\chi(\zeta)=\chi(g)^m\ne1$. By the third-index lemma, $m!$ is a cube root of unity, so $m!\equiv1$ exactly when $\chi(m!)=1$. Finally, $\chi(m!)=\prod_{a\le m}\chi(a)=\omega^{N_1+2N_2}$.
+* (2) $\chi$ is even. Dirichlet's expansion of partial sums of an even primitive character gives $\sum_{0<a<q/3}\chi(a)=\frac{\tau(\chi)}\pi\sum_n\bar\chi(n)\frac{\sin(2\pi n/3)}n$, and $\sin(2\pi n/3)=\frac{\sqrt3}2\psi(n)$. The character $\varphi=\bar\chi\psi$ is odd and primitive of conductor $3q$, so $L(1,\varphi)=\pi i\,\tau(\varphi)B_{1,\bar\varphi}/(3q)$ (Washington, Thm 4.9). Finally use $\tau(\varphi)=\bar\chi(3)\psi(q)\tau(\bar\chi)\tau(\psi)$, $\tau(\psi)=i\sqrt3$, $\tau(\chi)\tau(\bar\chi)=q$ and $\psi(q)=1$.
+* (3) The odd characters of $K$ are $\psi$, $\chi\psi$ and $\bar\chi\psi$, with $B_{1,\psi}=-\frac13$, and $K$ has $w_K=6$ roots of unity. The analytic class number formula $h^-=Q_Kw_K\prod_{\varphi\text{ odd}}(-\frac12B_{1,\varphi})$ (Washington, Thm 4.17) gives $h^-(K)=Q_K|B_{1,\chi\psi}|^2/4=Q_K\,N(T)$. ∎
+
+*Checks* ([cubic_mordell.py](cubic_mordell.py), [log](cubic_mordell.log)):
+* Part 1 agrees with the directly computed $m!$ for all 87 level-0 primes $q\le3\cdot10^6$. The residue $N_2-N_1\bmod3$ takes the values $0,1,2$ for 31, 31 and 25 of them.
+* Part 2 holds to $10^{-13}$ for the eight smallest $q$, and Dirichlet's $L$-value matches to the accuracy of the truncated series. The norms $N(T)$ are $1,4,67,52,196,163,271,364$ for $q=7,61,331,547,1951,2437,3571,4219$.
+
+*What this changes.* Condition (CR) of Theorem 2 is now a statement about residues modulo 3 of $L$-values. It asks that $-2T=\bar\chi(3)B_{1,\chi\psi}$ lie in $\mathbb Z+3\mathbb Z[\omega]$ for a proportion $\ge S^{-o(1)}$ of the $s$ in the Bateman–Horn family. The condition concerns $T$ modulo 3, an invariant finer than $N(T)=h^-(K)/Q_K$ modulo 3, much as Mordell's sign depends on $h(-p)$ modulo 4. It is a question in the spirit of Cohen–Lenstra. As far as we know it is open even without the restriction to a thin family. The ingredients are classical, but we have not seen the statement in the literature.
+
 Up to sign, $m!$ is the reduction mod $q$ of $\Gamma_q(1/3)^{-1}$, where $\Gamma_q$ is Morita's $q$-adic gamma function; by Gross–Koblitz, $\Gamma_q(1/3)^3$ is the cubic Jacobi sum. No closed formula for which cube root it is seems to be known. The slides [Di18] state Theorem 22(a) and do not discuss order 1 against order 3.
 
 **Check against the complete lists.** All 8 members below $10^{14}$ ($s=23,115,193,623,873,1005,1057,1327$) are in Rusakiewicz's list with witness $p-1$, and the three below $10^{12}$ are in ours. A scan of all two-prime terms below $10^{14}$ for witnesses at a fraction $j(r-1)/M$ of one of the primes $r$, $M\le24$ ([structured_scan.py](structured_scan.py)), finds only:
