@@ -34,7 +34,7 @@ See [NOTE.md](NOTE.md). The prediction is heuristic. **The problem remains open.
 
 **Random-model theorem** ([RANDOM_MODEL.md](RANDOM_MODEL.md)). In a random model for the sets $N_p$ that keeps Wilson's theorem, the reflection orbits and Mordell's theorem, we prove that $A^*(x)\sim(16+2\sqrt2)\sqrt x/\log^2x$ almost surely, with Poisson-size fluctuations. The data at $10^{12}$ lie within $0.54$ standard deviations of the model for two-prime terms; three-prime terms give 204 observed against 217 predicted.
 
-**Special indices** ([SPECIAL_INDICES.md](SPECIAL_INDICES.md)). The quarter indices $\frac{p-1}4,\frac{3(p-1)}4$ are never solutions of $n!\equiv-1$ (proved via Gauss's congruence). At $\frac{2(p-1)}3$ there are forced solutions exactly on primes $4p=1+27s^2$ in the data, matching the Jacobi primes of Cosgrave–Dilcher. These thin families do not affect the asymptotics.
+**Special indices** ([SPECIAL_INDICES.md](SPECIAL_INDICES.md)). The quarter indices $\frac{p-1}4,\frac{3(p-1)}4$ are never solutions of $n!\equiv-1$ (proved via Gauss's congruence). Likewise $\frac{p-1}3$ is never a solution, and $\frac{2(p-1)}3$ is one only if $4p=1+27s^2$. On those primes $((p-1)/3)!$ is a cube root of unity (proved via Gauss's binomial congruence; 24 of the 66 such primes below $2\cdot10^6$ have it equal to 1). This matches the Jacobi primes of Cosgrave–Dilcher. These thin families do not affect the asymptotics.
 
 **Side result on #1072** ([SIDE_1072.md](SIDE_1072.md)). The same model predicts the whole limiting distribution of $f(p)/p$, where $f(p)$ is the least $n$ with $p\mid n!+1$. The data for $p\le10^6$ match it to two or three decimal places in each class mod 4. Heuristically this answers #1072: there are infinitely many primes with $f(p)=p-1$ (density $\tfrac34e^{-3/4}=0.354$, against the $o(x/\log x)$ belief reported on the problem page), and $f(p)/p\not\to0$ on a density-one set.
 
@@ -52,6 +52,7 @@ See [NOTE.md](NOTE.md). The prediction is heuristic. **The problem remains open.
 | [wilson_check.c](wilson_check.c), [mordell_primes.c](mordell_primes.c), [mechanism_check.py](mechanism_check.py), [hypothesis_check.py](hypothesis_check.py) | tests of the hypotheses of CONDITIONAL.md |
 | [model_terms.py](model_terms.py) | model expectation of three-prime terms and size of fluctuations |
 | [side_1072.py](side_1072.py) | distribution of $f(p)/p$ for problem #1072 |
+| [fractional_indices.py](fractional_indices.py), [third_indices.c](third_indices.c) | solutions at fractional indices $j(p-1)/m$; check of the third-index lemma to $2\cdot10^6$ |
 
 Build: `gcc -O3 -march=native -fopenmp -o enumerate enumerate.c -lm`.
 

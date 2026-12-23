@@ -1,0 +1,5 @@
+P=2000000 primes_p=1mod3_(13..P)=74411
+Gauss check F^3*r=1 failures: 0
+F=-1 ((p-1)/3 in N_p): 0
+F=1 (2(p-1)/3 in N_p): 24, of which r!=1: 0
+primes with r=1: 66; F=1: 24, F nontrivial cube root: 42, other: 0
