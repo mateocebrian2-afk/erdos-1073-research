@@ -133,3 +133,6 @@ The quarter indices $\frac{p-1}4,\frac{3(p-1)}4$ and the index $\frac{p-1}3$ are
 * The enumeration code with its independent checks; `PRIOR_WORK.md`.
 
 **Who did what.** Claude (Anthropic; Opus models, latest Claude Opus 5.5), in sessions directed by Mateo Cebrián Fraile and his brother, did the mathematics, the code, the computations and this text. No human mathematician and no model from another family has reviewed the proofs.
+
+---
+*Sent through erdosproblemaday.com/submit on 23 December 2026 as a verified partial result; reference xuwyyx. The text above is exactly what was sent.*
