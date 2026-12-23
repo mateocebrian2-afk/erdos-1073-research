@@ -1,0 +1,18 @@
+A(1e12) = 29985
+{'non-squarefree': 11, '2 distinct primes': 29758, '3 distinct primes': 204, '4 distinct primes': 11, '5 distinct primes': 1}
+least-witness type (2-prime terms): {'wilson n=p-1': 12565, 'generic': 12794, 'n=(p-1)/2': 3107, 'n=(q-1)/2': 1292}
+non-squarefree terms:
+  25 n= 4 [5, 5]
+  121 n= 5 [11, 11]
+  169 n= 12 [13, 13]
+  2209 n= 23 [47, 47]
+  5041 n= 7 [71, 71]
+  174511 n= 23 [47, 47, 79]
+  316969 n= 562 [563, 563]
+  375769 n= 229 [613, 613]
+  479001601 n= 12 [13, 13, 2834329]
+  14530611461 n= 229 [613, 613, 38669]
+  633257567639 n= 229 [613, 613, 1685231]
+largest term: (999971163463, 23153)
+#1072: fraction of primes in [10000,100000) with N_p={p-1}: 0.3547  (model 3/4 e^-3/4 = 0.3543; naive 1/e = 0.3679)
+#1072: fraction of primes in [100000,1000000) with N_p={p-1}: 0.3532  (model 3/4 e^-3/4 = 0.3543; naive 1/e = 0.3679)

@@ -1,0 +1,40 @@
+# Research on Erdős problem 1073
+
+[Problem 1073](https://www.erdosproblems.com/1073) asks: let $A(x)$ count the composite $u<x$ with $u\mid n!+1$ for some $n$. Is $A(x)\le x^{o(1)}$? The sequence is OEIS [A256519](https://oeis.org/A256519): 25, 121, 169, 437, 551, …
+
+**Prediction (23 December 2026): the answer is no.** A parameter-free random model gives
+$$A(x)\sim(16+2\sqrt2)\,\frac{\sqrt x}{(\log x)^2}.$$
+Its finite form matches the exact count to within 3% for $10^8\le x\le10^{12}$. The model has three ingredients, each checked against the data:
+* $\mathbb E|N_p|=9/4$, where $N_p=\{n<p: n!\equiv-1 \bmod p\}$. This comes from Wilson's theorem, a reflection pairing, and Mordell's theorem on $((p-1)/2)!$.
+* $n!\bmod q$ is uniform for the larger prime $q$.
+* A secondary family with witness $n=(q-1)/2$.
+
+See [NOTE.md](NOTE.md). This is heuristic: we prove only elementary facts. These include a lower bound by Wilson quotients, $A(x)\ge\#\{p: p\,P^-(\tfrac{(p-1)!+1}{p})<x\}$, and the trivial bound $A(x)\ll x/\log\log x$. **The problem remains open.**
+
+**Exact enumeration.** Every composite $u<10^{12}$ dividing some $n!+1$ is listed with its least witness $n$, in [enum_1e12.txt](enum_1e12.txt). Five checks were made:
+* brute force to $10^7$;
+* an independent program to $10^8$;
+* direct re-verification of all 29,985 terms;
+* agreement with the OEIS b-files at $10^8$ (719 terms) and $10^{10}$ (4562 terms);
+* consistency between the runs at $10^9$, $10^{11}$ and $10^{12}$.
+
+| $x$ | $10^6$ | $10^8$ | $10^{10}$ | $10^{11}$ | $10^{12}$ |
+|---|---|---|---|---|---|
+| $A(x)$ | 131 | 719 | 4562 | 11602 | **29985** |
+
+**Side remark on #1072.** The same model predicts that the primes with $f(p)=p-1$ have density $\tfrac34e^{-3/4}\approx0.354$ among the primes, not $e^{-1}$. The observed value is 0.353 for $10^5\le p<10^6$.
+
+## Files
+
+| file | purpose |
+|---|---|
+| [enumerate.c](enumerate.c) | exact enumeration (prime-by-prime factorial loops, OpenMP) |
+| [run.sh](run.sh) | driver: `./run.sh X tag` writes `enum_tag.txt`, `pairs_tag.txt`, `run_tag.err` |
+| [brute.c](brute.c) | brute force, the OEIS test applied to each composite |
+| [verify_independent.c](verify_independent.c) | second enumeration, organised by least prime factor |
+| [verify_terms.c](verify_terms.c) | re-checks each listed term directly |
+| [heuristic2.py](heuristic2.py), [constant_check.py](constant_check.py) | model $M(x)$, $N_p$ statistics, comparison tables |
+
+Build: `gcc -O3 -march=native -fopenmp -o enumerate enumerate.c -lm`.
+
+Developed with Claude (Anthropic). No human review yet.

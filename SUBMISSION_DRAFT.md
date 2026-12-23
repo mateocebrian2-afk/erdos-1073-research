@@ -1,0 +1,19 @@
+# Erdős #1073 · Draft for submission
+
+**Mateo Cebrián Fraile** · 23 December 2026 · Heuristic answer and computations, for review
+
+Let $A(x)$ count the composite $u<x$ dividing some $n!+1$. I would like to submit the following for evaluation.
+
+1. **Predicted answer: no.** A parameter-free random model predicts $A(x)\sim(16+2\sqrt2)\sqrt x/(\log x)^2$, hence $A(x)=x^{1/2+o(1)}$. Its ingredients are checked separately against data:
+   * Wilson's theorem;
+   * the reflection $n!(p-1-n)!\equiv(-1)^{n+1}\pmod p$;
+   * Mordell's theorem on $((p-1)/2)!$, which gives a mean of $9/4$ solutions $n<p$ of $n!\equiv-1\pmod p$ (observed 2.25);
+   * a secondary family with witness $n=(q-1)/2$, which accounts for 4.3% of the terms (4.4% predicted).
+
+   The finite form of the model matches the exact count to within 3% for $10^8\le x\le10^{12}$. See the [note](NOTE.md).
+2. **Exact enumeration to $10^{12}$: $A(10^{12})=29985$.** All composite $u<10^{12}$ with their least witnesses. This is checked by brute force to $10^7$, by an independent program to $10^8$, by direct re-verification of all 29,985 terms, and by agreement with the OEIS b-files ($A(10^8)=719$, $A(10^{10})=4562$).
+3. **Elementary facts.** Lemma 3 of the note gives the bound $A(x)\ge\#\{p: p\,P^-(((p-1)!+1)/p)<x\}$. So a positive answer would force Wilson quotients to have almost no prime factors below any fixed power of $p$. The trivial bound $A(x)\ll x/\log\log x$ is also included.
+
+The model also predicts that the primes in #1072 with $f(p)=p-1$ have density $\frac34e^{-3/4}\approx0.354$ (observed 0.353).
+
+The problem remains open: neither $A(x)\ge x^{c}$ nor any power-saving upper bound is proved. These computations and arguments were developed with Claude (Anthropic). Independent review would be welcome.
