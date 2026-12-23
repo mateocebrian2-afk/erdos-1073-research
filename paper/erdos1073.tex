@@ -36,7 +36,7 @@
 \begin{abstract}
 Let $A(x)$ be the number of composite $u<x$ that divide $n!+1$ for some $n$. Erd\H{o}s asked whether $A(x)\le x^{o(1)}$. We do not settle the question; this paper collects what we can prove and what we can measure about it.
 
-On the side of upper bounds we show, without any hypothesis, that $\sum_{p<Y}\#\{n<p:\ n!\equiv-1\pmod p\}\ll Y^{8/5}(\log Y)^{-4/5}$, against $Y^{5/3}$ from Stewart's lemma. The proof bounds triples of consecutive solutions of $n!\equiv\lambda\pmod p$ by resultants of fixed polynomials, on average over primes. Combined with a reduction of Rusakiewicz, this gives $A(x)\le(0.537960\ldots+o(1))\,x/\log x$. It also gives the bound $O(x^{4/5}(\log x)^{1/5})$ for every family of two-prime terms whose witness determines one of the primes, and statements about $n!\bmod p$ for almost all primes $p$.
+On the side of upper bounds we show, without any hypothesis, that $\sum_{p<Y}\#\{n<p:\ n!\equiv-1\pmod p\}\ll Y^{8/5}(\log Y)^{-4/5}$, against $Y^{5/3}$ from Stewart's lemma. The proof bounds triples of consecutive solutions of $n!\equiv\lambda\pmod p$ by resultants of fixed polynomials, on average over primes. Combined with a reduction of Rusakiewicz, this gives $A(x)\le(0.537960\ldots+o(1))\,x/\log x$. It also gives the bound $O(x^{4/5}(\log x)^{1/5})$ for every family of two-prime terms whose witness determines one of the primes, and statements about $n!\bmod p$ for almost all primes $p$. We show that the exponent $8/5$ is the limit of this method.
 
 On the side of a negative answer we give two criteria: the answer is no as soon as $(p-1)!\equiv-1\pmod q$ for $y^{c}$ pairs of primes $p\le y<q\le y^{K}$, or as soon as $n!+1$ has on average slightly more than one prime factor below $n^K$. We also exhibit a family in which both congruences are forced by structure, which reduces a negative answer to the Bateman--Horn conjecture for two quadratics plus a condition at a single prime.
 
@@ -56,7 +56,7 @@ The sequence of such $u$ is OEIS A256519: $25, 121, 169, 437, 551,\dots$ Hardy a
 \subsection*{Prior work}
 The following was known before this paper, as far as we are aware.
 \begin{itemize}[leftmargin=*]
-\item Elementary bounds $\log x/(\log\log x)^2\ll A(x)\ll x/\log\log x$, and certified values up to $2\cdot10^8$ \cite{EPAD}.
+\item The elementary bound $A(x)\le(1+o(1))\,x/\log\log x$, and certified values up to $2\cdot10^8$ \cite{EPAD}. (In the other direction, Lemma~\ref{lem:wilsonpairs} below gives $A(x)\gg\log x/(\log\log x)^2$.)
 \item B.~Jain \cite{Ja26}: $A(x)\ll x/\sqrt{\log x\log\log x}$, the complete list of the $29{,}985$ composite $u<10^{12}$, and the conjecture $A(x)\sim(16+2\sqrt2)\sqrt x/(\log x)^2$.
 \item J.~Rusakiewicz \cite{Ru26}: $A(x)\le(0.592551\ldots+o(1))\,x/\log x$, the complete list up to $10^{14}$ ($A(10^{14})=211{,}588$), and the observation that the model of Beeren, Harvey and Trudgian \cite{BHT} for $n!\equiv+1$ transfers to $g(p)$.
 \item Stewart \cite{St04}: an interval of length $N$ contains $\ll N^{2/3}$ solutions of $n!\equiv\lambda\pmod p$; hence $g(p)\ll p^{2/3}$ and $G(Y)\ll Y^{5/3}/\log Y$. See also Garaev, Luca and Shparlinski \cite{GLS}.
@@ -69,7 +69,7 @@ The present paper was written independently of \cite{Ja26} at first. Our upper b
 \[
 \sum_{Q<p\le2Q}\ \max_{\lambda,I}\#\{n\in I:\ n!\equiv\lambda\pmod p\}\ll\frac{(MQ)^{4/5}}{(\log Q)^{4/5}}+\frac{Q}{\log Q},
 \]
-the maximum being over $\lambda\not\equiv0$ and intervals $I\subseteq[0,p-1]$ of length $M$. In particular $G(Y)\ll Y^{8/5}(\log Y)^{-4/5}$.
+the maximum being over $\lambda\not\equiv0$ and intervals $I\subseteq[0,p-1]$ of length $M$. In particular $G(Y)\ll Y^{8/5}(\log Y)^{-4/5}$. The exponent $8/5$ is the limit of the method (Proposition~\ref{prop:barrier}).
 \item \emph{Consequences for $A(x)$} (Section~\ref{sec:upper}). First, $A(x)\le(0.537960\ldots+o(1))\,x/\log x$. Second, the two-prime terms whose witness determines one of the primes by a fixed affine map number $O\bigl(x^{4/5}(\log x)^{1/5}\bigr)$. Third, for almost all $p$, no value of $n!\bmod p$ is taken more than twice on any interval of length $p^{1/4-\delta}$.
 \item \emph{Criteria for a negative answer} (Section~\ref{sec:criteria}). A power of $y$ many ``Wilson coincidences'' suffice, and so does a slight excess of small prime factors of $n!+1$ on average. We also prove lemmas on factorials at the indices $\frac{p-1}4$, $\frac{p-1}3$ and $\frac{3(p-1)}8$, and give a doubly forced family of terms.
 \item \emph{A random model} (Section~\ref{sec:model}), with an almost-sure asymptotic, its second-order term, and the variance structure of the counts.
@@ -170,6 +170,38 @@ Let $Q$ be large.
 The loss is in the step $\sum_pv_p(R)\log p\le\log|R|$, which allows every resultant to have all its prime factors in $(Q,2Q]$; a typical integer has about $\log2/\log Q$ of them there. If $\sum_{Q<p\le2Q}\sum_{h,h'\le H}\#\{\text{common roots of }F_h(X),F_{h'}(X+h)\bmod p\}\ll H^aQ^{o(1)}$, the argument gives $G(Y)\ll Y^{1+\theta+o(1)}$ with $\theta=(a-1)/(a+1)$; Lemma~\ref{lem:T} gives $a=4$. A random model predicts $a=2$, and the data agree: the number of $n<p$ with $n!\equiv(n+h)!\equiv(n+h+h')!\pmod p$, $h,h'\le64$, summed over $p\in(Q,2Q]$, is $316$, $289$, $262$ for $Q=2^{12},2^{14},2^{16}$, against the predictions $309$, $269$, $238$. Using four or more consecutive solutions makes the exponent worse.
 \end{remark}
 
+The exponent $3/5$ cannot be lowered by arguing more carefully with the same two inputs.
+
+\begin{proposition}[the limit of the method]\label{prop:barrier}
+For every large $Q$ there are sets $S_p\subseteq[0,p-1]$, one for each prime $p\in(Q,2Q]$, with the following properties. Let $c_p(h,h')$ be the number of consecutive triples of $S_p$ with gaps $(h,h')$. Then
+\[
+\sum_{Q<p\le2Q}c_p(h,h')\log p\le h\bigl(h'\log(2h+h'+2)+1\bigr)\qquad\text{for all }h,h'\ge1,
+\]
+and yet $\sum_p|S_p|\gg Q^{8/5}(\log Q)^{-4/5}$.
+\end{proposition}
+
+The proof of Theorem~\ref{thm:T} uses only Lemma~\ref{lem:T}(2), with $c_p(h,h')$ in place of $v_p(R_{h,h'})$, and the bound of Lemma~\ref{lem:T}(1) on the budget $\sum_pv_p(R_{h,h'})\log p\le\log|R_{h,h'}|$. Both hold for these sets. So any improvement must use arithmetic information on \emph{which} primes divide the resultants, or on factorials, beyond their size.
+
+\begin{proof}
+Let $H=\lceil(60Q^2/\log Q)^{1/5}\rceil$, $\mathcal A=\mathbb{Z}\cap(H/2,H]$ and $a=|\mathcal A|$. The complete directed graph on $\mathcal A$ with a loop at every vertex has an Eulerian circuit. Reading its vertices gives a cyclic sequence of length $a^2$ in which every ordered pair from $\mathcal A$ occurs exactly once as two consecutive terms. Let $t=\lfloor Q/H\rfloor-2$. Give the primes of $(Q,2Q]$ consecutive segments of length $t+1$ of this cyclic sequence, and let $S_p$ be the set of partial sums, starting from $0$, of its segment. Then $S_p\subseteq[0,p-1]$, since $(t+1)H<Q$. The consecutive triples of $S_p$ correspond to the consecutive pairs of its segment, so each pattern $(h,h')\in\mathcal A^2$ occurs at most $\lceil\pi_Q(t+1)/a^2\rceil\le5Q^2/(H^3\log Q)$ times in all, and no other pattern occurs. Its cost is at most $\log(2Q)$ times that. Its budget is at least $\frac H2\cdot\frac H2\log H$, which is larger for large $Q$ by the choice of $H$. Finally $\sum_p|S_p|=\pi_Q(t+2)\gg Q^2/(H\log Q)\gg Q^{8/5}(\log Q)^{-4/5}$.
+\end{proof}
+
+A script in \cite{Repo} builds these sets for $Q=10^5$ and $10^6$ and checks the budget for every pattern. It reaches $\sum_p|S_p|=0.47\,Q^{8/5}(\log Q)^{-4/5}$, using every prime of the block. The arithmetic inputs one might try instead do not help. GRH says nothing about the prime factors of a fixed integer. Equidistribution of roots of polynomials modulo primes is known only in degree $2$. Lattice reduction of the common root saves only powers of $\log Q$. Each of the following hypotheses would lower the exponent through the same argument:
+
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+hypothesis, for $Q<p\le2Q$ & $\theta$ & $c(\theta)$\\
+\midrule
+none (Theorem~\ref{thm:T}) & $3/5$ & $0.537960$\\
+$\sum_p\#\{\text{roots of }F_h\bmod p\}\ll\pi_Qh^{\varepsilon}$ for $h\le Q^{1/2}$ & $1/2$ & $0.454626$\\
+common roots of $F_h(X),F_{h'}(X+h)$, $h,h'\le H$: $\ll H^{2}Q^{o(1)}$ in total & $1/3$ & $0.311180$\\
+the same for $r$ consecutive solutions: $\ll H^{r-1}\pi_QQ^{2-r+o(1)}$ & $1/r$ & $\to0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $c(\theta)$ is the constant of Theorem~\ref{thm:Ru}. Under GRH the second line holds only for $h\le Q^{1/4-\varepsilon}$.
+
 \section{Upper bounds for $A(x)$}\label{sec:upper}
 
 \subsection{The constant}
@@ -214,7 +246,7 @@ There are $O\bigl(x^{4/5}(\log x)^{1/5}\bigr)$ $\varphi$-structured two-prime te
 If $\varphi(n)=q$, the term is determined by the pair $(p,n)$ with $p<\sqrt x$ and $n\in N_p$; there are $G(\sqrt x)\ll x^{4/5}(\log x)^{-4/5}$ such pairs. If $\varphi(n)=p$, the term is determined by the pair $(n,q)$ with $q\mid n!+1$, and $n<p<\min(q,x/q)$. Group the primes $q$ into dyadic blocks $(Q,2Q]$. For $Q<\sqrt x$, Theorem~\ref{thm:T} with $M=2Q$ gives $\ll Q^{8/5}(\log Q)^{-4/5}$ per block. For $\sqrt x\le Q\le x^{4/5}$, Theorem~\ref{thm:T} with $M=x/Q$ gives $\ll x^{4/5}(\log x)^{-4/5}+Q/\log Q$ per block. For $Q>x^{4/5}$ count from $n<x/Q$: each $n$ gives at most $\log(n!+1)/\log Q\le\frac32n$ primes $q$, so at most $\frac34(x/Q)^2$ per block. The second statement follows by applying the first to the $2(J+1)$ maps $n\mapsto n+1+j$.
 \end{proof}
 
-The model predicts about $\sqrt x/(\log x)^2$ terms of each structured type. In the complete list below $10^{14}$, structured witnesses (a fixed fraction of $p-1$ or $q-1$) account for $57.3\%$ of the two-prime terms. Witnesses $n\le p^{2/3}$ account for $0.5\%$, and witnesses with $p-1-n\le p^{1/2}$ for $0.1\%$; both families also admit a power saving, by an averaged form of Stewart's lemma for short intervals \cite{Repo}. The remaining $42.1\%$, with generic witnesses in $(p^{2/3},p-p^{1/2})$, are the only two-prime terms for which no bound better than $x/\log x$ is known. Together with the terms with three or more prime factors, they are what keeps the bound at order $x/\log x$.
+The model predicts about $\sqrt x/(\log x)^2$ terms of each structured type. In the complete list below $10^{14}$, structured witnesses (a fixed fraction of $p-1$ or $q-1$) account for $57.3\%$ of the two-prime terms. Witnesses $n\le p^{2/3}$ account for $0.5\%$, and witnesses with $p-1-n\le p^{1/2}$ for $0.1\%$; both families also admit a power saving: the first through an averaged form of Stewart's lemma for short intervals, and the second through Lemma~\ref{lem:reflection}, since $n=p-1-j$ lies in $N_p$ only if $p\mid j!-(-1)^j$ \cite{Repo}. The remaining $42.1\%$, with generic witnesses in $(p^{2/3},p-p^{1/2})$, are the only two-prime terms for which no bound better than $x/\log x$ is known. Together with the terms with three or more prime factors, they are what keeps the bound at order $x/\log x$.
 
 \section{Criteria for a negative answer}\label{sec:criteria}
 
@@ -278,13 +310,13 @@ Let $p\equiv1\pmod3$, $m=\frac{p-1}3$, and $4p=r^2+27s^2$ with $r\equiv1\pmod3$.
 Lemma~\ref{lem:reflection} with $n=m$ (even) gives $m!\,(2m)!\equiv-1$. Jacobi's congruence $\binom{2m}{m}\equiv-r$ \cite{BEW} then gives (1). If $m!\equiv-1$, then $r\equiv-1\pmod p$, so $r=-1$ since $|r|<2\sqrt p$, contradicting $r\equiv1\pmod3$. Next, $(2m)!\equiv-1/m!$, so $(2m)!\equiv-1$ if and only if $m!\equiv1$, which gives $r\equiv1$ and hence $r=1$. Part (4) is (1) with $r=1$.
 \end{proof}
 
-Parts (1) and (4) are known: the primes with $4p=1+27s^2$ are the level-0 Jacobi primes of Cosgrave and Dilcher \cite{CD17}. Among the $66$ primes $p\le2\cdot10^6$ with $r=1$, $24$ have $m!\equiv1$.
+Parts (1) and (4) are known: the primes with $4p=1+27s^2$ are the level-0 Jacobi primes of Cosgrave and Dilcher \cite{CD17}. Among the $66$ primes $13\le p\le2\cdot10^6$ with $r=1$, $24$ have $m!\equiv1$.
 
 \begin{lemma}[eighth indices]\label{lem:eighth}
 Let $p=8f+1$ be prime, $p=a^2+b^2$ with $a\equiv1\pmod4$, and $p=c^2+2d^2$. Then $\bigl((3f)!\bigr)^4\equiv a\bigl(\frac{p-1}2\bigr)!/(4d^2)\equiv\pm b/(4d^2)\pmod p$. Consequently, $\frac{3(p-1)}8$ or $\frac{5(p-1)}8$ lies in $N_p$ only for $O(X^{3/4})$ primes $p\le X$.
 \end{lemma}
 \begin{proof}
-Write $g_k=(kf)!$ and $m=4f$. We use $g_4^2\equiv-1$; Gauss's $\binom{4f}{2f}=g_4/g_2^2\equiv2a$; the classical congruence $\binom{4f}{f}=g_4/(g_1g_3)\equiv C$ with $4p=C^2+8D^2$, $C=\pm2c$ \cite[Thm.~9.4.5]{BEW}, \cite{Ev01}; and the duplication identity $(2k)!\equiv(-1)^k4^kk!\,m!/(m-k)!$ for $0\le k\le m$, which follows from $j-\frac12\equiv-(m+1-j)$. With $k=f$ the last gives $g_2g_3\equiv\pm g_1g_4$. Multiplying by $g_3$ and using $g_1g_3\equiv g_4/C$, we get $g_2g_3^2\equiv\pm g_4^2/C$; squaring, $g_2^2g_3^4\equiv1/(4c^2)$. Substituting $g_2^2\equiv g_4/(2a)$ and $1/g_4\equiv-g_4$ gives $g_3^4\equiv-ag_4/(2c^2)$. Finally $c^2\equiv-2d^2$, and $ag_4\equiv\pm b$ since $b^2\equiv-a^2$. If $3f\in N_p$ (or $5f$, by Lemma~\ref{lem:reflection}), then $g_3^4\equiv1$, so $4d^2\equiv\pm b$. Since $0<4d^2<2p$ and $|b|<\sqrt p$, this forces one of $4d^2=|b|$, $c^2-2d^2=\pm|b|$, or $c^2=|b|/2$, and each allows $O(X^{3/4})$ primes up to $X$.
+Write $g_k=(kf)!$ and $m=4f$. We use $g_4^2\equiv-1$; Gauss's $\binom{4f}{2f}=g_4/g_2^2\equiv2a$; the classical congruence $\binom{4f}{f}=g_4/(g_1g_3)\equiv C$ with $4p=C^2+8D^2$, $C=\pm2c$ \cite[Thm.~9.4.5]{BEW}, \cite{Ev01}; and the duplication identity $(2k)!\equiv(-1)^k4^kk!\,m!/(m-k)!$ for $0\le k\le m$, which follows from $j-\frac12\equiv-(m+1-j)$. With $k=f$ the last gives $g_2g_3\equiv\pm4^fg_1g_4\equiv\pm g_1g_4$, because $4^f=2^{(p-1)/4}\equiv\pm1$: indeed $2$ is a quadratic residue modulo $p\equiv1\pmod8$. Multiplying by $g_3$ and using $g_1g_3\equiv g_4/C$, we get $g_2g_3^2\equiv\pm g_4^2/C$; squaring, $g_2^2g_3^4\equiv1/(4c^2)$. Substituting $g_2^2\equiv g_4/(2a)$ and $1/g_4\equiv-g_4$ gives $g_3^4\equiv-ag_4/(2c^2)$. Finally $c^2\equiv-2d^2$, and $ag_4\equiv\pm b$ since $b^2\equiv-a^2$. If $3f\in N_p$ (or $5f$, by Lemma~\ref{lem:reflection}), then $g_3^4\equiv1$, so $4d^2\equiv\pm b$. Since $0<4d^2<2p$ and $|b|<\sqrt p$, this forces one of $4d^2=|b|$, $c^2-2d^2=\pm|b|$, or $c^2=|b|/2$, and each allows $O(X^{3/4})$ primes up to $X$.
 \end{proof}
 
 Below $10^7$ exactly three primes have such a solution: $555097$, $7579657$ and $8899441$. A scan of all $1101$ fractions $k/M$, $M\le60$, against the complete sets $N_p$ for $10^3<p\le10^7$ finds only $\frac12$ ($166{,}084$ hits, Mordell), $\frac23$ ($46$), $\frac16$ ($8$) and $\frac56$ ($7$) significant after a Bonferroni correction. So up to denominator $60$ there are no forced mechanisms beyond Wilson, Mordell, the third and sixth indices, and the sparse eighth-index set; only the first two act on a positive proportion of primes.
@@ -334,7 +366,7 @@ Summing over $pq<x$, the prime number theorem (in progressions modulo $4$) gives
 \end{proof}
 
 \subsection{The second-order term}
-The leading term is $16$--$29\%$ below the data for $10^9\le x\le10^{14}$. The model's correction terms explain this in closed form.
+For $10^9\le x\le10^{14}$ the data exceed the leading term by $16$--$29\%$. The model's correction terms explain this in closed form.
 
 \begin{proposition}\label{prop:SO}
 With $\lambda=L/2$,
@@ -359,9 +391,9 @@ The mean is $\sum_pe_ph_x(p)+\sum b_{pq}+O((\log L)^2)$ by the proof of Theorem~
 
 The coefficient of $1/L$ is $4$ in both parts, so the correction factor $1+4/L$ does not depend on the split between mechanisms. The model also predicts the effective exponent
 \[
-\frac{\log A(x)}{\log x}=\frac12-\frac{2\log L}{L}+\frac{\log\bigl((16+2\sqrt2)(1+4/L+31.66/L^2)\bigr)}L+\cdots,
+\frac{\log A_2(x)}{\log x}=\frac12-\frac{2\log L}{L}+\frac{\log\bigl((16+2\sqrt2)(1+4/L+31.66/L^2)\bigr)}L+\cdots,
 \]
-which is $0.3800$ at $10^{14}$ (observed: $0.3803$), and reaches $0.45$ only near $x=10^{61}$. No feasible computation can distinguish this growth from $x^{o(1)}$, or from $x^{0.4}$.
+which is $0.3800$ at $10^{14}$ (observed: $0.3803$; here $A_2$ counts the two-prime terms), and reaches $0.45$ only near $x=10^{61}$. No feasible computation can distinguish this growth from $x^{o(1)}$, or from $x^{0.4}$.
 
 \subsection{Conditional asymptotics}
 Classify the witness $n$ of a two-prime term $u=pq$ as type W if $n=p-1$, type B if $q=2n+1$, and type A otherwise. Let $R_W,R_A,R_B$ count the incidences $(p,q,n)$ of each type with $pq<x$, and let $\QM$ be the set of primes $q\equiv3\pmod4$ with $((q-1)/2)!\equiv-1\pmod q$ (by Mordell, $h(-q)\equiv1\pmod4$).
@@ -509,7 +541,7 @@ $10^{16}$ & $1{,}579{,}859$ & $1{,}576$ & $1.571$\\
 Adding the expected terms with three or more prime factors gives $A(10^{15})\approx575{,}500\pm2{,}000$ and $A(10^{16})\approx1{,}581{,}800\pm3{,}400$ (about $95\%$). A count outside these ranges would point to structure that the model lacks.
 
 \section{What remains open}
-Everything in the model has now been tested out of sample: the mean, the variance, each of the three mechanisms, and the second-order term. The data give no hint against $A(x)\asymp\sqrt x/(\log x)^2$. A negative answer to Erd\H{o}s's question needs a lower bound for simultaneous solutions of $n!\equiv-1$ modulo two primes, even in the very weak form W($K,c$) of Theorem~\ref{thm:W}, or the Bateman--Horn-type input of Theorem~\ref{thm:BH}. Known results on factorials modulo primes control one modulus at a time and give upper bounds; none gives such a lower bound. On the side of upper bounds, any improvement of the exponent $a=4$ in Remark~\ref{rem:limits} improves the constant in Corollary~\ref{cor:constant}. Going below the order $x/\log x$ requires information about the generic two-prime terms, whose witnesses are not determined by either prime.
+Everything in the model has now been tested out of sample: the mean, the variance, each of the three mechanisms, and the second-order term. The data give no hint against $A(x)\asymp\sqrt x/(\log x)^2$. A negative answer to Erd\H{o}s's question needs a lower bound for simultaneous solutions of $n!\equiv-1$ modulo two primes, even in the very weak form W($K,c$) of Theorem~\ref{thm:W}, or the Bateman--Horn-type input of Theorem~\ref{thm:BH}. Known results on factorials modulo primes control one modulus at a time and give upper bounds; none gives such a lower bound. On the side of upper bounds, any improvement of the exponent $a=4$ in Remark~\ref{rem:limits} improves the constant in Corollary~\ref{cor:constant}. By Proposition~\ref{prop:barrier} this needs arithmetic information about the resultants $R_{h,h'}$, or about factorials, beyond their size. Going below the order $x/\log x$ requires information about the generic two-prime terms, whose witnesses are not determined by either prime.
 
 \subsection*{How this work was done}
 All mathematics, code, computations and text in this paper were produced by Claude (Anthropic; Claude Opus models) in sessions directed by the author. The proofs have been checked by separate sessions of the same model, and every computation is reproducible from the repository \cite{Repo}. No human mathematician and no model of another family has reviewed the proofs.
