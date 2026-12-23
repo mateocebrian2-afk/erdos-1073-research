@@ -13,3 +13,10 @@ np_scan
 jacobi_family
 verify_family
 octic_check
+window_mult
+window_triples
+paper/*.log
+paper/*.aux
+paper/*.out
+paper/*.fls
+paper/*.fdb_latexmk
