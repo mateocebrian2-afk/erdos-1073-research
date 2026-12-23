@@ -34,6 +34,8 @@ See [NOTE.md](NOTE.md). The prediction is heuristic. **The problem remains open.
 
 **Random-model theorem** ([RANDOM_MODEL.md](RANDOM_MODEL.md)). In a random model for the sets $N_p$ that keeps Wilson's theorem, the reflection orbits and Mordell's theorem, we prove that $A^*(x)\sim(16+2\sqrt2)\sqrt x/\log^2x$ almost surely, with Poisson-size fluctuations. The data at $10^{12}$ lie within $0.54$ standard deviations of the model for two-prime terms; three-prime terms give 204 observed against 217 predicted.
 
+**Special indices** ([SPECIAL_INDICES.md](SPECIAL_INDICES.md)). The quarter indices $\frac{p-1}4,\frac{3(p-1)}4$ are never solutions of $n!\equiv-1$ (proved via Gauss's congruence). At $\frac{2(p-1)}3$ there are forced solutions exactly on primes $4p=1+27s^2$ in the data, matching the Jacobi primes of Cosgrave–Dilcher. These thin families do not affect the asymptotics.
+
 **Side result on #1072** ([SIDE_1072.md](SIDE_1072.md)). The same model predicts the whole limiting distribution of $f(p)/p$, where $f(p)$ is the least $n$ with $p\mid n!+1$. The data for $p\le10^6$ match it to two or three decimal places in each class mod 4. Heuristically this answers #1072: there are infinitely many primes with $f(p)=p-1$ (density $\tfrac34e^{-3/4}=0.354$, against the $o(x/\log x)$ belief reported on the problem page), and $f(p)/p\not\to0$ on a density-one set.
 
 ## Files
