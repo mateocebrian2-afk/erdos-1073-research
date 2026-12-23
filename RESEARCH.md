@@ -1,0 +1,49 @@
+# Research log: Erdős problem #1073
+
+Kept up to date with the current state, references, failed attempts and the next concrete step. Last update: 23 December 2026.
+
+## Problem (exact statement)
+
+Let $A(x)$ count the composite $u<x$ such that $u\mid n!+1$ for some $n$. Is $A(x)\le x^{o(1)}$? ([erdosproblems.com/1073](https://www.erdosproblems.com/1073), OEIS [A256519](https://oeis.org/A256519), Lean statement in Google DeepMind's Formal Conjectures.)
+
+**Status (checked 23 Dec 2026):** open in [teorth/erdosproblems](https://github.com/teorth/erdosproblems) (last update 2025-10-05) and on [erdosproblemaday.com/problem/1073](https://erdosproblemaday.com/problem/1073). There, the only published attempt besides the site's own July report is Rusakiewicz's (21 Dec 2026). No new work turned up in a search on 23 Dec.
+
+## Where we stand
+
+The expected answer is **no**: $A(x)\sim(16+2\sqrt2)\sqrt x/\log^2x$ under a random model that matches the exact counts to $10^{14}$ ([RANDOM_MODEL.md](RANDOM_MODEL.md), [PREDICTIONS.md](PREDICTIONS.md)). Neither direction is proved. What is proved:
+
+| Result | File | Submitted |
+|---|---|---|
+| Theorem T: $\sum_{p<Y}|N_p|\ll Y^{8/5}$, $A(x)\le(0.537960+o(1))x/\log x$ | [UPPER_BOUND.md](UPPER_BOUND.md) | ffvjqc |
+| Structured two-prime terms $O(x^{4/5}(\log x)^{1/5})$ | [UPPER_BOUND.md](UPPER_BOUND.md) | ffvjqc |
+| Proposition B: $3/5$ is the limit of the triple–resultant method | [UPPER_BOUND.md](UPPER_BOUND.md) | no |
+| Factorials modulo almost all primes (corollaries of Lemma T) | [FACTORIALS_MOD_P.md](FACTORIALS_MOD_P.md) | no |
+| Doubly forced family; "no" under Bateman–Horn plus a cube-root condition | [JACOBI_FAMILY.md](JACOBI_FAMILY.md) | xuwyyx |
+| Proposition C: the cube-root condition is a mod-3 condition on $B_{1,\chi\psi}$ (cubic Mordell) | [JACOBI_FAMILY.md](JACOBI_FAMILY.md) | no |
+| Incidence criterion, $W(K,c)$ criterion, special indices, lemma of eighths | [PIGEONHOLE.md](PIGEONHOLE.md), [CONDITIONAL.md](CONDITIONAL.md), [SPECIAL_INDICES.md](SPECIAL_INDICES.md) | hqfz4c, xuwyyx |
+
+All results are collected, with proofs, in [paper/erdos1073.pdf](paper/erdos1073.pdf).
+
+## The two walls
+
+* **Upper bound.** An upper bound cannot answer the question, since the data say the answer is no. It still measures what can be proved. The triple–resultant method stops at exponent $3/5$ (Proposition B). Going further needs arithmetic input that is not available unconditionally: which primes divide the resultants $\operatorname{Res}(F_h,F_{h+h'})$, or equidistribution of the roots of $F_h(X)=(X+1)\cdots(X+h)-1$ modulo primes, where $F_h$ has degree up to $Q^{2/5}$.
+* **Answer "no".** Every route needs two primes dividing $n!+1$ for the same $n$, at least $x^c$ times. The criteria [W(K,c), incidences] reduce this to knowing that $n!\bmod q$ hits $-1$ about as often as chance predicts at level $q\le n^K$, which is far beyond current technology. In the best structured case (the doubly forced family), what is needed is Bateman–Horn for two quadratics plus a statement about $L$-values modulo 3 (Proposition C). The second is of Cohen–Lenstra type and open even for all primes, not only for a thin family.
+
+## Failed attempts (do not repeat)
+
+* Improving the exponent $3/5$ with the same inequalities: impossible (Proposition B; explicit fake sets reach $0.47\,Q^{8/5}(\log Q)^{-4/5}$ for $Q=10^5,10^6$).
+* Lai/Stewart-type arguments for small prime factors of $n!+1$: they give one small prime per $n$, never two.
+* Using Theorem T to improve the incidence criterion: no gain.
+* Rules for the cube root $((q-1)/3)!$ in terms of cubic residue symbols of small primes of $\mathbb Z[\omega]$ (norm $\le200$) or of simple expressions in $s$: none; the data behave like random labels.
+* Tying the cube root $\chi(((q-1)/3)!)$ to the argument of the cubic Gauss sum $g(\chi)$ (which would turn Proposition C into a Heath-Brown–Patterson-type statement): the two are independent on the 397 level-0 primes below $10^8$ ([gauss_cube.log](gauss_cube.log)).
+* A barrage of fractions $r(p-1)$ with denominator $\le60$ as forced witnesses: no new mechanism beyond Wilson, Mordell, and the third and sixth indices.
+* The other two doubly forced families: each needs two non-standard conditions.
+
+## References used
+
+Erdős–Stewart (1976) and Stewart (2004) on the prime factors of $n!+1$; Garaev–Luca–Shparlinski (2004) and Klurman–Munsch (2017) on factorials modulo $p$; Cosgrave–Dilcher (2017) on Jacobi primes and Gauss factorials; Mordell (1961); Berndt–Evans–Williams, *Gauss and Jacobi Sums*; Washington, *Cyclotomic Fields* (Thm 4.9, 4.17); Luca–Shparlinski (2005) and later work on $P(n!+1)$; Jain (Zenodo, 12 Dec 2026); Rusakiewicz (erdosproblemaday.com, 21 Dec 2026). Full list and comparison in [PRIOR_WORK.md](PRIOR_WORK.md) and in the paper.
+
+## Next concrete step
+
+1. Adversarial review of Propositions B and C and of the corollaries in FACTORIALS_MOD_P.md, then submit them to erdosproblemaday.com as an update.
+2. (Done, negative: the cube root is independent of the Gauss-sum argument.) Remaining direction for the cube root: relate $T\bmod3$ to the 3-part of the class group of the sextic field $K$, where Cohen–Lenstra–Martinet heuristics make a prediction (about $1/3$) that can at least be tested.
