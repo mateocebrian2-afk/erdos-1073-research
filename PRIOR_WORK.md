@@ -44,7 +44,7 @@ With that variance, the deviation is $z=+0.95$ at $10^{14}$ (220 against 214.6, 
 
 ## What remains ours, as far as we know
 
-This depends on the full text of Jain's preprint, which we have not read; we only know its contents through Rusakiewicz's notes.
+Checked against the source of Jain's paper ([BhavJain07/open-problems-results](https://github.com/BhavJain07/open-problems-results), `results/erdos-1073/paper/main.tex`). It has elementary lemmas, the upper bound, the computation to $10^{12}$ and the corrected heuristic with its data comparison. It has no criterion for a negative answer, no conditional result, no theorem in the random model, nothing on fractional indices and nothing on #1072. In it, "incidence" names only a computational step.
 
 * The **incidence criterion** ([PIGEONHOLE.md](PIGEONHOLE.md)): $I(N,N^K)\ge N+N^{2/3+\delta}$ suffices. It uses all witnesses $n$, not only $n=p-1$, and Stewart's bound to control multiplicity.
 * **CONDITIONAL.md Theorems 2–4**: the primality-free hypothesis, the anti-correlation statement, and the conditional asymptotic built mechanism by mechanism, each tested on data.
