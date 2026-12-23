@@ -1,12 +1,12 @@
 # Special indices: where the uniform model is exactly wrong (and why it does not matter)
 
-**Mateo Cebrián Fraile** · 23 December 2026 · Observation with a partial proof. Not peer reviewed.
+**Mateo Cebrián Fraile** · 23 December 2026 · Lemmas on quarter, third and eighth indices (proved, the eighth from Gauss's congruence and one classical order-8 congruence); a scan of all fractional indices up to denominator 60. Not peer reviewed.
 
 The random model ([RANDOM_MODEL.md](RANDOM_MODEL.md)) treats $n!\bmod p$ as uniform for every $n$ except $n=p-1$ (Wilson) and $n=\frac{p-1}2$ (Mordell). At fractional indices $n=j\frac{p-1}{m}$, however, $n!\bmod p$ is tied to Gauss and Jacobi sums. There it can be forced. [fractional_indices.py](fractional_indices.py) ([log](fractional_indices.log)) checks every prime $1000<p\le10^6$ and every $j/m$ with $m\le12$. The uniform model predicts at most $0.34$ hits per index:
 
 * **$j/m=2/3$: 19 hits.** Every one of the 19 primes satisfies $4p=1+27s^2$, i.e. $r=1$ in $4p=r^2+27s^2$, and has $((p-1)/3)!\equiv1\pmod p$. By the reflection with $n=\frac{2(p-1)}3$ even, $((p-1)/3)!\equiv1$ is equivalent to $\frac{2(p-1)}3\in N_p$.
 * **$1/6$ and $5/6$: 4 and 3 hits.** Three of these primes again have $4p=1+27s^2$, but with $((p-1)/3)!$ a *non-trivial* cube root of unity. The fourth, $p=4729$, has $r=58$ and is consistent with chance.
-* **$3/8$ and $5/8$: one hit each**, both at $p=555097$. This is not investigated further.
+* **$3/8$ and $5/8$: one hit each**, both at $p=555097$. This is explained by the lemma on eighth indices below.
 * **$1/4$ and $3/4$: 0 hits.** This is a theorem.
 * **$1/3$: 0 hits.** This is also a theorem, and so is the restriction of the $2/3$ hits to $r=1$ (lemma on third indices below).
 
@@ -45,17 +45,17 @@ So the "forced" solutions at $\frac{2(p-1)}3$ live only on the primes $4p=1+27s^
 **Lemma (eighth indices).** Let $p=8f+1$ be prime. Write $p=a^2+b^2$ with $a\equiv1\pmod4$, $b$ even, and $p=c^2+2d^2$. Then
 $$\big((3f)!\big)^4\equiv\frac{a\cdot\big(\frac{p-1}2\big)!}{4d^2}\equiv\pm\frac{b}{4d^2}\pmod p .$$
 
-*Proof.* Write $g_k=(kf)!\bmod p$. We use four facts:
+*Proof.* Write $g_k=(kf)!\bmod p$ and $m=4f=\frac{p-1}2$. We use four facts.
 * (Q) $g_4^2\equiv-1$, by Wilson's theorem, since $p\equiv1\pmod4$.
-* (G) $\binom{4f}{2f}=g_4/g_2^2\equiv2a$. This is Gauss (1828).
-* (J) $\binom{4f}{f}=g_4/(g_1g_3)\equiv(-1)^f2c$, where $c\equiv1\pmod4$.
-* (W) $\binom{3f}{f}=g_3/(g_1g_2)\equiv\pm2a$.
+* (G) $\binom{4f}{2f}=g_4/g_2^2\equiv2a$. This is Gauss (1828); see [BEW], ch. 9.
+* (J) $\binom{4f}{f}=g_4/(g_1g_3)\equiv C\pmod p$, where $4p=C^2+8D^2$ and $C\equiv2(-1)^f\pmod8$, so $C=\pm2c$. See [BEW], Theorem 9.4.5 (a congruence mod $p^2$), and R. Evans, Acta Arith. 100 (2001) 349–364, eqs. (1.10)–(1.11) and (4.15).
+* (D) Duplication. For $0\le k\le m$ we have $(2k)!\equiv(-1)^k4^k\,k!\,m!/(m-k)!\pmod p$. *Proof:* $(2k)!/(4^kk!)=\prod_{j\le k}(j-\tfrac12)$, and $j-\frac12\equiv-(m+1-j)$ because $\frac12\equiv m+1$. With $k=f$ this gives $g_2g_3\equiv(-1)^f4^f\,g_1g_4$, and $4^f=2^{(p-1)/4}=\pm1$.
 
-(J) and (W) are the classical binomial congruences of order 8: see Hudson–Williams, *Binomial coefficients and Jacobi sums*, Trans. AMS 281 (1984), where (W) is a congruence of Cauchy–Whiteman type, and [BEW], ch. 9. We also checked (G), (J) and (W) for all 4466 primes $p\equiv1\pmod8$ below $2\cdot10^5$ ([octic_binomials.py](octic_binomials.py)).
-
-Dividing (W) by (G) gives $g_2g_3\equiv\pm g_1g_4$. Multiply by $g_3$ and use (J): $g_2g_3^2\equiv\pm g_4\cdot g_1g_3\equiv\pm g_4^2/(2c)$. Squaring gives $g_2^2g_3^4\equiv1/(4c^2)$, with no sign left. Substitute $g_2^2\equiv g_4/(2a)$ from (G) and $1/g_4\equiv-g_4$ from (Q):
+Multiply (D) by $g_3$ and use (J): $g_2g_3^2\equiv\pm g_4\cdot g_1g_3\equiv\pm g_4^2/C$. Squaring gives $g_2^2g_3^4\equiv1/C^2=1/(4c^2)$, with no sign left. Substitute $g_2^2\equiv g_4/(2a)$ from (G) and $1/g_4\equiv-g_4$ from (Q):
 $$g_3^4\equiv\frac{2a}{4c^2g_4}\equiv-\frac{a\,g_4}{2c^2}.$$
 Finally, $c^2\equiv-2d^2$ gives $-1/(2c^2)\equiv1/(4d^2)$, and $b^2\equiv-a^2\equiv(ag_4)^2$ gives $ag_4\equiv\pm b$. ∎
+
+Only (G) and (J) come from the literature. (D) is elementary and was checked for all primes below $3\cdot10^4$, and all $k$. (G) and (J) were checked for all 4466 primes $p\equiv1\pmod8$ below $2\cdot10^5$ ([octic_binomials.py](octic_binomials.py)). That script also checks $\binom{3f}f\equiv\pm2a$, a congruence of Cauchy–Whiteman type (Hudson–Williams, Trans. AMS 281 (1984) 431–505), which is (D) divided by (G).
 
 The exact form was also checked for all 4466 primes below $2\cdot10^5$, and the $\pm$ form for all 54,071 primes $p\equiv1\pmod8$ below $3\cdot10^6$ ([octic_check.c](octic_check.c), [log](octic_check.log)). It was first found by a computer search over monomials $((3f)!)^e\,a^ib^jx^ky^l2^m\equiv\pm1$.
 
