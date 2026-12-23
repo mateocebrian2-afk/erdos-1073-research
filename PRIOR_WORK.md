@@ -25,14 +25,22 @@ The model has no free parameters, and our tests stopped at $10^{12}$. Rusakiewic
 | part | observed | model | ratio | $z$ (Poisson) |
 |---|---|---|---|---|
 | two distinct primes | 210,892 | 211,127.1 | 0.9989 | −0.51 |
-| $\Omega=3$ | 648 | 599.9 | 1.080 | +1.96 |
-| $\Omega\ge4$ | 41 | 27.6 | 1.487 | +2.56 |
+| $\Omega=3$ | 648 | 599.9 | 1.080 | +1.96 (Poisson) |
+| $\Omega\ge4$ | 41 | 27.6 | 1.487 | +2.56 (Poisson) |
+| $\Omega\ge3$, clustering-corrected | 689 | 627.5 | 1.098 | **+0.95** |
 
 * Witnesses of the two-prime terms: 89,305 Wilson ($n=p-1$), 22,455 with $n=(p-1)/2$, 9,154 with $n=(q-1)/2$ and 89,978 generic.
 * The share of the family $n=(q-1)/2$ is 4.34%, against the predicted $(2\sqrt2-2)/(16+2\sqrt2)=4.40\%$.
 * No $u<10^{14}$ has two witnesses; there are 7 prime squares and 4 other non-squarefree terms.
 
-The two-prime part, which carries the asymptotic, is confirmed. The terms with three or more prime factors run above the model at $10^{14}$ (at $10^{12}$ they ran below: 204 against 217). It is a few hundred terms and could be a fluctuation, but it may also point to a correlation the model ignores. For example, a prime $q\mid n!+1$ could make further prime factors of $n!+1$ in the same range more likely. This is worth checking before any claim.
+The two-prime part, which carries the asymptotic, is confirmed.
+
+**The excess for $\Omega\ge3$ is not significant.** The Poisson $z$ in the table overstates it, because these terms come in clusters:
+* a witness $n$ whose $n!+1$ has $k$ prime factors in range yields $\binom k3$ products at once;
+* the 689 terms come from only 356 distinct witnesses; $n=18$ alone gives 37 (from $18!+1=19\cdot23\cdot29\cdot61\cdot67\cdot123610951$), and $n=1662$ and $n=5692$ give 20 each;
+* the dispersion factor $\sum_n c_n^2/\sum_n c_n$ is 6.75 at $10^{14}$ (7.08 at $10^{12}$).
+
+With that variance, the deviation is $z=+0.95$ at $10^{14}$ (220 against 214.6, $z=+0.14$, at $10^{12}$). Witnesses with $n!+1<10^{14}$, whose factors are fixed rather than random, account for only 19 of the 689 terms. The same clustering means the variance bound of RANDOM_MODEL.md should not be applied to the $\Omega\ge3$ part with a Poisson constant.
 
 ## What remains ours, as far as we know
 
@@ -43,4 +51,4 @@ This depends on the full text of Jain's preprint, which we have not read; we onl
 * The **almost-sure theorem in the random model** ([RANDOM_MODEL.md](RANDOM_MODEL.md)) with its variance bound.
 * The **special-index lemmas** ([SPECIAL_INDICES.md](SPECIAL_INDICES.md)): quarter and third indices. These are short consequences of Gauss's congruences and are very probably classical.
 * The **limiting distribution of $f(p)/p$** for #1072 and its check to $10^6$ (SIDE_1072.md). The density $\tfrac34e^{-3/4}$ itself is implied by the BHT model as transferred by Rusakiewicz.
-* The **out-of-sample test at $10^{14}$** above, which uses Rusakiewicz's data.
+* The **out-of-sample test at $10^{14}$** above, which uses Rusakiewicz's data, including the clustering correction for $\Omega\ge3$.

@@ -15,7 +15,7 @@
 4. **Out-of-sample test at $10^{14}$** on Rusakiewicz's list ([PRIOR_WORK.md](PRIOR_WORK.md)):
    * two-prime terms: 210,892 observed against 211,127 predicted (ratio 0.9989, $z=-0.51$);
    * share of the witness family $n=(q-1)/2$: 4.34%, against 4.40% predicted;
-   * terms with $\Omega\ge3$: 689 observed against 628 predicted, flagged as a possible correlation not in the model.
+   * terms with $\Omega\ge3$: 689 observed against 628 predicted. The excess is not significant ($z=+0.95$) once clustering is counted: the 689 terms come from 356 witnesses, with dispersion factor 6.75.
 5. **Special indices** ([SPECIAL_INDICES.md](SPECIAL_INDICES.md)), short consequences of Gauss's congruences:
    * $\frac{p-1}4,\frac{3(p-1)}4,\frac{p-1}3$ never satisfy $n!\equiv-1\pmod p$;
    * $\frac{2(p-1)}3$ does only when $4p=1+27s^2$, and then $((p-1)/3)!$ is a cube root of unity;

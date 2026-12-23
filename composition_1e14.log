@@ -6,3 +6,8 @@ two distinct primes: observed 210892, model 211127.1, ratio 0.9989, z -0.51
 Omega=3: observed 648, model 599.9, ratio 1.0802, z +1.96
 Omega>=4: observed 41, model 27.6, ratio 1.4871, z +2.56
 (q-1)/2 share 0.0434, predicted 0.0440
+# Clustering of Omega>=3 terms (computed from the same list)
+distinct witnesses 356, terms 689, sum c_n^2 4653, dispersion 6.75
+model 627.5 (E3+E4+E5+E6), z Poisson +2.46, z with clustering +0.95
+x=1e12: observed 220, model 214.6, dispersion 7.08, z with clustering +0.14
+witnesses with n!+1 < 1e14: 19 of 689 terms; largest cluster n=18 (37 terms)
