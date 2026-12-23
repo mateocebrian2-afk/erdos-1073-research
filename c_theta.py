@@ -30,6 +30,6 @@ for s in range(3, SMAX + 1):
 def c(theta):
     terms = [evalI(s, 1.0 / (s + theta)) for s in range(2, SMAX + 1)]
     return sum(terms), terms
-for th, label in ((2/3, "Stewart's exponent (Rusakiewicz)"), (3/5, "Theorem T (unconditional, this note)"), (5/8, "GRH, Theorem G (superseded by T)"), (1/2, "if G(Y) << Y^(3/2)"), (1e-9, "if G(Y) << Y^(1+o(1))")):
+for th, label in ((2/3, "Stewart's exponent (Rusakiewicz)"), (3/5, "Theorem T (unconditional, this note)"), (5/8, "GRH, Theorem G (superseded by T)"), (1/2, "if G(Y) << Y^(3/2)"), (1/3, "if G(Y) << Y^(4/3): Theorem T with random resultants"), (1e-9, "if G(Y) << Y^(1+o(1))")):
     tot, terms = c(th)
     print("theta=%.4f  c=%.6f  terms %s   %s" % (th, tot, ", ".join("%.6f" % t for t in terms[:4]), label))

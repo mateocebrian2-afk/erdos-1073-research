@@ -156,7 +156,10 @@ against $0.592551$ from Stewart's bound and $0.558517$ from GRH ([c_theta.py](c_
 
 **Limits of the method.** The loss is in the step $\sum_pv_p(R)\log p\le\log|R|$, which allows every resultant to have all its prime factors in $(Q,2Q]$. A typical integer has about $\log2/\log Q$ prime factors there.
 * With $r\ge4$ consecutive solutions there are $H^{r-1}$ gap patterns, and one resultant still costs $\asymp H^2$ per pattern. The exponents get worse than $3/5$, so triples are the best case.
-* If the resultants $R_{h,h'}$ had, on average over $h,h'\le H$, a bounded number of prime factors in $(Q,2Q]$, the same argument would give $G(Y)\ll Y^{4/3+o(1)}$. We see no way to prove this.
+* More generally, if $\sum_{Q<p\le2Q}\sum_{h,h'\le H}(\text{common roots of }F_h,\,F_{h'}(X+h)\bmod p)\ll H^{a}Q^{o(1)}$, the same argument gives $G(Y)\ll Y^{1+\theta}$ with $\theta=(a-1)/(a+1)$. Lemma T gives $a=4$, so $\theta=3/5$.
+* The truth looks like $a=2$. That sum counts the $n<p$ with $n!\equiv(n+h)!\equiv(n+h+h')!\pmod p$, and a random model predicts about $H^2\sum_{Q<p\le2Q}1/p$ of them ([window_triples.c](window_triples.c), [window_triples.log](window_triples.log)). With $H=64$ we found 316 against the predicted 309 for $Q=2^{12}$, 289 against 269 for $Q=2^{14}$, and 262 against 238 for $Q=2^{16}$. The proved bound is about $10^7$ in each case. The pairs behave the same way: $\sum_{h\le H}\rho_h(p)$ averages $64.0$, against the prediction $H=64$.
+* The resultants themselves look like random integers. For $h,h'\le12$, primes below $2\cdot10^5$ account for 17.6% of $\log|R_{h,h'}|$ in total, and the share falls as $h,h'$ grow. So there is no hidden smooth factor to remove.
+* With $a=2$ one would get $\theta=1/3$ and $A(x)\le(0.311180+o(1))\,x/\log x$. We see no way to prove any $a<4$: the primes where two fixed polynomials have a common root are the prime factors of one fixed integer, and neither GRH nor a sieve says more about them than its size.
 
 The generic two-prime terms keep the order $x/\log x$. Only the constant improves.
 

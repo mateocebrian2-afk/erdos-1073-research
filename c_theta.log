@@ -1,0 +1,6 @@
+theta=0.6667  c=0.592551  terms 0.510826, 0.076201, 0.005306, 0.000212   Stewart's exponent (Rusakiewicz)
+theta=0.6000  c=0.537960  terms 0.470004, 0.063784, 0.004023, 0.000146   Theorem T (unconditional, this note)
+theta=0.6250  c=0.558517  terms 0.485508, 0.068356, 0.004480, 0.000169   GRH, Theorem G (superseded by T)
+theta=0.5000  c=0.454626  terms 0.405465, 0.046610, 0.002474, 0.000075   if G(Y) << Y^(3/2)
+theta=0.3333  c=0.311180  terms 0.287682, 0.022666, 0.000815, 0.000017   if G(Y) << Y^(4/3): Theorem T with random resultants
+theta=0.0000  c=0.000000  terms 0.000000, 0.000000, 0.000000, 0.000000   if G(Y) << Y^(1+o(1))
