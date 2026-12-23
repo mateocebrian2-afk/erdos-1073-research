@@ -81,3 +81,6 @@ The terms are $0.470004$ ($s=2$, which is $\log(8/5)$), $0.063784$, $0.004023$ a
 * `c_theta.py`: the constants $c(\theta)$.
 
 **Who did what.** Claude (Anthropic; Claude Opus 5.5), in sessions directed by Mateo Cebrián Fraile, did the mathematics, the code, the computations and this text. No human mathematician and no model from another family has reviewed the proofs.
+
+---
+*Sent through erdosproblemaday.com/submit on 23 December 2026 as a verified partial result; reference ffvjqc. The text above is exactly what was sent.*
