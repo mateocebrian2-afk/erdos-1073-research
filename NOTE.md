@@ -10,7 +10,7 @@ Let $A(x)$ count the composite $u<x$ such that $u\mid n!+1$ for some $n\ge 0$. E
 
 $$A(x)=(16+2\sqrt2+o(1))\,\frac{\sqrt x}{(\log x)^2}. \tag{1}$$
 
-The model has no free parameters. Its finite form $M(x)$ (§4) matches the exact values of $A(x)$ to within 3% for every $10^{8}\le x\le 10^{12}$. At $x=10^{12}$, $A=29985$ against $M=29664$. The exact values come from a complete enumeration up to $10^{12}$ (§5). The prediction is therefore that **the answer to Erdős's question is no**: $A(x)=x^{1/2+o(1)}$. We also prove some elementary structural facts (§2–3), including a reduction of any lower bound to the smallest prime factor of Wilson quotients. We do **not** prove (1), nor even $A(x)\ge x^{c}$ for some fixed $c>0$. §6 explains why both directions seem to need new ideas.
+The model has no free parameters. Its finite form $M(x)$ (§4) matches the exact values of $A(x)$ to within 3% for every $10^{8}\le x\le 10^{12}$. At $x=10^{12}$, $A=29985$ against $M=29664$. The exact values come from a complete enumeration up to $10^{12}$ (§5). The prediction is therefore that **the answer to Erdős's question is no**: $A(x)=x^{1/2+o(1)}$. We also prove some elementary structural facts (§2–3), including a reduction of any lower bound to the smallest prime factor of Wilson quotients. We prove the first non-trivial upper bound, $A(x)\ll x/\sqrt{\log x\log\log x}$ (Theorem 5). We also reduce a negative answer to an explicit statement about the small prime factors of $n!+1$ (§6, incidence criterion). We do **not** prove (1), nor even $A(x)\ge x^{c}$ for some fixed $c>0$. §6 explains why both directions seem to need new ideas.
 
 Notation: $P^-(u)$ is the least prime factor of $u$. For a prime $p$,
 $$N_p=\{\,1\le n<p:\ n!\equiv-1 \pmod p\,\},\qquad W_p=\frac{(p-1)!+1}{p}.$$
@@ -41,7 +41,7 @@ Consequently, a positive answer to Erdős's question has a strong consequence fo
 
 *Proof.* At most $\sqrt x$ counted $u$ are $\le\sqrt x$. Let $u\in(\sqrt x,x)$ be counted with witness $n$. By Lemma 1, $n!+1\ge u>\sqrt x$, so $n\ge c\log x/\log\log x=:y$. Then $u$ has no prime factor $\le y$. The number of such integers below $x$ is $\ll x\prod_{p\le y}(1-1/p)+2^{\pi(y)}\ll x/\log y$. ∎
 
-Improving Lemma 4 to $x^{1-\delta}$ seems to need control of the divisors of $n!+1$ in a given range. That control is not currently available (§6).
+**Theorem 5 (23 December 2026).** $A(x)\le(2e^{-\gamma}/\sqrt3+o(1))\,x/\sqrt{\log x\log\log x}$. For witnesses $n<P^-(u)\le z$, a divisor count of $n!+1$ is combined with Stewart's bound $|N_p|\ll p^{2/3}$ [St04]. The rough numbers $P^-(u)>z$ are bounded by the sieve, and the threshold $z$ is optimised. See [UPPER_BOUND.md](UPPER_BOUND.md). Going down to $x^{1-\delta}$ seems to need control of the divisors of $n!+1$ in a given range, which is not currently available (§6).
 
 ## 3. The structure of $N_p$
 
@@ -111,8 +111,8 @@ The 1,292 terms of type (b), 4.3%, match the predicted share $(2\sqrt2-2)/(16+2\
 
 ## 6. What remains, and why it is hard
 
-* **Disproof.** One needs $A(x)\ge x^{c}$ infinitely often. By Lemma 3 it would suffice to show that, for $\gg y^{c'}$ primes $p\le y$, $W_p$ has a prime factor below $p^{K}$. Equivalently, $(p-1)!\equiv-1\pmod q$ for some prime $q\in(p,p^K)$. Current results on factorials modulo primes give bounds on the number of solutions and on value sets (Garaev–Luca–Shparlinski and recent work). They do not give lower bounds of this kind.
-* **Upper bounds.** The only general restriction we can exploit is Lemma 1. The difference-of-solutions argument ($n!\equiv n'!\equiv-1$ forces $(n+1)\cdots n'\equiv1$) gives $|N_p\cap I|\ll|I|^{2/3}$. Combined with Lemma 1 this does not beat Lemma 4.
+* **Disproof: the incidence criterion.** By [PIGEONHOLE.md](PIGEONHOLE.md), the answer is no as soon as $\#\{(n,q): n\le N,\ q\le N^K,\ q\mid n!+1\}\ge N+N^{2/3+\delta}$ for infinitely many $N$. That is, $n!+1$ should have on average slightly more than one prime factor below a fixed power of $N$. The model predicts $\approx N\log K$ for $K>e$, and the data agree within 1–3%: at $N=1000$, $K=3$ there are $1.48N$ incidences. Unconditionally only $\pi(N)$ is known. The statement needed is an equidistribution of $n!\bmod q$ at level $N^K$, $K>e$, above the reach of sieve methods. A second route, via Lemma 3: By Lemma 3 it would suffice to show that, for $\gg y^{c'}$ primes $p\le y$, $W_p$ has a prime factor below $p^{K}$. Equivalently, $(p-1)!\equiv-1\pmod q$ for some prime $q\in(p,p^K)$. Current results on factorials modulo primes give bounds on the number of solutions and on value sets (Garaev–Luca–Shparlinski and recent work). They do not give lower bounds of this kind.
+* **Upper bounds.** Theorem 5 is the limit of the divisor method. The loss comes from the $z$-rough integers, about which nothing factorial-specific is known. Even $|N_p|=O(1)$ would only bring the method down to about $x\log\log x/\log x$. A power saving would need genuinely new information on which rough integers divide some $n!+1$.
 
 Open directions: prove (1) under an explicit equidistribution hypothesis for $\{(p-1)!\bmod q\}$; obtain any power-saving upper bound; extend the enumeration (the cost is linear in $x$).
 
@@ -121,6 +121,8 @@ These computations and arguments were developed with Claude (Anthropic). Indepen
 ## References
 
 * [HaSu02] G. E. Hardy, M. V. Subbarao, *A modified problem of Pillai and some related questions*, Amer. Math. Monthly 109 (2002), 554–559.
+* [St04] C. L. Stewart, *On the greatest and least prime factors of n!+1, II*, Publ. Math. Debrecen 65 (2004), 461–480.
+* [La] L. Lai, *On the largest prime divisor of n!+1*, Bull. Aust. Math. Soc. (2025); arXiv:2103.14894.
 * [Mo61] L. J. Mordell, *The congruence $((p-1)/2)!\equiv\pm1\pmod p$*, Amer. Math. Monthly 68 (1961), 145–146.
 * T. F. Bloom, Erdős Problem #1073, https://www.erdosproblems.com/1073.
 * OEIS A256519.

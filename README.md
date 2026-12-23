@@ -9,7 +9,12 @@ Its finite form matches the exact count to within 3% for $10^8\le x\le10^{12}$. 
 * $n!\bmod q$ is uniform for the larger prime $q$.
 * A secondary family with witness $n=(q-1)/2$.
 
-See [NOTE.md](NOTE.md). This is heuristic: we prove only elementary facts. These include a lower bound by Wilson quotients, $A(x)\ge\#\{p: p\,P^-(\tfrac{(p-1)!+1}{p})<x\}$, and the trivial bound $A(x)\ll x/\log\log x$. **The problem remains open.**
+See [NOTE.md](NOTE.md). The prediction is heuristic. **The problem remains open.**
+
+**Proved results.**
+* **Upper bound** ([UPPER_BOUND.md](UPPER_BOUND.md)): $A(x)\le(0.6484+o(1))\,x/\sqrt{\log x\log\log x}$. This is the first bound better than the trivial $x/\log\log x$. It combines a divisor count of $n!+1$ with Stewart's lemma $|N_p|\ll p^{2/3}$.
+* **Incidence criterion** ([PIGEONHOLE.md](PIGEONHOLE.md)): the answer is no as soon as $\#\{(n,q): n\le N,\ q\le N^K \text{ prime},\ q\mid n!+1\}\ge N+N^{2/3+\delta}$ infinitely often, for some fixed $K$. The data give $1.48N$ at $N=1000$, $K=3$, in agreement with the model $\approx\frac94\pi(N)+N\log K$. Unconditionally only $\pi(N)$ is known. Closing this gap, which amounts to equidistribution of $n!\bmod q$ at level $N^K$ with $K>e$, is where a solution would have to come from.
+* **Wilson quotients:** $A(x)\ge\#\{p: p\,P^-(\tfrac{(p-1)!+1}{p})<x\}$.
 
 **Exact enumeration.** Every composite $u<10^{12}$ dividing some $n!+1$ is listed with its least witness $n$, in [enum_1e12.txt](enum_1e12.txt). Five checks were made:
 * brute force to $10^7$;
@@ -34,6 +39,7 @@ See [NOTE.md](NOTE.md). This is heuristic: we prove only elementary facts. These
 | [verify_independent.c](verify_independent.c) | second enumeration, organised by least prime factor |
 | [verify_terms.c](verify_terms.c) | re-checks each listed term directly |
 | [heuristic2.py](heuristic2.py), [constant_check.py](constant_check.py) | model $M(x)$, $N_p$ statistics, comparison tables |
+| [incidences.c](incidences.c), [pigeonhole_check.py](pigeonhole_check.py) | incidence counts $I(N,Q)$ for the criterion |
 
 Build: `gcc -O3 -march=native -fopenmp -o enumerate enumerate.c -lm`.
 
