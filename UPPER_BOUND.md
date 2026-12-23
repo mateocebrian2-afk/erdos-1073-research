@@ -32,6 +32,42 @@ Adding (a) and (b) gives $A(x)\le(e^{-\gamma}/\sqrt b+o(1))\,x/\sqrt{L\log L}$ f
 1. Without Stewart's lemma, using only $|N_p|<p$, the same argument works for $b<1/2$ and gives the constant $\sqrt2e^{-\gamma}$. More generally, a bound $|N_p|\ll p^{\theta}$ gives $b<1/(2\theta)$.
 2. The loss is entirely in (a): there are many $z$-rough integers, and nothing is known about which of them divide some $n!+1$. Going beyond $x/(\log x)^{1/2+o(1)}$ with this method needs better control of $\Omega$ of the $p$-rough part of $n!+1$ than the trivial bound $\log(n!+1)/\log p$. Even under the heuristic $|N_p|=O(1)$ this method stops at about $x\log\log x/\log x$.
 
+## A power saving for structured witnesses
+
+All the general upper bounds (Theorem 5 above; Jain; Rusakiewicz's $0.5926\,x/\log x$) lose because a prime $p$ can carry up to $p^{2/3}$ witnesses $n$, and each $n!+1$ up to $n$ prime factors. When the witness *determines* one of the two primes, as in Wilson's mechanism $p=n+1$, one can count from the other prime instead, and Stewart's lemma then gives a power saving.
+
+**Lemma S (Stewart, explicit).** Let $q$ be prime, $\lambda\not\equiv0$, and $I$ a set of $\ell\le q$ consecutive integers. Then $\#\{n\in I: n!\equiv\lambda\pmod q\}\le3\ell^{2/3}+2$.
+
+*Proof.* Let $n_1<\dots<n_k$ be the solutions. If $n_{i+1}-n_i=h$, then $(n_i+1)\cdots(n_i+h)\equiv1$, so $n_i$ is a root of the monic polynomial $(X+1)\cdots(X+h)-1$ of degree $h$. The $n_i$ are distinct mod $q$, so at most $h$ gaps equal $h$. Gaps larger than $H$ number less than $\ell/H$. Hence $k\le1+H(H+1)/2+\ell/H$. Take $H=\lceil\ell^{1/3}\rceil$. ∎
+
+(On all 664,411 sets $N_q$ with $10^3<q\le10^7$, the largest ratio of the number of solutions in a window to $3\ell^{2/3}+2$ is 0.21.)
+
+Call a two-prime term $u=pq<x$ ($p<q$) **$\varphi$-structured**, for an affine map $\varphi(n)=(an+b)/c$ with integers $a,c\ge1$, if some witness $n$ of $u$ has $\varphi(n)\in\{p,q\}$. Examples:
+* Wilson: $\varphi(n)=n+1$ at $p$.
+* Mordell: $\varphi(n)=2n+1$, at $p$ or at $q$.
+* Third index: $\varphi(n)=(3n+2)/2$, at either prime.
+* Sixth indices: $\varphi(n)=6n+1$ and $\varphi(n)=(6n+5)/5$.
+* Witness close to a prime: $\varphi(n)=n+1+j$ means $r-1-n=j$ for $r\in\{p,q\}$.
+
+**Theorem S (23 December 2026).** There is an absolute constant $C$ such that for every affine map $\varphi$ as above and every $x\ge2$, the number of $\varphi$-structured two-prime terms below $x$ is at most $C\,x^{6/7}$. Consequently:
+* the two-prime terms with witness $n=p-1$, $n=\frac{p-1}2$, $n=\frac{q-1}2$, $n=\frac{2(r-1)}3$, $n=\frac{r-1}6$ or $n=\frac{5(r-1)}6$ number $O(x^{6/7})$;
+* the two-prime terms with a witness $n$ such that $r-1-n\le J$ for $r=p$ or $r=q$ number $O(J\,x^{6/7})$, uniformly in $J$.
+
+*Proof.* There are two cases, according to which prime $\varphi$ determines.
+
+*(i) $\varphi(n)=q$, the larger prime.* Count pairs $(p,n)$ with $p<\sqrt x$ and $n\in N_p$; then $q$ is determined by $n$. By Lemma S on $[1,p)$, $|N_p|\le3p^{2/3}+2$, so the number is at most $\sum_{p<\sqrt x}(3p^{2/3}+2)\ll x^{5/6}/\log x$.
+
+*(ii) $\varphi(n)=p$, the smaller prime.* Now $p$ is determined by $n$, and $n<p<q$, $n<p<x/q$. Group the terms by the dyadic block $(Q,2Q]$ containing $q$.
+* $Q<\sqrt x$: the witness lies in $N_q\cap[1,q)$, so by Lemma S at most $\pi(2Q)\,(3(2Q)^{2/3}+2)$ terms. Summed over these blocks: $\ll x^{5/6}/\log x$.
+* $\sqrt x\le Q\le x^{4/7}$: the witness lies in $N_q\cap[1,x/Q]$, an interval of length $x/Q\le Q<q$. By Lemma S there are at most $\pi(2Q)\,(3(x/Q)^{2/3}+2)\ll Q^{1/3}x^{2/3}/\log Q$ terms. Summed over these blocks: $\ll x^{4/21+2/3}/\log x=x^{6/7}/\log x$.
+* $Q>x^{4/7}$: count instead the pairs $(n,q)$ with $n<x/Q$ and $q\in(Q,2Q]$ a prime factor of $n!+1$. Each $n$ gives at most $\log(n!+1)/\log Q\le n\log x/\log Q\le\frac74n$ of them, so the block contributes at most $\frac78(x/Q)^2$. Summed over $Q>x^{4/7}$: $\ll x^{6/7}$.
+
+The constants do not depend on $\varphi$. For the second consequence, apply the theorem to the $2(J+1)$ maps $n+1+j$, $0\le j\le J$, one for each prime. ∎
+
+**What it shows.** At $x=10^{14}$, 120,914 of the 210,892 two-prime terms have one of the witnesses $p-1$, $\frac{p-1}2$, $\frac{q-1}2$. Every structured mechanism, Wilson's included, is now provably $O(x^{6/7})$. The model predicts about $\sqrt x/\log^2x$ for each, so the barrier at $x/\log x$ comes only from **generic** witnesses, which are far from $p-1$ and from every fixed fraction of $p-1$ and $q-1$, and from terms with $\Omega(u)\ge3$. For a generic witness neither prime is determined by $n$, and this proof does not apply.
+
+**Remark (more prime factors).** The same argument, counting from the largest prime factor $q$, bounds the Wilson-type terms with exactly $s$ prime factors ($n=P^-(u)-1$, $\Omega(u)=s$) by $O_s(x^{3s/(3s+1)})$. It balances Lemma S on $[1,(x/q)^{1/(s-1)}]$, with at most $n^{s-2}$ choices of the middle factors, against the count from $n$. The exponent tends to 1 as $s$ grows. Without information on how $W_p=((p-1)!+1)/p$ factors, the divisor count $\binom{p}{v}\approx(x/p)/v!$ cannot be beaten, so these methods give no saving uniform in $s$.
+
 ## An almost-all bound for $g(p)$ would suffice
 
 Write $g(p)=|N_p|$. Rusakiewicz's proof of $A(x)\le(0.5926+o(1))x/\log x$ ([Ru26], Theorem 1) uses $g$ only through $G(Y)=\sum_{p<Y}g(p)$. His Remark 2.3.1 shows that an average bound $G(Y)\ll Y^{1+\theta}$ gives the constant $c(\theta)=\sum_{s\ge2}I_s(1/(s+\theta))$, with $c(\theta)\approx\theta$ as $\theta\to0$. It adds that a bound for almost all $p$ would not suffice. That is true for his counting lemma alone, but the trivial bound on the exceptional primes closes the gap.
