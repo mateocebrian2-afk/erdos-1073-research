@@ -1,0 +1,3 @@
+1107 primes, 32 candidates
+full system (all candidates + constant): rank, inconsistent rows = (17, 724)
+control with random labels: (17, 727)
