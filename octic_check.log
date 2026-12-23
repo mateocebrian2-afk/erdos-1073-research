@@ -1,0 +1,2 @@
+hit p=555097 a=731 b=144 x=745 y=6 case 4y^2=b
+primes p=1 mod 8 up to 3000000: 54071, congruence failures: 0, primes with 3(p-1)/8 in N_p: 1

@@ -40,6 +40,35 @@ So the "forced" solutions at $\frac{2(p-1)}3$ live only on the primes $4p=1+27s^
 
 **Effect on #1073.** The forced solutions live on thin families of primes, with roughly $\sqrt y/\log y$ members up to $y$, and on $O(1)$ indices per prime. They change $\mathbb E|N_p|$ only on a set of primes of density zero. They change every count in [CONDITIONAL.md](CONDITIONAL.md) and [RANDOM_MODEL.md](RANDOM_MODEL.md) by $o(\sqrt x/\log^2x)$. They are, however, further *structured* ("free") solutions besides Wilson and Mordell, in the sense of Route 1. For a prime $p=(1+27s^2)/4$, the number $(\frac{2(p-1)}{3})!+1$ or $(\frac{p-1}{6})!+1$ has a known prime factor $p$. A second prime factor below $p^K$ for $\ge y^c$ such $p\le y$ would also disprove the conjecture. So these give a third family to which W(K, c) can be applied.
 
+## Eighth indices: a congruence and a sparse set of primes
+
+**Observation (verified, not proved).** Let $p\equiv1\pmod8$ be prime, $f=\frac{p-1}8$, $p=a^2+b^2$ with $b$ even, and $p=x^2+2y^2$. Then
+$$\big((3f)!\big)^4\equiv\pm\frac{b}{4y^2}\pmod p .$$
+This holds for all 54,071 primes $p\equiv1\pmod8$ below $3\cdot10^6$ ([octic_check.c](octic_check.c), [log](octic_check.log)). It was found by a search over monomials $((3f)!)^e\,a^ib^jx^ky^l2^m\equiv\pm1$, and it should follow from the classical octic congruences for binomial coefficients ([BEW], ch. 9–12), but we have not located or written a proof.
+
+**Consequence (rigorous, given the congruence).** If $3f$ or $5f$ lies in $N_p$, then $4y^2\equiv\pm b\pmod p$. For $5f$ this uses the reflection $(3f)!(5f)!\equiv(-1)^{3f+1}$. Since $0<4y^2<2p$ and $|b|<\sqrt p$, one of four cases holds:
+* $4y^2=|b|$, so $y<p^{1/4}$;
+* $x^2-2y^2=|b|$;
+* $2y^2-x^2=|b|$;
+* $x^2=|b|/2$, so $x<p^{1/4}$.
+
+Each case allows $O(X^{3/4})$ primes up to $X$: count the pairs $(a,y)$, $(x,y)$ or $(x,y)$ with one coordinate below $X^{1/4}$, or with $|x^2-2y^2|\le\sqrt X$. So **the indices $\frac{3(p-1)}8$ and $\frac{5(p-1)}8$ are solutions only on a set of primes of density zero**, and even there $(3f)!$ must equal one particular eighth root of unity. All three primes below $10^7$ with such a solution fall in the first case:
+* $555097=731^2+144^2=745^2+2\cdot6^2$;
+* $7579657$ (with $b=1296=4\cdot18^2$);
+* $8899441$ (with $b=2304=4\cdot24^2$).
+
+## Scan of all fractional indices up to denominator 60
+
+For every fraction $k/M$ with $\gcd(k,M)=1$ and $M\le60$ (1101 fractions), we counted the primes $10^3<p\le10^7$ with $\frac{k(p-1)}M\in N_p$, using the complete sets $N_p$. Each count was compared with the random expectation $\sum_{p\equiv1\,(M)}1/p$ by a Poisson tail ([fraction_scan.py](fraction_scan.py), [log](fraction_scan.log)).
+* Only four fractions pass the Bonferroni threshold ($\log_{10}P<-5$):
+  * $\frac12$ (166,084 hits; Mordell);
+  * $\frac23$ (46; third indices);
+  * $\frac16$ (8) and $\frac56$ (7; sixth indices).
+* Next come $\frac{31}{37}$ (2 hits, $\log_{10}P=-3.6$), $\frac38$ (3 hits, $-2.9$; explained above) and $\frac5{24}$ (2 hits, $-2.3$).
+* Every other fraction has at most one hit, consistent with chance.
+
+So up to denominator 60 there is **no forced mechanism besides Wilson, Mordell, the third and sixth indices, and the sparse eighth-index set**. Every mechanism with $M\ge3$ lives on a set of primes of density zero and needs a root-of-unity condition. Only Wilson ($M=1$) and Mordell ($M=2$) act on positive proportions of primes, and these two cannot share a witness (JACOBI_FAMILY.md, §4).
+
 [CD] J. B. Cosgrave, K. Dilcher, *The multiplicative orders of certain Gauss factorials*, Int. J. Number Theory 7 (2011), 145–171; *II*, Funct. Approx. Comment. Math. 54 (2016), 73–93; *A role for generalized Fermat numbers*, Math. Comp. 86 (2017), 899–933.
 
 [BEW] B. C. Berndt, R. J. Evans, K. S. Williams, *Gauss and Jacobi Sums*, Wiley, 1998.
