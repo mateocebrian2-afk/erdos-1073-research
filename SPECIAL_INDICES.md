@@ -42,11 +42,24 @@ So the "forced" solutions at $\frac{2(p-1)}3$ live only on the primes $4p=1+27s^
 
 ## Eighth indices: a congruence and a sparse set of primes
 
-**Observation (verified, not proved).** Let $p\equiv1\pmod8$ be prime, $f=\frac{p-1}8$, $p=a^2+b^2$ with $b$ even, and $p=x^2+2y^2$. Then
-$$\big((3f)!\big)^4\equiv\pm\frac{b}{4y^2}\pmod p .$$
-This holds for all 54,071 primes $p\equiv1\pmod8$ below $3\cdot10^6$ ([octic_check.c](octic_check.c), [log](octic_check.log)). It was found by a search over monomials $((3f)!)^e\,a^ib^jx^ky^l2^m\equiv\pm1$, and it should follow from the classical octic congruences for binomial coefficients ([BEW], ch. 9–12; B. C. Berndt, R. J. Evans, J. Number Theory 11 (1979) 349–398; R. H. Hudson, Math. Comp. 43 (1984) 603–613; Hudson–Williams on octic reciprocity for $p\equiv1\pmod8=a^2+b^2=c^2+2d^2$), but we have not located the exact statement or written a proof.
+**Lemma (eighth indices).** Let $p=8f+1$ be prime. Write $p=a^2+b^2$ with $a\equiv1\pmod4$, $b$ even, and $p=c^2+2d^2$. Then
+$$\big((3f)!\big)^4\equiv\frac{a\cdot\big(\frac{p-1}2\big)!}{4d^2}\equiv\pm\frac{b}{4d^2}\pmod p .$$
 
-**Consequence (rigorous, given the congruence).** If $3f$ or $5f$ lies in $N_p$, then $4y^2\equiv\pm b\pmod p$. For $5f$ this uses the reflection $(3f)!(5f)!\equiv(-1)^{3f+1}$. Since $0<4y^2<2p$ and $|b|<\sqrt p$, one of four cases holds:
+*Proof.* Write $g_k=(kf)!\bmod p$. We use four facts:
+* (Q) $g_4^2\equiv-1$, by Wilson's theorem, since $p\equiv1\pmod4$.
+* (G) $\binom{4f}{2f}=g_4/g_2^2\equiv2a$. This is Gauss (1828).
+* (J) $\binom{4f}{f}=g_4/(g_1g_3)\equiv(-1)^f2c$, where $c\equiv1\pmod4$.
+* (W) $\binom{3f}{f}=g_3/(g_1g_2)\equiv\pm2a$.
+
+(J) and (W) are the classical binomial congruences of order 8: see Hudson–Williams, *Binomial coefficients and Jacobi sums*, Trans. AMS 281 (1984), where (W) is a congruence of Cauchy–Whiteman type, and [BEW], ch. 9. We also checked (G), (J) and (W) for all 4466 primes $p\equiv1\pmod8$ below $2\cdot10^5$ ([octic_binomials.py](octic_binomials.py)).
+
+Dividing (W) by (G) gives $g_2g_3\equiv\pm g_1g_4$. Multiply by $g_3$ and use (J): $g_2g_3^2\equiv\pm g_4\cdot g_1g_3\equiv\pm g_4^2/(2c)$. Squaring gives $g_2^2g_3^4\equiv1/(4c^2)$, with no sign left. Substitute $g_2^2\equiv g_4/(2a)$ from (G) and $1/g_4\equiv-g_4$ from (Q):
+$$g_3^4\equiv\frac{2a}{4c^2g_4}\equiv-\frac{a\,g_4}{2c^2}.$$
+Finally, $c^2\equiv-2d^2$ gives $-1/(2c^2)\equiv1/(4d^2)$, and $b^2\equiv-a^2\equiv(ag_4)^2$ gives $ag_4\equiv\pm b$. ∎
+
+The exact form was also checked for all 4466 primes below $2\cdot10^5$, and the $\pm$ form for all 54,071 primes $p\equiv1\pmod8$ below $3\cdot10^6$ ([octic_check.c](octic_check.c), [log](octic_check.log)). It was first found by a computer search over monomials $((3f)!)^e\,a^ib^jx^ky^l2^m\equiv\pm1$.
+
+**Consequence.** If $3f$ or $5f$ lies in $N_p$, then $(3f)!^4\equiv1$, so $4y^2\equiv\pm b\pmod p$ (here $y=d$, and $x=c$). For $5f$ this uses the reflection $(3f)!(5f)!\equiv(-1)^{3f+1}$. Since $0<4y^2<2p$ and $|b|<\sqrt p$, one of four cases holds:
 * $4y^2=|b|$, so $y<p^{1/4}$;
 * $x^2-2y^2=|b|$;
 * $2y^2-x^2=|b|$;
