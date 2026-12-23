@@ -103,7 +103,7 @@ Special indices [proved; partly classical]: $\frac{p-1}4$, $\frac{3(p-1)}4$ and 
 
 * Theorem S: `UPPER_BOUND.md` (Lemma S, Theorem S, remarks). `zcat Np_1e7.txt.gz | python3 stewart_check.py` checks Lemma S on the data.
 * The family:
-  * `gcc -O3 -march=native -fopenmp -o jacobi_family jacobi_family.c && ./jacobi_family 12000 > jf.txt`, then `python3 jacobi_bh.py` for the Bateman–Horn table and the members;
+  * `gcc -O3 -march=native -fopenmp -o jacobi_family jacobi_family.c && ./jacobi_family 12000 > jf_12000.txt`, then `python3 jacobi_bh.py` for the Bateman–Horn table and the members;
   * `verify_family.c` checks each member directly, without the lemma;
   * `structured_scan.py` scans a term list for fractional witnesses;
   * proofs in `JACOBI_FAMILY.md`.
