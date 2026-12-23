@@ -44,7 +44,7 @@ So the "forced" solutions at $\frac{2(p-1)}3$ live only on the primes $4p=1+27s^
 
 **Observation (verified, not proved).** Let $p\equiv1\pmod8$ be prime, $f=\frac{p-1}8$, $p=a^2+b^2$ with $b$ even, and $p=x^2+2y^2$. Then
 $$\big((3f)!\big)^4\equiv\pm\frac{b}{4y^2}\pmod p .$$
-This holds for all 54,071 primes $p\equiv1\pmod8$ below $3\cdot10^6$ ([octic_check.c](octic_check.c), [log](octic_check.log)). It was found by a search over monomials $((3f)!)^e\,a^ib^jx^ky^l2^m\equiv\pm1$, and it should follow from the classical octic congruences for binomial coefficients ([BEW], ch. 9–12), but we have not located or written a proof.
+This holds for all 54,071 primes $p\equiv1\pmod8$ below $3\cdot10^6$ ([octic_check.c](octic_check.c), [log](octic_check.log)). It was found by a search over monomials $((3f)!)^e\,a^ib^jx^ky^l2^m\equiv\pm1$, and it should follow from the classical octic congruences for binomial coefficients ([BEW], ch. 9–12; B. C. Berndt, R. J. Evans, J. Number Theory 11 (1979) 349–398; R. H. Hudson, Math. Comp. 43 (1984) 603–613; Hudson–Williams on octic reciprocity for $p\equiv1\pmod8=a^2+b^2=c^2+2d^2$), but we have not located the exact statement or written a proof.
 
 **Consequence (rigorous, given the congruence).** If $3f$ or $5f$ lies in $N_p$, then $4y^2\equiv\pm b\pmod p$. For $5f$ this uses the reflection $(3f)!(5f)!\equiv(-1)^{3f+1}$. Since $0<4y^2<2p$ and $|b|<\sqrt p$, one of four cases holds:
 * $4y^2=|b|$, so $y<p^{1/4}$;
