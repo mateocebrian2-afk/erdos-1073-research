@@ -16,7 +16,7 @@ In that case $u=pq\le35s^4$ is counted by $A$, with witness $p-1$.
 
 With $s=2t+1$ the two primes are $p=18t^2+18t+5$ and $q=27t^2+27t+7$. The primes $q$ of this shape are exactly the level-0 Jacobi primes of Cosgrave and Dilcher ([CD17, Thm 22(a)], via Jacobi's congruence: $(m!)^3\equiv1/r$, part 1 of the lemma). For them, $m!$ is one of the three cube roots of unity mod $q$. The family needs the root $1$.
 
-The first member is $s=23$: $2381\cdot3571=8502551$, with witness $2380$. Below $10^{14}$ there are 8 members (§3). They are exactly the terms $pq$ with $2q=3p-1$ in J. Rusakiewicz's complete list.
+The first member is $s=23$: $2381\cdot3571=8502551$, with witness $2380$. Below $10^{14}$ there are 8 members, and 92 with $s\le20000$ (§3). They are exactly the terms $pq$ with $2q=3p-1$ in J. Rusakiewicz's complete list.
 
 ## 2. Consequence for Erdős's question
 
@@ -43,12 +43,14 @@ Together they give $A(x)\ge x^{1/4-o(1)}$. If the root is equidistributed, they 
 | 4000 | 80 | 74.9 | 1.07 | 21 | 25.0 |
 | 8000 | 136 | 123.7 | 1.10 | 35 | 41.2 |
 | 12000 | 192 | 167.6 | 1.15 | 53 | 55.9 |
+| 20000 | 278 | 247.6 | 1.12 | 92 | 82.5 |
 
-**Which cube root.** Over all 1109 level-0 Jacobi primes, $m!\equiv1$ for 356 (32.1%), against $\frac13$. Among the 192 with $p$ prime too, it holds for 53 (27.6%). We looked for a rule and found none:
+**Which cube root.** Over all 1109 level-0 Jacobi primes with $s\le12000$, $m!\equiv1$ for 356 (32.1%), against $\frac13$. Among the pairs with $p$ prime too it holds for 53 of 192 with $s\le12000$, and for 39 of 86 with $12000<s\le20000$ ([jf_12000_20000_pprime.txt](jf_12000_20000_pprime.txt)). Overall that is 92 of 278 (33.1%), so the root shows no dependence on whether $p$ is prime. We looked for a rule and found none:
 * the root is independent of the cubic character of 2 (counts 373, 364, 372 for the three possible offsets);
 * it is not a combination of cubic characters of the primes below 200 (the linear system over $\mathbb F_3$ is inconsistent);
 * there is a weak dependence on $s\bmod3$ ($\chi^2=10.7$ on 4 degrees of freedom), not significant after the other moduli we tried;
 * $s$ itself is always a cube mod $q$, since $27s^2\equiv-1$.
+* it is not a product of cubic residue symbols $(\beta/\pi)_3$, $\pi=(1+3s\sqrt{-3})/2$, over $\omega$ and the 41 smallest primes $\beta$ of $\mathbb Z[\omega]$ (norm $\le200$). The linear system over $\mathbb F_3$ is inconsistent in 729 of 1107 equations, and no single symbol does better than the maximum expected by chance ([cubic_symbol_test.py](cubic_symbol_test.py)). So the condition is not a Chebotarev condition in any small Kummer extension, and it cannot be absorbed into a Bateman–Horn conjecture with splitting conditions.
 
 Up to sign, $m!$ is the reduction mod $q$ of $\Gamma_q(1/3)^{-1}$, where $\Gamma_q$ is Morita's $q$-adic gamma function; by Gross–Koblitz, $\Gamma_q(1/3)^3$ is the cubic Jacobi sum. No closed formula for which cube root it is seems to be known. The slides [Di18] state Theorem 22(a) and do not discuss order 1 against order 3.
 

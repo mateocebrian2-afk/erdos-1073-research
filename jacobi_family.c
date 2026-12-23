@@ -7,7 +7,7 @@
    Cube roots of unity mod q: w+ = (-1 + 1/(3s))/2, w- = (-1 - 1/(3s))/2 (since 27 s^2 = -1).
    Output per prime q: s q pprime Fclass c2 c3 cs c3s  where class in {0:1, 1:w+, 2:w-}.
    Build: gcc -O3 -march=native -fopenmp -o jacobi_family jacobi_family.c
-   Usage: ./jacobi_family SMAX  (needs q < 2^32, i.e. SMAX <= 25000)                 */
+   Usage: ./jacobi_family SMAX [SMIN [ONLY_P_PRIME]]  (needs q < 2^32, i.e. SMAX <= 25000)                 */
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdint.h>
@@ -36,10 +36,12 @@ static uint64_t inv(uint64_t a, uint64_t m) { return powm(a, m - 2, m); }
 
 int main(int argc, char **argv) {
     long smax = argc > 1 ? atol(argv[1]) : 2000;
+    long smin = argc > 2 ? atol(argv[2]) : 1;      /* optional: start of the s range */
+    int only_pprime = argc > 3 ? atoi(argv[3]) : 0; /* optional: keep only q with p = (9s^2+1)/2 prime */
     long ns = 0; long *S = malloc(sizeof(long) * (smax + 1));
-    for (long s = 1; s <= smax; s += 2) {
+    for (long s = (smin | 1); s <= smax; s += 2) {
         uint64_t q = (27ULL * s * s + 1) / 4;
-        if (is_prime(q)) S[ns++] = s;
+        if (is_prime(q) && (!only_pprime || is_prime((9ULL * s * s + 1) / 2))) S[ns++] = s;
     }
     char (*line)[160] = malloc(160 * (size_t)ns);
     #pragma omp parallel for schedule(dynamic, 1)
