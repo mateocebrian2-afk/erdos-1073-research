@@ -12,7 +12,7 @@ Its finite form matches the exact count to within 3% for $10^8\le x\le10^{12}$. 
 See [NOTE.md](NOTE.md). The prediction is heuristic. **The problem remains open.**
 
 **Proved results.**
-* **Upper bound** ([UPPER_BOUND.md](UPPER_BOUND.md)): $A(x)\le(0.6484+o(1))\,x/\sqrt{\log x\log\log x}$. This is the first bound better than the trivial $x/\log\log x$. It combines a divisor count of $n!+1$ with Stewart's lemma $|N_p|\ll p^{2/3}$.
+* **Upper bound** ([UPPER_BOUND.md](UPPER_BOUND.md)): $A(x)\le(0.6484+o(1))\,x/\sqrt{\log x\log\log x}$. We know of no earlier bound better than the trivial $x/\log\log x$. It combines a divisor count of $n!+1$ with Stewart's lemma $|N_p|\ll p^{2/3}$.
 * **Incidence criterion** ([PIGEONHOLE.md](PIGEONHOLE.md)): the answer is no as soon as $\#\{(n,q): n\le N,\ q\le N^K \text{ prime},\ q\mid n!+1\}\ge N+N^{2/3+\delta}$ infinitely often, for some fixed $K$. The data give $1.48N$ at $N=1000$, $K=3$, in agreement with the model $\approx\frac94\pi(N)+N\log K$. Unconditionally only $\pi(N)$ is known. Closing this gap, which amounts to equidistribution of $n!\bmod q$ at level $N^K$ with $K>e$, is where a solution would have to come from.
 * **Wilson quotients:** $A(x)\ge\#\{p: p\,P^-(\tfrac{(p-1)!+1}{p})<x\}$.
 * **Conditional answer** ([CONDITIONAL.md](CONDITIONAL.md)):
