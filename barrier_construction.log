@@ -1,2 +1,0 @@
-Q=100000: H=126, 8392 of 8392 primes used, 793 points each; sum|S_p| = 6654856 = 0.470 * Q^{8/5}/(log Q)^{4/5}; budget respected: True
-Q=1000000: H=306, 70435 of 70435 primes used, 3267 points each; sum|S_p| = 230111145 = 0.472 * Q^{8/5}/(log Q)^{4/5}; budget respected: True

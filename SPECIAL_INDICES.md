@@ -23,7 +23,7 @@ The random model ([RANDOM_MODEL.md](RANDOM_MODEL.md)) treats $n!\bmod p$ as unif
 3. $\frac{2(p-1)}3\in N_p$ if and only if $m!\equiv1$. This forces $r=1$, i.e. $4p=1+27s^2$.
 4. Conversely, if $r=1$ then $m!$ is a cube root of unity modulo $p$. So the multiplicative order of $m!$ divides 3 exactly when $4p=1+27s^2$.
 
-*Proof.* $m$ is even, since $6\mid p-1$. The reflection (Lemma 2 of [NOTE.md](NOTE.md)) with $n=m$ gives $m!\,(2m)!\equiv(-1)^{m+1}=-1$. Gauss's congruence for $p\equiv1\pmod3$ [BEW] is $\binom{2m}{m}\equiv-r\pmod p$. Since $\binom{2m}m=(2m)!/(m!)^2\equiv-1/(m!)^3$, this is (1).
+*Proof.* $m$ is even, since $6\mid p-1$. The reflection (Lemma 2 of [NOTE.md](NOTE.md)) with $n=m$ gives $m!\,(2m)!\equiv(-1)^{m+1}=-1$. Jacobi's congruence for $p\equiv1\pmod3$ (1837; [BEW]) is $\binom{2m}{m}\equiv-r\pmod p$. Since $\binom{2m}m=(2m)!/(m!)^2\equiv-1/(m!)^3$, this is (1).
 * (2): if $m!\equiv-1$ then $r\equiv-1\pmod p$. As $|r|<2\sqrt p<p-1$, this means $r=-1$, which is not $\equiv1\pmod 3$.
 * (3): $(2m)!\equiv-1/m!$, so $(2m)!\equiv-1$ iff $m!\equiv1$. Then $r\equiv1\pmod p$, and as before $r=1$.
 * (4): $r=1$ in (1). ∎

@@ -8,6 +8,9 @@
  *
  * Arithmetic is exact in Z[w] (w^2 = -1 - w): the sum S = sum phi(a) a = X + Y w is accumulated
  * in 128-bit integers, divisibility by 3q is checked, and B = S/(3q) is reduced mod 3.
+ * Also checked: chibar(m!) = chibar(3) B_{2,chi} (mod 3), B_{2,chi} = (1/q) sum_{a<q} chi(a) a^2, which follows from
+ * B_{1,chi psi} = -B_{2,chi} (mod 3) (Kummer congruence for the 3-adic L-function of chi; psi is the Teichmuller
+ * character at 3). So the condition is on L(-1,chi) = -B_{2,chi}/2 of the real cubic field of conductor q.
  * Also checked, for every prime q = 1 mod 3 below the bound (not only level 0), the elementary
  * congruence  T = sum_{0<a<q/3} chi(a)  =  (q+2)/3 - chibar(m!)  (mod 3).
  *
@@ -34,7 +37,7 @@ static const int WX[3] = {1, 0, -1}, WY[3] = {0, 1, -1};
 int main(int argc, char **argv) {
     uint64_t QMAX = argc > 1 ? strtoull(argv[1], 0, 10) : 3000000;
     uint64_t ALLMAX = argc > 2 ? strtoull(argv[2], 0, 10) : 100000;
-    long lvl0 = 0, lvl0_ok = 0, all = 0, all_ok = 0, cr = 0;
+    long lvl0 = 0, lvl0_ok = 0, lvl0_ok2 = 0, all = 0, all_ok = 0, cr = 0;
     for (uint64_t q = 7; q <= QMAX; q += 6) {
         uint64_t t0 = 4 * q - 1, r0 = 0, level0 = 0;
         if (t0 % 27 == 0) { uint64_t u = t0 / 27; while ((r0 + 1) * (r0 + 1) <= u) r0++; level0 = (r0 * r0 == u); }
@@ -78,15 +81,27 @@ int main(int argc, char **argv) {
                 for (int r = 0; r < j3; r++) { i128 nx = -ry, ny = rx - ry; rx = nx; ry = ny; } /* (x+yw)w = -y + (x-y)w */
                 int Rx = m3(-rx), Ry = m3(-ry);
                 int match = (Rx == m3(WX[k]) && Ry == m3(WY[k]));
+                /* B_{2,chi} = (1/q) sum_{a<q} chi(a) a^2; check chibar(m!) = chibar(3) B_{2,chi} mod 3,
+                   i.e. B_{2,chi} = chi(3) chibar(m!) mod 3 (Kummer congruence B_{1,chi psi} = -B_{2,chi} mod 3) */
+                i128 X2 = 0, Y2 = 0;
+                for (uint64_t a = 1; a < q; a++) { int j = ind[a]; X2 += (i128)WX[j] * (i128)a * a; Y2 += (i128)WY[j] * (i128)a * a; }
+                /* B_{2,chi} is 3-integral; since q = 1 mod 3, B_{2,chi} = S2/q = S2 (mod 3). (For q = 7, S2 is not
+                   divisible by 7, so B_{2,chi} has denominator 7, which is harmless 3-adically.) */
+                i128 cx = (X2 % (i128)q == 0) ? X2 / (i128)q : X2, cy = (Y2 % (i128)q == 0) ? Y2 / (i128)q : Y2;
+                if (X2 % (i128)q != 0 || Y2 % (i128)q != 0) printf("    (q=%llu: B_{2,chi} = S2/q with S2 not divisible by q; reduced 3-adically)\n", (unsigned long long)q);
+                int e2 = (j3 + (3 - k)) % 3;        /* chi(3) chibar(m!) = w^{j3 - k} */
+                int match2 = (m3(cx) == m3(WX[e2]) && m3(cy) == m3(WY[e2]));
+                if (match2) lvl0_ok2++;
                 if (match) lvl0_ok++;
                 if (k == 0) cr++;
                 printf("s=%llu q=%llu k=%d B_{1,chibar psi}=%lld+%lldw  -chi(3)B mod 3=(%d,%d)  %s\n",
                        (unsigned long long)s, (unsigned long long)q, k, (long long)bx, (long long)by, Rx, Ry, match ? "ok" : "FAIL");
+                printf("    B_{2,chi}=%lld+%lldw  %s\n", (long long)cx, (long long)cy, match2 ? "ok" : "FAIL");
             }
         }
         free(ind);
     }
-    printf("# level-0 primes: %ld, congruence holds for %ld; m! = 1 for %ld\n", lvl0, lvl0_ok, cr);
+    printf("# level-0 primes: %ld, B_1 congruence holds for %ld, B_2 congruence holds for %ld; m! = 1 for %ld\n", lvl0, lvl0_ok, lvl0_ok2, cr);
     printf("# all primes q = 1 mod 3 up to %llu (and level-0 primes above): %ld, elementary congruence holds for %ld\n", (unsigned long long)ALLMAX, all, all_ok);
     return 0;
 }

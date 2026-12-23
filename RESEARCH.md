@@ -16,10 +16,10 @@ The expected answer is **no**: $A(x)\sim(16+2\sqrt2)\sqrt x/\log^2x$ under a ran
 |---|---|---|
 | Theorem T: $\sum_{p<Y}|N_p|\ll Y^{8/5}$, $A(x)\le(0.537960+o(1))x/\log x$ | [UPPER_BOUND.md](UPPER_BOUND.md) | ffvjqc |
 | Structured two-prime terms $O(x^{4/5}(\log x)^{1/5})$ | [UPPER_BOUND.md](UPPER_BOUND.md) | ffvjqc |
-| Proposition B: $3/5$ is the limit of the triple–resultant method | [UPPER_BOUND.md](UPPER_BOUND.md) | no |
+| Proposition B: $3/5$ is the limit of arguments that use only the sizes of the resultants (all triples) and Stewart's bound | [UPPER_BOUND.md](UPPER_BOUND.md) | no |
 | Factorials modulo almost all primes (corollaries of Lemma T) | [FACTORIALS_MOD_P.md](FACTORIALS_MOD_P.md) | no |
 | Doubly forced family; "no" under Bateman–Horn plus a cube-root condition | [JACOBI_FAMILY.md](JACOBI_FAMILY.md) | xuwyyx |
-| Proposition C: the cube-root condition is a mod-3 condition on $B_{1,\chi\psi}$ (cubic Mordell) | [JACOBI_FAMILY.md](JACOBI_FAMILY.md) | no |
+| Proposition C: $((q-1)/3)!\equiv1$ iff $B_{2,\chi}\equiv\chi(3)\pmod 3$ (a Bernoulli-number criterion; not a class-number condition) | [JACOBI_FAMILY.md](JACOBI_FAMILY.md) | no |
 | Incidence criterion, $W(K,c)$ criterion, special indices, lemma of eighths | [PIGEONHOLE.md](PIGEONHOLE.md), [CONDITIONAL.md](CONDITIONAL.md), [SPECIAL_INDICES.md](SPECIAL_INDICES.md) | hqfz4c, xuwyyx |
 
 All results are collected, with proofs, in [paper/erdos1073.pdf](paper/erdos1073.pdf).
@@ -27,11 +27,11 @@ All results are collected, with proofs, in [paper/erdos1073.pdf](paper/erdos1073
 ## The two walls
 
 * **Upper bound.** An upper bound cannot answer the question, since the data say the answer is no. It still measures what can be proved. The triple–resultant method stops at exponent $3/5$ (Proposition B). Going further needs arithmetic input that is not available unconditionally: which primes divide the resultants $\operatorname{Res}(F_h,F_{h+h'})$, or equidistribution of the roots of $F_h(X)=(X+1)\cdots(X+h)-1$ modulo primes, where $F_h$ has degree up to $Q^{2/5}$.
-* **Answer "no".** Every route needs two primes dividing $n!+1$ for the same $n$, at least $x^c$ times. The criteria [W(K,c), incidences] reduce this to knowing that $n!\bmod q$ hits $-1$ about as often as chance predicts at level $q\le n^K$, which is far beyond current technology. In the best structured case (the doubly forced family), what is needed is Bateman–Horn for two quadratics plus a statement about $L$-values modulo 3 (Proposition C). The second is of Cohen–Lenstra type and open even for all primes, not only for a thin family.
+* **Answer "no".** Every route needs two primes dividing $n!+1$ for the same $n$, at least $x^c$ times. The criteria [W(K,c), incidences] reduce this to knowing that $n!\bmod q$ hits $-1$ about as often as chance predicts at level $q\le n^K$, which is far beyond current technology. In the best structured case (the doubly forced family), what is needed is Bateman–Horn for two quadratics plus the congruence $B_{2,\chi}\equiv\chi(3)\pmod3$ for a positive proportion of the family (Proposition C). This congruence concerns which associate a Bernoulli number is; class numbers do not see it, and we know of no result on it.
 
 ## Failed attempts (do not repeat)
 
-* Improving the exponent $3/5$ with the same inequalities: impossible (Proposition B; explicit fake sets reach $0.47\,Q^{8/5}(\log Q)^{-4/5}$ for $Q=10^5,10^6$).
+* Improving the exponent $3/5$ with size information alone: impossible (Proposition B; random sets satisfying every size constraint reach $0.38\,Q^{8/5}(\log Q)^{-4/5}$ for $Q=10^5,10^6,10^7$).
 * Lai/Stewart-type arguments for small prime factors of $n!+1$: they give one small prime per $n$, never two.
 * Using Theorem T to improve the incidence criterion: no gain.
 * Rules for the cube root $((q-1)/3)!$ in terms of cubic residue symbols of small primes of $\mathbb Z[\omega]$ (norm $\le200$) or of simple expressions in $s$: none; the data behave like random labels.
@@ -45,5 +45,5 @@ Erdős–Stewart (1976) and Stewart (2004) on the prime factors of $n!+1$; Garae
 
 ## Next concrete step
 
-1. Adversarial review of Propositions B and C and of the corollaries in FACTORIALS_MOD_P.md, then submit them to erdosproblemaday.com as an update.
-2. (Done, negative: the cube root is independent of the Gauss-sum argument.) Remaining direction for the cube root: relate $T\bmod3$ to the 3-part of the class group of the sextic field $K$, where Cohen–Lenstra–Martinet heuristics make a prediction (about $1/3$) that can at least be tested.
+1. Adversarial review of Propositions B and C and of the corollaries in FACTORIALS_MOD_P.md (round 1 done, [REVIEW.md](REVIEW.md); objections resolved; round 2 on the revised texts), then submit them to erdosproblemaday.com as an update.
+2. (Done, negative: the cube root is independent of the Gauss-sum argument. Also, the criterion is invisible to class groups, so Cohen–Lenstra-type heuristics do not apply.) Remaining direction for the cube root: the condition $B_{2,\chi}\equiv\chi(3)\pmod 3$ is a statement about $L_3(0,\chi)$ modulo 3 for the 3-adic $L$-function of the real cubic field of conductor $q$; look for results on the distribution of such values (Iwasawa $\lambda$-, $\mu$-invariants, or the reduction mod 3 of Stickelberger-type elements) over families of cubic fields.

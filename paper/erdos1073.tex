@@ -36,7 +36,7 @@
 \begin{abstract}
 Let $A(x)$ be the number of composite $u<x$ that divide $n!+1$ for some $n$. Erd\H{o}s asked whether $A(x)\le x^{o(1)}$. We do not settle the question; this paper collects what we can prove and what we can measure about it.
 
-On the side of upper bounds we show, without any hypothesis, that $\sum_{p<Y}\#\{n<p:\ n!\equiv-1\pmod p\}\ll Y^{8/5}(\log Y)^{-4/5}$, against $Y^{5/3}$ from Stewart's lemma. The proof bounds triples of consecutive solutions of $n!\equiv\lambda\pmod p$ by resultants of fixed polynomials, on average over primes. Combined with a reduction of Rusakiewicz, this gives $A(x)\le(0.537960\ldots+o(1))\,x/\log x$. It also gives the bound $O(x^{4/5}(\log x)^{1/5})$ for every family of two-prime terms whose witness determines one of the primes, and statements about $n!\bmod p$ for almost all primes $p$. We show that the exponent $8/5$ is the limit of this method.
+On the side of upper bounds we show, without any hypothesis, that $\sum_{p<Y}\#\{n<p:\ n!\equiv-1\pmod p\}\ll Y^{8/5}(\log Y)^{-4/5}$, against $Y^{5/3}$ from Stewart's lemma. The proof bounds triples of consecutive solutions of $n!\equiv\lambda\pmod p$ by resultants of fixed polynomials, on average over primes. Combined with a reduction of Rusakiewicz, this gives $A(x)\le(0.537960\ldots+o(1))\,x/\log x$. It also gives the bound $O(x^{4/5}(\log x)^{1/5})$ for every family of two-prime terms whose witness determines one of the primes, and statements about $n!\bmod p$ for almost all primes $p$. We show that the exponent $8/5$ is the limit of any argument that uses only the sizes of these resultants together with Stewart's bound.
 
 On the side of a negative answer we give two criteria: the answer is no as soon as $(p-1)!\equiv-1\pmod q$ for $y^{c}$ pairs of primes $p\le y<q\le y^{K}$, or as soon as $n!+1$ has on average slightly more than one prime factor below $n^K$. We also exhibit a family in which both congruences are forced by structure, which reduces a negative answer to the Bateman--Horn conjecture for two quadratics plus a condition at a single prime.
 
@@ -69,8 +69,8 @@ The present paper was written independently of \cite{Ja26} at first. Our upper b
 \[
 \sum_{Q<p\le2Q}\ \max_{\lambda,I}\#\{n\in I:\ n!\equiv\lambda\pmod p\}\ll\frac{(MQ)^{4/5}}{(\log Q)^{4/5}}+\frac{Q}{\log Q},
 \]
-the maximum being over $\lambda\not\equiv0$ and intervals $I\subseteq[0,p-1]$ of length $M$. In particular $G(Y)\ll Y^{8/5}(\log Y)^{-4/5}$. The exponent $8/5$ is the limit of the method (Proposition~\ref{prop:barrier}).
-\item \emph{Consequences for $A(x)$} (Section~\ref{sec:upper}). First, $A(x)\le(0.537960\ldots+o(1))\,x/\log x$. Second, the two-prime terms whose witness determines one of the primes by a fixed affine map number $O\bigl(x^{4/5}(\log x)^{1/5}\bigr)$. Third, for almost all $p$, no value of $n!\bmod p$ is taken more than twice on any interval of length $p^{1/4-\delta}$.
+the maximum being over $\lambda\not\equiv0$ and intervals $I\subseteq[0,p-1]$ of length at most $M$. In particular $G(Y)\ll Y^{8/5}(\log Y)^{-4/5}$. The exponent $8/5$ is the limit of arguments that use only the sizes of the resultants (Proposition~\ref{prop:barrier}).
+\item \emph{Consequences for $A(x)$} (Section~\ref{sec:upper}). First, $A(x)\le(0.537960\ldots+o(1))\,x/\log x$. Second, the two-prime terms whose witness determines one of the primes by a fixed affine map number $O\bigl(x^{4/5}(\log x)^{1/5}\bigr)$. Third, for all but $O(Q^{1-4\delta})$ primes $p\in(Q,2Q]$, no value of $n!\bmod p$ is taken more than twice on any interval of length $Q^{1/4-\delta}$.
 \item \emph{Criteria for a negative answer} (Section~\ref{sec:criteria}). A power of $y$ many ``Wilson coincidences'' suffice, and so does a slight excess of small prime factors of $n!+1$ on average. We also prove lemmas on factorials at the indices $\frac{p-1}4$, $\frac{p-1}3$ and $\frac{3(p-1)}8$, and give a doubly forced family of terms.
 \item \emph{A random model} (Section~\ref{sec:model}), with an almost-sure asymptotic, its second-order term, and the variance structure of the counts.
 \item \emph{Numerical evidence} (Section~\ref{sec:numerics}): the complete sets $N_p$ for $p\le10^7$, out-of-sample tests up to $10^{14}$, and predictions for $10^{15}$ and $10^{16}$.
@@ -111,7 +111,7 @@ Let $F_h(X)=(X+1)(X+2)\cdots(X+h)-1$. Stewart's argument rests on the following 
 $F_h$ is irreducible over $\mathbb{Q}$ for every $h\ge1$.
 \end{lemma}
 \begin{proof}
-This is the classical irreducibility of $\prod_{i=1}^h(X-a_i)-1$ for distinct integers $a_i$. If $F_h=gk$ with $g,k\in\mathbb{Z}[X]$ monic of positive degree, then $g(-i)k(-i)=F_h(-i)=-1$, so $g(-i)=-k(-i)=\pm1$ for $1\le i\le h$. Then $g+k$ has degree $<h$ and $h$ roots, so $k=-g$, which contradicts both being monic.
+This is the classical irreducibility of $\prod_{i=1}^h(X-a_i)-1$ for distinct integers $a_i$ (Schur; see also \cite{KM17}, who use it for the same polynomials). If $F_h=gk$ with $g,k\in\mathbb{Z}[X]$ monic of positive degree, then $g(-i)k(-i)=F_h(-i)=-1$, so $g(-i)=-k(-i)=\pm1$ for $1\le i\le h$. Then $g+k$ has degree $<h$ and $h$ roots, so $k=-g$, which contradicts both being monic.
 \end{proof}
 
 \begin{lemma}\label{lem:T}
@@ -138,11 +138,11 @@ For $Q\ge2$ and $1\le M\le2Q$,
 \[
 \sum_{Q<p\le2Q}\ \max_{\lambda,I}\ \#\{n\in I:\ n!\equiv\lambda\pmod p\}\ \ll\ \frac{(MQ)^{4/5}}{(\log Q)^{4/5}}+\frac{Q}{\log Q},
 \]
-where the maximum is over $\lambda\not\equiv0$ and sets $I$ of $M$ consecutive integers in $[0,p-1]$. In particular $G(Y)\ll Y^{8/5}(\log Y)^{-4/5}$.
+where the maximum is over $\lambda\not\equiv0$ and sets $I$ of at most $M$ consecutive integers in $[0,p-1]$. In particular $G(Y)\ll Y^{8/5}(\log Y)^{-4/5}$.
 \end{theorem}
 
 \begin{proof}
-The bound of Lemma~\ref{lem:T}(2) does not depend on $\lambda$ or $I$. Sum it over $p\in(Q,2Q]$, and use $\sum_{p>Q}v_p(R)\le\log|R|/\log Q$. With $\pi_Q=\pi(2Q)-\pi(Q)$ the left side is at most
+The bound of Lemma~\ref{lem:T}(2) does not depend on $\lambda$ or $I$, and it increases with $M$. Sum it over $p\in(Q,2Q]$, and use $\sum_{p>Q}v_p(R)\le\log|R|/\log Q$. With $\pi_Q=\pi(2Q)-\pi(Q)$ the left side is at most
 \begin{align*}
 &2\pi_Q+\frac{2M\pi_Q}{H+1}+\frac{1}{\log Q}\sum_{h,h'\le H}h\bigl(h'\log(2h+h'+2)+1\bigr)\\
 &\qquad\le2\pi_Q+\frac{2M\pi_Q}{H+1}+\frac{H^2(H+1)^2\log(3H+2)+4H^3}{4\log Q}.
@@ -150,43 +150,54 @@ The bound of Lemma~\ref{lem:T}(2) does not depend on $\lambda$ or $I$. Sum it ov
 Take $H=\lceil(MQ/\log Q)^{1/5}\rceil$. Since $MQ\le2Q^2$, $\log(3H+2)\ll\log Q$, and both main terms are $\ll(MQ)^{4/5}(\log Q)^{-4/5}$. For $G(Y)$ take $I=[0,p-1]$, $\lambda=-1$, $M=2Q$, and sum over dyadic blocks.
 \end{proof}
 
-For a single prime the bound is useless, since $v_p(R_{h,h'})$ can be as large as $\log|R_{h,h'}|/\log p$; Stewart's bound remains the best individual one. The gain comes from the rarity of large valuations among the primes of $(Q,2Q]$. The same device gives statements for almost all primes.
+For a single prime the bound is useless, since $v_p(R_{h,h'})$ can be as large as $\log|R_{h,h'}|/\log p$; Stewart's bound remains the best individual one. The gain comes from the rarity of large valuations among the primes of $(Q,2Q]$. Averaging over primes is not new for these polynomials: Klurman and Munsch \cite{KM17} average the number of roots of $F_h$ modulo $p$, using the prime ideal theorem, to show that $n!$ misses many residues on average. We do not know of earlier almost-all results on multiplicities or on distinct values in short intervals. The same device gives such statements for almost all primes.
 
 \begin{corollary}\label{cor:almostall}
 Let $Q$ be large.
 \begin{enumerate}[label=(\alph*)]
 \item Let $\delta>0$. For all but $O(Q^{1-4\delta})$ primes $p\in(Q,2Q]$: for every interval $I$ of length at most $Q^{1/4-\delta}$ and every $\lambda\not\equiv0$, at most two $n\in I$ satisfy $n!\equiv\lambda\pmod p$.
-\item Let $\varepsilon>0$. For all but $O(Q^{1-\varepsilon}\log Q)$ primes $p\in(Q,2Q]$, every interval of length $N\in[Q^{1/4},2Q]$ contains at most $N^{4/5}Q^{-1/5+\varepsilon}$ solutions of $n!\equiv\lambda$ for each $\lambda\not\equiv0$, and at least $(NQ)^{1/5}Q^{-\varepsilon}$ distinct values of $n!\bmod p$. In particular every $\lambda\not\equiv0$ is taken by $n!$, $n<p$, at most $p^{3/5+2\varepsilon}$ times.
+\item Let $\varepsilon>0$. For all but $O(Q^{1-\varepsilon}\log Q)$ primes $p\in(Q,2Q]$, every interval $I\subseteq[0,p-1]$ of length $N\in[Q^{1/4},2Q]$ contains at most $N^{4/5}Q^{-1/5+\varepsilon}$ solutions of $n!\equiv\lambda$ for each $\lambda\not\equiv0$, and at least $(NQ)^{1/5}Q^{-\varepsilon}$ distinct values of $n!\bmod p$. In particular every $\lambda\not\equiv0$ is taken by $n!$, $n<p$, at most $p^{3/5+2\varepsilon}$ times.
 \end{enumerate}
 \end{corollary}
 
 \begin{proof}
 (a) Let $N_0=\lfloor Q^{1/4-\delta}\rfloor$ and call $p$ exceptional if it divides some $R_{h,h'}$ with $h+h'\le N_0-1$. Their number in $(Q,2Q]$ is at most $\sum_{h+h'<N_0}\log|R_{h,h'}|/\log Q\le N_0^4$ for large $Q$. If $p$ is not exceptional and $n_1<n_2<n_3$ in an interval of length $\le N_0$ have equal factorials modulo $p$, then $n_1$ is a common root of $F_{n_2-n_1}(X)$ and $F_{n_3-n_2}(X+n_2-n_1)$ modulo $p$, so $p\mid R_{n_2-n_1,n_3-n_2}$, a contradiction.
 
-(b) For $N\ge Q^{1/4}$ Theorem~\ref{thm:T} gives $\sum_{Q<p\le2Q}\max_{\lambda,|I|=N}\#\{\cdots\}\ll(NQ)^{4/5}$. By Markov's inequality all but $O(Q^{1-\varepsilon})$ primes have maximum at most $N^{4/5}Q^{-1/5+\varepsilon}$. Apply this to $N=2^j$ for the $O(\log Q)$ relevant $j$; an interval of length $N$ lies in one of length at most $2N$. The number of distinct values is at least $N$ divided by the maximal multiplicity.
+(b) For $Q^{1/4}\le N\le2Q$, Theorem~\ref{thm:T} gives $\sum_{Q<p\le2Q}\max_{\lambda,|I|\le N}\#\{\cdots\}\le c(NQ)^{4/5}$. By Markov's inequality, all but $O(Q^{1-\varepsilon})$ primes have maximum at most $2^{-4/5}N^{4/5}Q^{-1/5+\varepsilon}$ (the factor $2^{-4/5}$ only changes the implied constant). Apply this to the $O(\log Q)$ lengths $N=2^j\le2Q$. An interval of length $N$ is contained in an interval of length at most $\min(2N,2Q)$, and we may intersect it with $[0,p-1]$ since $n!\equiv0$ for $n\ge p$. The number of distinct values is at least $N$ divided by the maximal multiplicity.
 \end{proof}
 
 \begin{remark}[Limits of the method]\label{rem:limits}
 The loss is in the step $\sum_pv_p(R)\log p\le\log|R|$, which allows every resultant to have all its prime factors in $(Q,2Q]$; a typical integer has about $\log2/\log Q$ of them there. If $\sum_{Q<p\le2Q}\sum_{h,h'\le H}\#\{\text{common roots of }F_h(X),F_{h'}(X+h)\bmod p\}\ll H^aQ^{o(1)}$, the argument gives $G(Y)\ll Y^{1+\theta+o(1)}$ with $\theta=(a-1)/(a+1)$; Lemma~\ref{lem:T} gives $a=4$. A random model predicts $a=2$, and the data agree: the number of $n<p$ with $n!\equiv(n+h)!\equiv(n+h+h')!\pmod p$, $h,h'\le64$, summed over $p\in(Q,2Q]$, is $316$, $289$, $262$ for $Q=2^{12},2^{14},2^{16}$, against the predictions $309$, $269$, $238$. Using four or more consecutive solutions makes the exponent worse.
 \end{remark}
 
-The exponent $3/5$ cannot be lowered by arguing more carefully with the same two inputs.
+The exponent $3/5$ cannot be lowered by any argument that uses only the sizes of the resultants. Let $S_p=\{n<p:\ n!\equiv\lambda\pmod p\}$, and for $h,h',d\ge1$ let $\tau_p(h,h')=\#\{x:\ x,x+h,x+h+h'\in S_p\}$ (all triples, consecutive or not) and $\pi_p(d)=\#\{x:\ x,x+d\in S_p\}$. Each $x$ counted by $\tau_p(h,h')$ is a common root of $F_h(X)$ and $F_{h'}(X+h)$ modulo $p$, and each $x$ counted by $\pi_p(d)$ is a root of $F_d$. So the size argument yields exactly the constraints
+\begin{align*}
+&\text{(T)}\quad\textstyle\sum_{Q<p\le2Q}\tau_p(h,h')\log p\le B(h,h'):=h\bigl(h'\log(2h+h'+2)+1\bigr)\quad\text{for all }h,h',\\
+&\text{(S)}\quad\pi_p(d)\le d\quad\text{for all }p,d\ \text{(Stewart)},
+\end{align*}
+together with $\tau_p(h,h')\le\min(h,h')$, which follows from (S).
 
-\begin{proposition}[the limit of the method]\label{prop:barrier}
-For every large $Q$ there are sets $S_p\subseteq[0,p-1]$, one for each prime $p\in(Q,2Q]$, with the following properties. Let $c_p(h,h')$ be the number of consecutive triples of $S_p$ with gaps $(h,h')$. Then
-\[
-\sum_{Q<p\le2Q}c_p(h,h')\log p\le h\bigl(h'\log(2h+h'+2)+1\bigr)\qquad\text{for all }h,h'\ge1,
-\]
-and yet $\sum_p|S_p|\gg Q^{8/5}(\log Q)^{-4/5}$.
+\begin{proposition}[the limit of size arguments]\label{prop:barrier}
+For every large $Q$ there are sets $S_p\subseteq[0,p-1]$, one for each prime $p\in(Q,2Q]$, satisfying {\rm(T)} and {\rm(S)}, with $\sum_p|S_p|\ge(100^{-1/5}+o(1))\,Q^{8/5}(\log Q)^{-4/5}$.
 \end{proposition}
 
-The proof of Theorem~\ref{thm:T} uses only Lemma~\ref{lem:T}(2), with $c_p(h,h')$ in place of $v_p(R_{h,h'})$, and the bound of Lemma~\ref{lem:T}(1) on the budget $\sum_pv_p(R_{h,h'})\log p\le\log|R_{h,h'}|$. Both hold for these sets. So any improvement must use arithmetic information on \emph{which} primes divide the resultants, or on factorials, beyond their size.
+The proof of Theorem~\ref{thm:T} uses only (T) for consecutive triples. So any improvement must use arithmetic information beyond sizes: on \emph{which} primes divide the resultants, or on how the roots of $F_h$ are distributed modulo primes. The proposition concerns full intervals ($M\asymp Q$). Its budget is the upper bound of Lemma~\ref{lem:T}(1); numerically $\log|R_{h,h'}|$ is $0.58$--$0.72$ of it for $h,h'\le32$. Its sets are not symmetric under $n\mapsto p-1-n$.
 
 \begin{proof}
-Let $H=\lceil(60Q^2/\log Q)^{1/5}\rceil$, $\mathcal A=\mathbb{Z}\cap(H/2,H]$ and $a=|\mathcal A|$. The complete directed graph on $\mathcal A$ with a loop at every vertex has an Eulerian circuit. Reading its vertices gives a cyclic sequence of length $a^2$ in which every ordered pair from $\mathcal A$ occurs exactly once as two consecutive terms. Let $t=\lfloor Q/H\rfloor-2$. Give the primes of $(Q,2Q]$ consecutive segments of length $t+1$ of this cyclic sequence, and let $S_p$ be the set of partial sums, starting from $0$, of its segment. Then $S_p\subseteq[0,p-1]$, since $(t+1)H<Q$. The consecutive triples of $S_p$ correspond to the consecutive pairs of its segment, so each pattern $(h,h')\in\mathcal A^2$ occurs at most $\lceil\pi_Q(t+1)/a^2\rceil\le5Q^2/(H^3\log Q)$ times in all, and no other pattern occurs. Its cost is at most $\log(2Q)$ times that. Its budget is at least $\frac H2\cdot\frac H2\log H$, which is larger for large $Q$ by the choice of $H$. Finally $\sum_p|S_p|=\pi_Q(t+2)\gg Q^2/(H\log Q)\gg Q^{8/5}(\log Q)^{-4/5}$.
+Let $H=\lceil(100Q^2/\log Q)^{1/5}\rceil$, $\mathcal A=\mathbb{Z}\cap(H/2,H]$, $a=|\mathcal A|\ge H/2$ and $t=\lfloor Q/H\rfloor-1$. For each $p$ independently, take $g_1,\dots,g_t$ i.i.d.\ uniform on $\mathcal A$, and let $S_p$ be the set of partial sums $0,g_1,g_1+g_2,\dots$. Then $S_p\subseteq[0,Q)$ and $\sum_p|S_p|=\pi_Q(t+1)=(1+o(1))Q^2/(H\log Q)$. We show that (T) and (S) hold with probability $1-o(1)$.
+
+Let $u(z)$ be the probability that $z$ is a partial sum of an infinite i.i.d.\ sequence uniform on $\mathcal A$. Then $u(z)=[z\in\mathcal A]/a$ for $1\le z\le H$, since no partial sum lies in $(0,H/2]$. For $z>H$, $u(z)=a^{-1}\sum_{g\in\mathcal A}u(z-g)$ is an average of earlier values. Hence $u(z)\le1/a$ for all $z\ge1$. By the strong Markov property, a set of $m$ given points lies in $S_p$ with probability at most $a^{-(m-1)}$.
+
+(T): Elements of $S_p$ differ by more than $H/2$, so $\tau_p(h,h')=0$ unless $h,h'>H/2$. For such $h,h'$ we have $B(h,h')\ge\frac{H^2}4\log H$ and $\mathbb E\,\tau_p(h,h')\le\mathbb E|S_p|/a^2\le4(t+1)/H^2$. So $C=\sum_p\tau_p(h,h')\log p$ has $\mathbb E\,C\le(4+o(1))Q^2/H^3\le B/2$, because $H^5\log H\ge(40-o(1))Q^2$. $C$ is a sum of independent terms in $[0,M]$ with $M=(t+1)\log(2Q)$, and its variance is at most $M\,\mathbb E\,C$. By Bernstein's inequality $\Pr(C>B)\le\exp(-3B/16M)$, where $3B/16M\gg Q^{1/5}(\log Q)^{-3/5}$. A union bound over the fewer than $4Q^2$ relevant patterns gives (T).
+
+(S): $\pi_p(d)=0$ for $d\le H/2$, and $\pi_p(d)\le t<d$ for $d>t$. For $H/2<d\le t$, a $k$-set of left endpoints consists of $r$ maximal chains $x,x+d,\dots$. It requires $k+r$ points of $S_p$, and there are at most $\binom Qr2^k$ such sets. Hence
+\[
+\mathbb E\binom{\pi_p(d)}{k}\le\sum_{r\le k}\binom Qr2^ka^{-(k+r-1)}\le ak\Bigl(\frac{2eQ}{a^2k}\Bigr)^k\le ak\Bigl(\frac{16eQ}{H^3}\Bigr)^k\qquad(k>H/2).
+\]
+With $k=d+1$ this gives $\Pr(\pi_p(d)>d)\le\exp(-\Omega(H\log Q))$, which survives the union bound over $p$ and $d$.
 \end{proof}
 
-A script in \cite{Repo} builds these sets for $Q=10^5$ and $10^6$ and checks the budget for every pattern. It reaches $\sum_p|S_p|=0.47\,Q^{8/5}(\log Q)^{-4/5}$, using every prime of the block. The arithmetic inputs one might try instead do not help. GRH says nothing about the prime factors of a fixed integer. Equidistribution of roots of polynomials modulo primes is known only in degree $2$. Lattice reduction of the common root saves only powers of $\log Q$. Each of the following hypotheses would lower the exponent through the same argument:
+A program in \cite{Repo} builds these sets for $Q=10^5$ and $10^6$, using every prime of the block, and checks the constraints. (T) holds for all triples with $h,h'\le8H$ (resp.\ $2H$), with $\max C/B=0.32$ (resp.\ $0.35$). (S) holds for every $p$ and $d$, with $\max\pi_p(d)/d\le0.27$. The sets reach $\sum_p|S_p|=0.38\,Q^{8/5}(\log Q)^{-4/5}$. The arithmetic inputs one might try instead do not help. GRH says nothing about the prime factors of a fixed integer. Equidistribution of roots of polynomials modulo primes is known only in degree $2$. Lattice reduction of the common root saves only powers of $\log Q$. Each of the following hypotheses would lower the exponent through the same argument:
 
 \begin{center}
 \begin{tabular}{@{}lcc@{}}
@@ -332,32 +343,40 @@ $p\mid(p-1)!+1$ by Wilson's theorem. Since $4q=1+27s^2$, Lemma~\ref{lem:third}(3
 \end{proof}
 
 \begin{theorem}\label{thm:BH}
-Suppose that for some $c>0$ and arbitrarily large $S$, at least $S^c$ odd $s\le S$ have $p$, $q$ prime and $((q-1)/3)!\equiv1\pmod q$. Then $A(x)\ge(x/35)^{c/4}$ for arbitrarily large $x$, and the answer to Erd\H{o}s's question is negative.
+Suppose that for some $c>0$ and arbitrarily large $S$, at least $S^c$ odd $s\le S$ have $p$, $q$ prime and $((q-1)/3)!\equiv1\pmod q$. Then $A(x)\ge((x-1)/35)^{c/4}$ for arbitrarily large $x$, and the answer to Erd\H{o}s's question is negative.
 \end{theorem}
 \begin{proof}
-Distinct $s$ give distinct least prime factors $p$, and every member is at most $35S^4$.
+Distinct $s$ give distinct least prime factors $p$, and every member is at most $35S^4$; take $x=35S^4+1$.
 \end{proof}
 
-The hypothesis splits into the Bateman--Horn conjecture \cite{BH62} for the admissible pair $18t^2+18t+5$, $27t^2+27t+7$ (note $3g_1-2g_2=1$), and a condition on which cube root of unity $((q-1)/3)!$ is. Up to $s\le20{,}000$ there are $278$ pairs with both primes, against $247.6$ from Bateman--Horn, and the root equals $1$ in $92$ of them ($33.1\%$, against $\frac13$). The members below $10^{14}$ are $s=23,115,193,623,873,1005,1057,1327$; the first is $2381\cdot3571=8502551$. We found no rule for the cube root in terms of residue symbols: it is not a product of cubic residue symbols over the primes of $\mathbb{Z}[\omega]$ of norm at most $200$, nor of cubic characters of simple expressions in $s$. It does, however, have a description of the same kind as Mordell's theorem, through a Bernoulli number modulo $3$.
+The hypothesis splits into the Bateman--Horn conjecture \cite{BH62} for the admissible pair $18t^2+18t+5$, $27t^2+27t+7$ (note $3g_1-2g_2=1$), and a condition on which cube root of unity $((q-1)/3)!$ is. Up to $s\le20{,}000$ there are $278$ pairs with both primes, against $247.6$ from Bateman--Horn, and the root equals $1$ in $92$ of them ($33.1\%$, against $\frac13$). The members below $10^{14}$ are $s=23,115,193,623,873,1005,1057,1327$; the first is $2381\cdot3571=8502551$. We found no rule for the cube root in terms of residue symbols: it is not a product of cubic residue symbols over the primes of $\mathbb{Z}[\omega]$ of norm at most $200$, nor of cubic characters of simple expressions in $s$. It does, however, have an exact description through Bernoulli numbers modulo $3$. Here $B_{n,\varphi}$ denotes the generalized Bernoulli number of a primitive character $\varphi$ of conductor $f$, normalized as in \cite[\S4.1]{Wa}: $B_{1,\varphi}=f^{-1}\sum_{a=1}^f\varphi(a)a$ for $\varphi\ne1$, and $B_{2,\chi}=q^{-1}\sum_{a=1}^{q-1}\chi(a)a^2$ for even $\chi$ of conductor $q$.
 
-\begin{proposition}[a cubic analogue of Mordell's theorem]\label{prop:cubicmordell}
+\begin{proposition}[a Bernoulli-number criterion for the cube root]\label{prop:cubicmordell}
 Let $q$ be prime with $4q=1+27s^2$, $m=\frac{q-1}3$, $\chi$ a cubic character modulo $q$, $\psi=(\frac{\cdot}{3})$ and $\omega=e^{2\pi i/3}$. Let $N_j=\#\{0<a<q/3:\ \chi(a)=\omega^j\}$ and
 \[
 T=\sum_{0<a<q/3}\chi(a)=(N_0-N_2)+(N_1-N_2)\,\omega\in\mathbb{Z}[\omega].
 \]
 \begin{enumerate}[label=(\arabic*)]
-\item $m!\equiv1\pmod q$ if and only if $N_1\equiv N_2\pmod3$, that is, if and only if $T\in\mathbb{Z}+3\mathbb{Z}[\omega]$.
-\item $T=\frac{\sqrt3}{2\pi}\tau(\chi)L(1,\bar\chi\psi)=-\frac12\bar\chi(3)B_{1,\chi\psi}$.
-\item $N(T)=h^-(K)/Q_K$, where $K$ is the imaginary sextic field of conductor $3q$ cut out by $\chi\psi$ and $Q_K\in\{1,2\}$ is its unit index.
+\item $T\equiv-\bar\chi(m!)\pmod{3\mathbb{Z}[\omega]}$. In particular $m!\equiv1\pmod q$ if and only if $T\equiv-1\pmod3$.
+\item $T=\frac{\sqrt3}{2\pi}\tau(\chi)L(1,\bar\chi\psi)=-\frac12\bar\chi(3)B_{1,\chi\psi}$. Consequently
+\[
+B_{1,\chi\psi}\equiv-B_{2,\chi}\equiv-\chi(3)\,\bar\chi(m!)\pmod3,
+\]
+so $m!\equiv1\pmod q$ if and only if $B_{2,\chi}\equiv\chi(3)\pmod3$.
+\item $N(T)=h^-(K)$, where $K$ is the imaginary sextic field of conductor $3q$ cut out by $\chi\psi$. Moreover $h^-(K)\equiv1\pmod3$.
 \end{enumerate}
 \end{proposition}
 \begin{proof}
-(1) From $4q\equiv1\pmod{27}$ we get $q\equiv7\pmod{27}$, so $3\nmid m$, and $\chi$ is injective on the cube roots of unity modulo $q$. By Lemma~\ref{lem:third}(4), $m!$ is one of them, so $m!\equiv1$ if and only if $\chi(m!)=1$. Moreover $\chi(m!)=\prod_{a\le m}\chi(a)=\omega^{N_1+2N_2}$.
-(2) Since $\chi$ is even, Dirichlet's expansion gives $\sum_{0<a<q/3}\chi(a)=\frac{\tau(\chi)}{\pi}\sum_n\bar\chi(n)\frac{\sin(2\pi n/3)}{n}$, and $\sin(2\pi n/3)=\frac{\sqrt3}2\psi(n)$. For the odd primitive character $\varphi=\bar\chi\psi$ of conductor $3q$ we have $L(1,\varphi)=\pi i\tau(\varphi)B_{1,\bar\varphi}/(3q)$, and $\tau(\varphi)=\bar\chi(3)\psi(q)\tau(\bar\chi)\tau(\psi)$ with $\tau(\psi)=i\sqrt3$, $\tau(\chi)\tau(\bar\chi)=q$ and $\psi(q)=1$.
-(3) The odd characters of $K$ are $\psi$, $\chi\psi$ and $\bar\chi\psi$, with $B_{1,\psi}=-\frac13$, and $K$ has $6$ roots of unity. The analytic class number formula $h^-=Q_Kw_K\prod_{\varphi\text{ odd}}(-\frac12B_{1,\varphi})$ gives $h^-(K)=Q_K|B_{1,\chi\psi}|^2/4=Q_KN(T)$.
+(1) From $4q\equiv1\pmod{27}$ we get $q\equiv7\pmod{27}$, so $m\equiv2\pmod9$ and $3\nmid m$. Hence $\chi$ is injective on the cube roots of unity modulo $q$, and by Lemma~\ref{lem:third}(4) $m!$ is one of them. Put $d=N_1-N_2$. Then $\chi(m!)=\prod_{a\le m}\chi(a)=\omega^{N_1+2N_2}=\omega^d$. Since $N_0+N_1+N_2=m\equiv-1\pmod3$, we get $T\equiv-1-d(1-\omega)\equiv-\omega^{-d}\pmod3$, using $\omega^{-1}\equiv1+(1-\omega)\pmod3$. The cube roots of unity are distinct modulo $3$.
+
+(2) Since $\chi$ is even and primitive, P\'olya's expansion gives $\sum_{0<a<q/3}\chi(a)=\frac{\tau(\chi)}{\pi}\sum_{n\ge1}\bar\chi(n)\frac{\sin(2\pi n/3)}{n}$, which converges conditionally. Here $\sin(2\pi n/3)=\frac{\sqrt3}2\psi(n)$. For the odd primitive character $\varphi=\bar\chi\psi$ of conductor $3q$, we have $L(1,\varphi)=\pi i\tau(\varphi)B_{1,\bar\varphi}/(3q)$ \cite[Thm.~4.9]{Wa}. Moreover $\tau(\varphi)=\bar\chi(3)\psi(q)\tau(\bar\chi)\tau(\psi)$, with $\tau(\psi)=i\sqrt3$, $\tau(\chi)\tau(\bar\chi)=q$ and $\psi(q)=1$. With (1), this gives $B_{1,\chi\psi}=-2\chi(3)T\equiv-\chi(3)\bar\chi(m!)$. At $p=3$ the Teichm\"uller character is $\psi$. Since $\chi\ne1$ has conductor prime to $3$, Kummer's congruence for the $3$-adic $L$-function \cite[Cor.~5.13]{Wa} gives $L_3(0,\chi)\equiv L_3(-1,\chi)\pmod3$. Here $L_3(0,\chi)=-B_{1,\chi\psi}$ and $L_3(-1,\chi)=-(1-3\chi(3))B_{2,\chi}/2$, so $B_{1,\chi\psi}\equiv-B_{2,\chi}$.
+
+(3) The characters of $K$ are $1,\chi,\bar\chi,\psi,\chi\psi,\bar\chi\psi$, so $K=K^+(\sqrt{-3})$, where $K^+$ is the cubic field of conductor $q$, and $w_K=6$. The unit index is $Q_K=1$. Otherwise some unit $\eta$ satisfies $\eta/\bar\eta=-1$ after multiplication by a cube root of unity. Then $K=K^+(\sqrt{-\varepsilon})$ with $\varepsilon=\eta\bar\eta$ totally positive, so $\varepsilon/3$ is a square in $K^+$ and $(3)$ is the square of an ideal of $K^+$. That is impossible, since $3$ is unramified in $K^+$. The analytic class number formula \cite[Thm.~4.17]{Wa}, with $B_{1,\psi}=-\frac13$, gives $h^-(K)=Q_Kw_K\prod_{\varphi\text{ odd}}(-\frac12B_{1,\varphi})=|B_{1,\chi\psi}|^2/4=N(T)$. By (1), $T$ is prime to $1-\omega$, so $N(T)\equiv1\pmod3$.
 \end{proof}
 
-Part (1) agrees with the directly computed $m!$ for all $87$ level-$0$ primes $q\le3\cdot10^6$, and part (2) holds numerically for the smallest ones; for $q=7,61,331,547$ the norms $N(T)$ are $1,4,67,52$. So the non-standard input of Theorem~\ref{thm:BH} is a statement about $L$-values modulo $3$: that $-2T=\bar\chi(3)B_{1,\chi\psi}$ lies in $\mathbb{Z}+3\mathbb{Z}[\omega]$ for a proportion $\ge S^{-o(1)}$ of the family. This is a question of Cohen--Lenstra type, just as Mordell's sign depends on $h(-p)$ modulo $4$. We have not seen the proposition stated, although its ingredients are classical.
+Part (1) is elementary. Its general form $T\equiv\frac{q+2}3-\bar\chi(m!)\pmod3$, valid for every prime $q\equiv1\pmod3$, holds for all $9049$ such primes below $2\cdot10^5$. We checked (1) and (2) exactly in $\mathbb{Z}[\omega]$ for all $87$ level-$0$ primes $q\le3\cdot10^6$. The norms $N(T)=h^-(K)$ for $q=7,61,331,547$ are $1,4,67,52$. The ingredients of (2) and (3) are classical; we have not seen the combination with Lemma~\ref{lem:third} stated.
+
+The criterion is less than a class-number congruence. Every residue class prime to $3$ in $\mathbb{Z}[\omega]$ contains exactly one of the six associates $\pm\omega^jT$. So (1) only says \emph{which} associate $T$ is. The ideal $(T)$ and $h^-(K)=N(T)$ do not see this. In Mordell's theorem the analogous quantity is a rational integer fixed by its sign, which is why there the criterion becomes $h(-p)\bmod4$. Here it is closer to Kummer's problem on the argument of cubic Gauss sums, but it is a different invariant. Normalize $\chi$ by $J(\chi,\chi)=\frac{1+3s}2+3s\,\omega$; then over the $397$ level-$0$ primes $q\le10^8$, the cube root $\chi(m!)$ and the cube root $g(\chi)/(\sqrt q\,e^{i\arg J(\chi,\chi)/3})$ are independent ($\chi^2=5.3$ with $4$ degrees of freedom). So the non-standard input of Theorem~\ref{thm:BH} is the congruence $B_{2,\chi}\equiv\chi(3)\pmod3$, a condition on $L(-1,\chi)=-B_{2,\chi}/2$ for the real cubic field of conductor $q$, for a proportion $\ge S^{-o(1)}$ of the family. We know of no result on it.
 
 Equating the indices of the structural mechanisms (Wilson, Mordell, third and sixth indices) at two primes shows that this is the only doubly forced family whose single non-standard input is one cube-root condition. The family has about $x^{1/4}/(\log x)^2$ members below $x$, so it does not affect the asymptotics. Its interest is logical: a negative answer would follow from Bateman--Horn and a statement about a single prime.
 
@@ -562,7 +581,7 @@ $10^{16}$ & $1{,}579{,}859$ & $1{,}576$ & $1.571$\\
 Adding the expected terms with three or more prime factors gives $A(10^{15})\approx575{,}500\pm2{,}000$ and $A(10^{16})\approx1{,}581{,}800\pm3{,}400$ (about $95\%$). A count outside these ranges would point to structure that the model lacks.
 
 \section{What remains open}
-Everything in the model has now been tested out of sample: the mean, the variance, each of the three mechanisms, and the second-order term. The data give no hint against $A(x)\asymp\sqrt x/(\log x)^2$. A negative answer to Erd\H{o}s's question needs a lower bound for simultaneous solutions of $n!\equiv-1$ modulo two primes, even in the very weak form W($K,c$) of Theorem~\ref{thm:W}, or the Bateman--Horn-type input of Theorem~\ref{thm:BH}. Known results on factorials modulo primes control one modulus at a time and give upper bounds; none gives such a lower bound. On the side of upper bounds, any improvement of the exponent $a=4$ in Remark~\ref{rem:limits} improves the constant in Corollary~\ref{cor:constant}. By Proposition~\ref{prop:barrier} this needs arithmetic information about the resultants $R_{h,h'}$, or about factorials, beyond their size. Going below the order $x/\log x$ requires information about the generic two-prime terms, whose witnesses are not determined by either prime.
+Everything in the model has now been tested out of sample: the mean, the variance, each of the three mechanisms, and the second-order term. The data give no hint against $A(x)\asymp\sqrt x/(\log x)^2$. A negative answer to Erd\H{o}s's question needs a lower bound for simultaneous solutions of $n!\equiv-1$ modulo two primes, even in the very weak form W($K,c$) of Theorem~\ref{thm:W}, or the Bateman--Horn-type input of Theorem~\ref{thm:BH}. Known results on factorials modulo primes control one modulus at a time and give upper bounds; none gives such a lower bound. On the side of upper bounds, any improvement of the exponent $a=4$ in Remark~\ref{rem:limits} improves the constant in Corollary~\ref{cor:constant}. By Proposition~\ref{prop:barrier} this needs arithmetic information beyond the sizes of the resultants $R_{h,h'}$. Going below the order $x/\log x$ requires information about the generic two-prime terms, whose witnesses are not determined by either prime.
 
 \subsection*{How this work was done}
 All mathematics, code, computations and text in this paper were produced by Claude (Anthropic; Claude Opus models) in sessions directed by the author. The proofs have been checked by separate sessions of the same model, and every computation is reproducible from the repository \cite{Repo}. No human mathematician and no model of another family has reviewed the proofs.
@@ -595,7 +614,11 @@ All mathematics, code, computations and text in this paper were produced by Clau
 
 \bibitem{Ru26} J. Rusakiewicz, \emph{erdos-1073}, \url{https://github.com/AshSparkSoftware/erdos-1073}, and \url{https://erdosproblemaday.com/submission/xwnxwp} (21 December 2026).
 
+\bibitem{KM17} O. Klurman, M. Munsch, \emph{Distribution of factorials modulo $p$}, J. Th\'eor. Nombres Bordeaux 29 (2017), 169--177.
+
 \bibitem{St04} C. L. Stewart, \emph{On the greatest and least prime factors of $n!+1$, II}, Publ. Math. Debrecen 65 (2004), 461--480.
+
+\bibitem{Wa} L. C. Washington, \emph{Introduction to Cyclotomic Fields}, 2nd ed., Springer, New York, 1997.
 
 \end{thebibliography}
 

@@ -54,7 +54,7 @@ $$K(M,Q):=\#\{(n,q): 1\le n\le M,\ q\in(Q,2Q]\text{ prime},\ q\mid n!+1\}\ \le\ 
   * If that $H$ exceeds $M$, take $H=M$: then $K^2\le\pi_Q(2\lambda M^3+2K)\le4\pi_QK$.
   * If $K<\lambda M$, there is nothing to prove. ∎
 
-Lemma S counts one prime at a time and gives $\pi_Q(3M^{2/3}+2)$. Lemma A is better when $M<\pi_Q$. Counting from $n$ gives $\sum_{n\le M}\log(n!+1)/\log Q\approx\lambda M^2/2$, and Lemma A is better than that when $\pi_Q^{2/3}<M$. So it wins in the range $Q^{2/3}\lesssim M\lesssim Q$. We have not found it in the literature (the published results on $n!\bmod p$ that we saw concern one prime at a time: Stewart, Garaev–Luca–Shparlinski, Klurman–Munsch, Garaev–Hernández). The argument is elementary, so it may well be known. It was checked against the complete sets $N_q$ for $Q=2^{17},\dots,2^{22}$ and $M=Q^{0.3},\dots,Q$ ([lemma_a_check.py](lemma_a_check.py)).
+Lemma S counts one prime at a time and gives $\pi_Q(3M^{2/3}+2)$. Lemma A is better when $M<\pi_Q$. Counting from $n$ gives $\sum_{n\le M}\log(n!+1)/\log Q\approx\lambda M^2/2$, and Lemma A is better than that when $\pi_Q^{2/3}<M$. So it wins in the range $Q^{2/3}\lesssim M\lesssim Q$. We have not found it in the literature. Klurman–Munsch (JTNB 2017, §3) do average over primes, but for a different quantity: they count the roots of $t(t+1)\cdots(t+n-1)-1$ modulo $p$, with the prime ideal theorem, to show that $n!$ misses many residues on average. The other results we saw (Stewart, Garaev–Luca–Shparlinski, Garaev–Hernández) concern one prime at a time. The argument is elementary, so it may well be known. It was checked against the complete sets $N_q$ for $Q=2^{17},\dots,2^{22}$ and $M=Q^{0.3},\dots,Q$ ([lemma_a_check.py](lemma_a_check.py)).
 
 Call a two-prime term $u=pq<x$ ($p<q$) **$\varphi$-structured**, for an affine map $\varphi(n)=(an+b)/c$ with integers $a,c\ge1$, if some witness $n$ of $u$ has $\varphi(n)\in\{p,q\}$. Examples:
 * Wilson: $\varphi(n)=n+1$ at $p$.
@@ -124,7 +124,7 @@ so $n_i$ is a common root mod $p$ of $F_h(X)$ and $F_{h'}(X+h)$. Distinct $i$ gi
 
 **Theorem T.** For $Q\ge2$ and $1\le M\le2Q$,
 $$\sum_{Q<p\le2Q}\ \max_{\lambda,\,I}\ \#\{n\in I:\ n!\equiv\lambda\pmod p\}\ \ll\ \frac{(MQ)^{4/5}}{(\log Q)^{4/5}}+\frac{Q}{\log Q},$$
-where the maximum is over $\lambda\not\equiv0$ and sets $I$ of $M$ consecutive integers in $[0,p-1]$. In particular
+where the maximum is over $\lambda\not\equiv0$ and sets $I$ of at most $M$ consecutive integers in $[0,p-1]$ (the bound of Lemma T(2) increases with $M$). In particular
 $$G(Y)=\sum_{p<Y}|N_p|\ \ll\ Y^{8/5}(\log Y)^{-4/5},$$
 against $Y^{5/3}/\log Y$ from Lemma S and $Y^{13/8}\log Y$ from GRH (Theorem G below).
 
@@ -153,7 +153,7 @@ The constant was recomputed by a different method: Gauss–Legendre quadrature a
 * *Rusakiewicz's constant, unconditionally.* His Remark 2.3.1 needs only $G(Y)\le CY^{1+\theta}$. With $\theta=3/5$,
 $$A(x)\ \le\ (0.537960\ldots+o(1))\,\frac{x}{\log x},$$
 against $0.592551$ from Stewart's bound and $0.558517$ from GRH ([c_theta.py](c_theta.py); terms $0.470004$, $0.063784$, $0.004023$, $0.000146$). The semiprimes $pq$ now enter only for $p\ge x^{5/13}$ instead of $x^{3/8}$.
-* *Almost all primes.* For all but $O(Q^{1-\varepsilon})$ primes $p\in(Q,2Q]$, every $\lambda\not\equiv0$ is taken by $n!$, $n<p$, at most $p^{3/5+\varepsilon}$ times. On short intervals more is true; see [FACTORIALS_MOD_P.md](FACTORIALS_MOD_P.md). For example, for almost all $p$ no value is taken more than twice on any interval of length $\le p^{1/4-\delta}$.
+* *Almost all primes.* For all but $O(Q^{1-\varepsilon})$ primes $p\in(Q,2Q]$, every $\lambda\not\equiv0$ is taken by $n!$, $n<p$, at most $p^{3/5+\varepsilon}$ times. On short intervals more is true; see [FACTORIALS_MOD_P.md](FACTORIALS_MOD_P.md). For example, for all but $O(Q^{1-4\delta})$ primes $p\in(Q,2Q]$, no value is taken more than twice on any interval of length $\le Q^{1/4-\delta}$.
 * *Structured witnesses (Theorem S′).* Use Theorem T in place of Lemmas S and A in the proof of Theorem S.
   * Case (i) is $G(\sqrt x)\ll x^{4/5}(\log x)^{-4/5}$.
   * In case (ii), the blocks $Q<\sqrt x$ give $\ll Q^{8/5}(\log Q)^{-4/5}$ each.
@@ -170,20 +170,40 @@ against $0.592551$ from Stewart's bound and $0.558517$ from GRH ([c_theta.py](c_
 * The resultants themselves look like random integers. For $h,h'\le12$, primes below $2\cdot10^5$ account for 17.6% of $\log|R_{h,h'}|$ in total, and the share falls as $h,h'$ grow. So there is no hidden smooth factor to remove.
 * With $a=2$ one would get $\theta=1/3$ and $A(x)\le(0.311180+o(1))\,x/\log x$. We see no way to prove any $a<4$: the primes where two fixed polynomials have a common root are the prime factors of one fixed integer, and neither GRH nor a sieve says more about them than its size.
 
-**Proposition B (the exponent $3/5$ is a barrier for this method).** The proof of Theorem T uses two facts about the solution sets $S_p$, $Q<p\le2Q$:
-* (i) Lemma T(2): consecutive triples of $S_p$ with gaps $(h,h')$, $h,h'\le H$, number at most $c_p(h,h')$;
-* (ii) the budget $\sum_pc_p(h,h')\log p\le h\big(h'\log(2h+h'+2)+1\big)$ for each pattern.
+**Proposition B (the exponent $3/5$ is a barrier for size arguments).** Theorem T uses only the *sizes* of the resultants. Every solution set $S_p=\{n<p:\ n!\equiv\lambda\pmod p\}$, $Q<p\le2Q$, satisfies the following constraints, which are all that size information gives. For $h,h'\ge1$ let $\tau_p(h,h')=\#\{x:\ x,\,x+h,\,x+h+h'\in S_p\}$ (all triples, consecutive or not), and for $d\ge1$ let $\pi_p(d)=\#\{x:\ x,\,x+d\in S_p\}$.
+* (T) For every $h,h'$: $\sum_p\tau_p(h,h')\log p\le B(h,h'):=h\big(h'\log(2h+h'+2)+1\big)$. Indeed $\tau_p(h,h')$ is at most the number of common roots of $F_h$ and $F_{h'}(X+h)$ mod $p$, hence at most $v_p(R_{h,h'})$, and $\log|R_{h,h'}|\le B(h,h')$ (Lemma T).
+* (S) For every $p$ and $d$: $\pi_p(d)\le d$, since each such $x$ is a root of $F_d$ mod $p$ (Stewart).
+* (D) For every $p,h,h'$: $\tau_p(h,h')\le\min(h,h')$. This follows from (S), because $\tau_p(h,h')\le\min(\pi_p(h),\pi_p(h'))$.
 
-There are sets $S_p\subseteq[0,p-1]$ satisfying (i) and (ii), with $c_p(h,h')$ defined as the number of consecutive triples of $S_p$ with those gaps, and with $\sum_p|S_p|\gg Q^{8/5}(\log Q)^{-4/5}$. So any argument that uses only (i) and (ii) gets the exponent $3/5$ at best.
+*Claim.* For all large $Q$ there are sets $S_p\subseteq[0,p-1]$ satisfying (T), (S) and (D) with
+$$\sum_{Q<p\le2Q}|S_p|\ \ge\ (100^{-1/5}+o(1))\,\frac{Q^{8/5}}{(\log Q)^{4/5}}\qquad(100^{-1/5}=0.398).$$
+So any argument that uses only (T), (S) and (D) gives at best $\sum_{p\sim Q}|N_p|\ll Q^{8/5}(\log Q)^{-4/5}$, which is Theorem T. In particular this covers Lemma T applied to non-consecutive triples, Hölder-type combinations of triple counts, and Stewart's bound used prime by prime.
 
-*Construction.* Take $H\asymp(Q^2/\log Q)^{1/5}$ and the alphabet $(H/2,H]$. Give every prime a gap sequence of length about $Q/H$ taken from a cyclic sequence whose consecutive pairs run through all pairs of the alphabet equally often (an Eulerian circuit of the complete digraph with loops). Each pattern then occurs about $\pi_QQ/H^3$ times in total. This is within its budget $\asymp H^2\log H/\log Q$ exactly when $H^5\gg Q\pi_Q\log Q/\log H$. [barrier_construction.py](barrier_construction.py) ([log](barrier_construction.log)) builds these sets for $Q=10^5$ and $10^6$ and checks (ii) pattern by pattern. They reach $\sum_p|S_p|=0.47\,Q^{8/5}(\log Q)^{-4/5}$ in both cases, using every prime of the block.
+*Construction.* Let $H=\lceil(100Q^2/\log Q)^{1/5}\rceil$, $A=(H/2,H]\cap\mathbb Z$, $a=|A|\ge H/2$ and $t=\lfloor Q/H\rfloor-1$. For each prime $p$ independently, take gaps $g_1,\dots,g_t$ i.i.d. uniform on $A$ and put $S_p=\{0,\,g_1,\,g_1+g_2,\dots,g_1+\dots+g_t\}\subseteq[0,Q)$. Then $\sum_p|S_p|=\pi_Q(t+1)=(1+o(1))\,Q^2/(H\log Q)$, which is the bound in the claim.
 
-So an improvement must use some arithmetic fact about *which* primes divide the resultants, or about factorials, beyond their size. The ones we know of all fail:
+*Proof that (T), (S), (D) hold with probability $1-o(1)$.*
+* *Renewal bound.* Let $u(z)$ be the probability that $z$ is a partial sum of an infinite i.i.d. sequence uniform on $A$. Then $u(z)\le1/a$ for every $z\ge1$. For $z\le H$, only $g=z$ can contribute, because no partial sum lies in $(0,H/2]$; so $u(z)=\frac1a[z\in A]$. For $z>H$, $u(z)=\frac1a\sum_{g\in A}u(z-g)$ is an average of values $\le1/a$. By the strong Markov property at the elements of $S_p$, any finite set $r_1<\dots<r_m$ lies in $S_p$ with probability at most $a^{-(m-1)}$.
+* *(T), expectation.* Two elements of $S_p$ differ by more than $H/2$, so $\tau_p(h,h')=0$ unless $h,h'>H/2$. For such $h,h'$, $\mathbb E\,\tau_p(h,h')\le\mathbb E|S_p|\cdot a^{-2}\le4(t+1)/H^2$. Hence $\mathbb E\,C\le(1+o(1))\,4Q^2/H^3$, where $C=\sum_p\tau_p(h,h')\log p$, while $B(h,h')\ge\frac{H^2}4\log H$. The choice of $H$ gives $H^5\log H\ge(40-o(1))Q^2$, so $\mathbb E\,C\le B/2$.
+* *(T), concentration.* $C$ is a sum of independent terms $0\le X_p\le M:=(t+1)\log(2Q)$, and $\sum_p\operatorname{Var}X_p\le M\,\mathbb E\,C$. Bernstein's inequality with deviation $s=B/2$ gives $\Pr(C>B)\le\exp(-3B/16M)$, and $3B/16M\gg Q^{1/5}(\log Q)^{-3/5}$. A union bound over the fewer than $4Q^2$ patterns with $h+h'<2Q$ (the others have $\tau_p=0$) finishes the proof.
+* *(S).* For $d\le H/2$, $\pi_p(d)=0$, and for $d>t$, $\pi_p(d)\le|S_p|-1=t<d$. For $H/2<d\le t$, bound the $k$-th factorial moment of $\pi_p(d)$. A $k$-set of left endpoints splits into $r$ maximal chains $x,x+d,x+2d,\dots$, it has $k+r$ required points, and there are at most $\binom Qr2^k$ such sets. So
+$$\mathbb E\binom{\pi_p(d)}k\le\sum_{r\le k}\binom Qr2^ka^{-(k+r-1)}\le a\,k\Big(\frac{2eQ}{a^2k}\Big)^k\le a\,k\Big(\frac{16eQ}{H^3}\Big)^k\quad(k>H/2).$$
+With $k=d+1$, $\Pr(\pi_p(d)>d)\le a(d+1)(16eQ/H^3)^{d+1}=\exp(-\Omega(H\log Q))$, which survives a union bound over $p$ and $d$.
+* *(D)* follows from (S). ∎
+
+*Numerical instance* ([barrier_random.c](barrier_random.c), [log](barrier_random.log)). For $Q=10^5$ ($H=155$, all 8392 primes) and $Q=10^6$ ($H=374$, all 70,435 primes), checked pattern by pattern (and for $Q=10^7$, $H=909$, all 606,028 primes, with $h,h'\le H$: $\max C/B=0.36$, $\max\pi_p(d)/d=0.11$): (T) holds for all triples with $h,h'\le8H$ (resp. $2H$), with $\max C/B=0.32$ (resp. $0.35$). (S) holds for every prime and every $d$, with $\max\pi_p(d)/d=0.27$ (resp. $0.20$). (D) holds with ratio below $0.07$. The sets reach $\sum_p|S_p|=0.38\,Q^{8/5}(\log Q)^{-4/5}$.
+
+*Scope.*
+* The budget in (T) is the upper bound $B(h,h')$ of Lemma T(1), which is what the method knows. The true sizes are of the same order: $\log|R_{h,h'}|/B(h,h')$ lies between $0.58$ and $0.72$ for $h,h'\le32$. With the true sizes, the claim would still hold with a smaller constant if this ratio stays bounded below for $h,h'\asymp Q^{2/5}$, but we have no proof of that.
+* The claim concerns full intervals, that is $M\asymp Q$ in Theorem T. The shorter intervals used in Theorem S′ are not addressed.
+* The sets are not symmetric under $n\mapsto p-1-n$, so arguments that use the reflection of $N_p$ are not covered. We checked that the reflection changes only the constant in Lemma T.
+* An earlier version of this proposition used only consecutive triples, with a deterministic gap sequence. Those sets violated (T) for non-consecutive triples and, in our first script, Stewart's bound (S). The random construction above replaces it.
+
+So an improvement must use some arithmetic fact beyond sizes: about *which* primes divide the resultants, or about how the roots of $F_h$ are distributed modulo primes. The ones we know of all fail:
 * *GRH* says nothing about the prime factors of one fixed integer, such as $R_{h,h'}$. Applied to pairs it gives Theorem G, which is weaker.
 * *Effective Chebotarev without GRH* controls the roots of $F_h$ modulo primes only for $h\ll(\log Q)^{1/5}$, because $\log d_{K_h}\asymp h^2\log h$.
 * *Equidistribution of roots of polynomials modulo primes* is known only in degree 2 (Duke–Friedlander–Iwaniec, Tóth).
 * *Lattice reduction* (writing the common root as $a/b$ with $|a|,|b|\le\sqrt p$, or using higher-degree relations with small coefficients) saves only powers of $\log Q$.
-* *More points*: configurations of $r\ge4$ solutions, non-consecutive triples with Hölder's inequality, or the reflected set $S_p\cup(p-1-S_p)$ all lead back to $3/5$ or worse. The reflected set changes only the constant.
+* *More points*: configurations of $r\ge4$ solutions and non-consecutive triples, with or without Hölder's inequality, give no constraint beyond (T) and (S), so Proposition B covers them. The reflected set $S_p\cup(p-1-S_p)$ is not covered by Proposition B, but in Lemma T it changes only the constant.
 * *Stewart's bound* $3p^{2/3}$ for a single prime has not been improved, as far as we know.
 
 **What would suffice.** Each line is a hypothesis about factorials modulo primes, with the exponent it gives through the same argument.
@@ -207,7 +227,7 @@ Both the $x/\log x$ barrier (through Rusakiewicz's constant) and the exponent $5
 $$F_h(X)=(X+1)(X+2)\cdots(X+h)-1,$$
 and Stewart bounds the number of roots by the degree $h$. On average over $q$ the right number is $1$, because $F_h$ is irreducible.
 
-**Lemma I (Schur).** For every $h\ge1$, $F_h$ is irreducible over $\mathbb Q$.
+**Lemma I (Schur).** For every $h\ge1$, $F_h$ is irreducible over $\mathbb Q$. (Klurman and Munsch use the same polynomials and the same irreducibility, with an effective prime ideal theorem, to average their roots over primes, unconditionally and under GRH. The averaging idea of Theorem G below is theirs in this sense.)
 
 *Proof.* This is the classical fact that $\prod_{i=1}^h(X-a_i)-1$ is irreducible for distinct integers $a_i$. If $F_h=gk$ with $g,k\in\mathbb Z[X]$ monic of positive degree, then $g(-i)k(-i)=-1$, so $g(-i)=-k(-i)=\pm1$ for $i=1,\dots,h$. Then $g+k$ has degree $<h$ and $h$ roots, so $k=-g$. But then $F_h=-g^2$ would have a negative leading coefficient. ∎
 
