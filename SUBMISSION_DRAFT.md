@@ -22,6 +22,8 @@ Let $A(x)$ count the composite $u<x$ dividing some $n!+1$. I would like to submi
    * Each hypothesis is tested separately up to $10^{12}$: the three mechanisms give ratios 0.996, 1.009 and 1.002 to their models.
    * A positive answer would force the residues of $n!$ modulo $n+1$ and modulo a prime $q>n+1$ to be almost exclusive at $-1$. In the data they are independent.
 
-The model also predicts that the primes in #1072 with $f(p)=p-1$ have density $\frac34e^{-3/4}\approx0.354$ (observed 0.353).
+6. **Random-model theorem** ([proof](RANDOM_MODEL.md)): in the structured random model (Wilson, reflection orbits, Mordell), $A^*(x)\sim(16+2\sqrt2)\sqrt x/\log^2x$ almost surely, with variance $O(\sqrt x/\log^2x)$. The data at $10^{12}$ are within one standard deviation of each model mechanism.
+
+The model also predicts the full limiting distribution of $f(p)/p$ in #1072, including the density $\frac34e^{-3/4}\approx0.354$ of primes with $f(p)=p-1$. The data for $p\le10^6$ agree to two or three decimal places ([details](SIDE_1072.md)).
 
 The problem remains open: neither $A(x)\ge x^{c}$ unconditionally nor any power-saving upper bound is proved. These computations and arguments were developed with Claude (Anthropic). Independent review would be welcome.

@@ -1,0 +1,13 @@
+     x obs 3-prime      E3a     E3b    model  ratio
+1e9             35     44.3     3.7     48.0  0.729
+1e10            62     74.1     5.6     79.7  0.778
+1e11           115    122.4     8.7    131.2  0.877
+1e12           204    203.4    14.0    217.3  0.939
+
+Deviation of the two-prime mechanisms at x = 1e12 in units of sqrt(model):
+               W: obs 12565, model 12610.9, (obs-model)/sqrt(model) = -0.41
+               A: obs 15901, model 15765.1, (obs-model)/sqrt(model) = +1.08
+               B: obs 1292, model 1289.6, (obs-model)/sqrt(model) = +0.07
+   all two-prime: obs 29758, model 29665.6, (obs-model)/sqrt(model) = +0.54
+
+[exited with code 0]

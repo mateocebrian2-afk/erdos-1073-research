@@ -58,7 +58,7 @@ Each orbit contributes $2/(p-1)$ in expectation, whatever the parity of $n$. The
 
 *Side remark on problem #1072.* The same model predicts that the primes with $N_p=\{p-1\}$ (that is, $f(p)=p-1$ in #1072) have relative density
 $$\tfrac12 e^{-3/4}+\tfrac12\cdot\tfrac12 e^{-3/4}=\tfrac34 e^{-3/4}\approx 0.354.$$
-The naive value is $e^{-1}\approx0.368$. Observed: 0.3547 for $10^4\le p<10^5$ and 0.3532 for $10^5\le p<10^6$ (68,906 primes). This would answer the first part of #1072 positively, again only heuristically. It also runs against the belief, reported there, that the count is $o(x/\log x)$.
+The naive value is $e^{-1}\approx0.368$. Observed: 0.3547 for $10^4\le p<10^5$ and 0.3532 for $10^5\le p<10^6$ (68,906 primes). This would answer the first part of #1072 positively, again only heuristically. It also runs against the belief, reported there, that the count is $o(x/\log x)$. The full limiting distribution of $f(p)/p$ predicted by the model matches the data for $p\le10^6$ to two or three decimal places, which predicts a negative answer to the second part; see [SIDE_1072.md](SIDE_1072.md).
 
 ## 4. The model and the constant $16+2\sqrt2$
 
@@ -120,6 +120,8 @@ The 1,292 terms of type (b), 4.3%, match the predicted share $(2\sqrt2-2)/(16+2\
   * (Theorem 4) Under the asymptotic forms, $A(x)\ge(8+o(1))\sqrt x/L^2$ from the Wilson mechanism alone, and $A(x)\sim(16+2\sqrt2)\sqrt x/L^2$ from all of them.
 
   Each hypothesis is checked separately against the data up to $10^{12}$. The three mechanisms match their models with ratios 0.996, 1.009 and 1.002. A positive answer would force the residues of $n!$ modulo the coprime moduli $n+1$ and $q$ to be almost exclusive at $-1$. In the data they are independent (ratio 0.985–1.007).
+
+* **Rigorous random model** ([RANDOM_MODEL.md](RANDOM_MODEL.md)). In the structured random model that keeps Wilson, the reflection orbits and Mordell's theorem, we prove $A^*(x)\sim(16+2\sqrt2)\sqrt x/L^2$ almost surely, with variance $O(\sqrt x/L^2)$. In the data, the two-prime terms deviate by $+0.54$ standard deviations from the model at $10^{12}$, and the three-prime terms give 204 observed against 217 predicted.
 
 Open directions: prove W(K, c) for some $K$ and $c>0$, i.e. a lower bound for solutions of $n!\equiv-1$ modulo $(n+1)q$; obtain any power-saving upper bound; extend the enumeration (the cost is linear in $x$).
 

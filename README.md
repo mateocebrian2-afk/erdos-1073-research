@@ -32,7 +32,9 @@ See [NOTE.md](NOTE.md). The prediction is heuristic. **The problem remains open.
 |---|---|---|---|---|---|
 | $A(x)$ | 131 | 719 | 4562 | 11602 | **29985** |
 
-**Side remark on #1072.** The same model predicts that the primes with $f(p)=p-1$ have density $\tfrac34e^{-3/4}\approx0.354$ among the primes, not $e^{-1}$. The observed value is 0.353 for $10^5\le p<10^6$.
+**Random-model theorem** ([RANDOM_MODEL.md](RANDOM_MODEL.md)). In a random model for the sets $N_p$ that keeps Wilson's theorem, the reflection orbits and Mordell's theorem, we prove that $A^*(x)\sim(16+2\sqrt2)\sqrt x/\log^2x$ almost surely, with Poisson-size fluctuations. The data at $10^{12}$ lie within $0.54$ standard deviations of the model for two-prime terms; three-prime terms give 204 observed against 217 predicted.
+
+**Side result on #1072** ([SIDE_1072.md](SIDE_1072.md)). The same model predicts the whole limiting distribution of $f(p)/p$, where $f(p)$ is the least $n$ with $p\mid n!+1$. The data for $p\le10^6$ match it to two or three decimal places in each class mod 4. Heuristically this answers #1072: there are infinitely many primes with $f(p)=p-1$ (density $\tfrac34e^{-3/4}=0.354$, against the $o(x/\log x)$ belief reported on the problem page), and $f(p)/p\not\to0$ on a density-one set.
 
 ## Files
 
@@ -46,6 +48,8 @@ See [NOTE.md](NOTE.md). The prediction is heuristic. **The problem remains open.
 | [heuristic2.py](heuristic2.py), [constant_check.py](constant_check.py) | model $M(x)$, $N_p$ statistics, comparison tables |
 | [incidences.c](incidences.c), [pigeonhole_check.py](pigeonhole_check.py) | incidence counts $I(N,Q)$ for the criterion |
 | [wilson_check.c](wilson_check.c), [mordell_primes.c](mordell_primes.c), [mechanism_check.py](mechanism_check.py), [hypothesis_check.py](hypothesis_check.py) | tests of the hypotheses of CONDITIONAL.md |
+| [model_terms.py](model_terms.py) | model expectation of three-prime terms and size of fluctuations |
+| [side_1072.py](side_1072.py) | distribution of $f(p)/p$ for problem #1072 |
 
 Build: `gcc -O3 -march=native -fopenmp -o enumerate enumerate.c -lm`.
 
