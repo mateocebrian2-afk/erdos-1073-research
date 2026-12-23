@@ -2,7 +2,7 @@
 
 [Problem 1073](https://www.erdosproblems.com/1073) asks: let $A(x)$ count the composite $u<x$ with $u\mid n!+1$ for some $n$. Is $A(x)\le x^{o(1)}$? The sequence is OEIS [A256519](https://oeis.org/A256519): 25, 121, 169, 437, 551, …
 
-> **Prior work (see [PRIOR_WORK.md](PRIOR_WORK.md)).** The upper bound $x/\sqrt{\log x\log\log x}$, the list to $10^{12}$ and the constant $16+2\sqrt2$ were obtained earlier by B. Jain (Zenodo, 12 Dec 2026). J. Rusakiewicz (21 Dec 2026) proved the stronger bound $A(x)\le(0.5926+o(1))x/\log x$ and extended the list to $10^{14}$. Their data agree with ours. On his data the model's two-prime count is within 0.11% at $10^{14}$.
+> **Prior work (see [PRIOR_WORK.md](PRIOR_WORK.md)).** The upper bound $x/\sqrt{\log x\log\log x}$, the list to $10^{12}$ and the constant $16+2\sqrt2$ were obtained earlier by B. Jain (Zenodo, 12 Dec 2026). J. Rusakiewicz (21 Dec 2026) proved the stronger bound $A(x)\le(0.5926+o(1))x/\log x$ and extended the list to $10^{14}$. Their data agree with ours. On his data the model's two-prime count is within 0.11% at $10^{14}$, and each of the three mechanisms within 0.6% (with our complete $N_p$ for $p\le10^7$).
 
 **Prediction: the answer is no** (as also predicted by Jain). A parameter-free random model gives
 $$A(x)\sim(16+2\sqrt2)\,\frac{\sqrt x}{(\log x)^2}.$$
@@ -54,6 +54,7 @@ See [NOTE.md](NOTE.md). The prediction is heuristic. **The problem remains open.
 | [heuristic2.py](heuristic2.py), [constant_check.py](constant_check.py) | model $M(x)$, $N_p$ statistics, comparison tables |
 | [incidences.c](incidences.c), [pigeonhole_check.py](pigeonhole_check.py) | incidence counts $I(N,Q)$ for the criterion |
 | [wilson_check.c](wilson_check.c), [mordell_primes.c](mordell_primes.c), [mechanism_check.py](mechanism_check.py), [hypothesis_check.py](hypothesis_check.py) | tests of the hypotheses of CONDITIONAL.md |
+| [np_scan.c](np_scan.c), [np_analysis.py](np_analysis.py), [Np_1e7.txt.gz](Np_1e7.txt.gz) | complete $N_p$ for $p\le10^7$ and the Mordell set to $1.414\cdot10^7$; tests of D\*, W\*, A\*, B\* to $10^{14}$ and of #1072 to $10^7$ |
 | [wilson_1e14.py](wilson_1e14.py) | out-of-sample test of the Wilson hypothesis W\* at $10^{13}$, $10^{14}$ |
 | [second_moment.py](second_moment.py) | clustering of terms by witness: observed and predicted dispersion |
 | [model_terms.py](model_terms.py) | model expectation of three-prime terms and size of fluctuations |

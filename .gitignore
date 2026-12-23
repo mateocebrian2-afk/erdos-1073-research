@@ -7,3 +7,6 @@ incidences
 wilson_check
 mordell_primes
 third_indices
+.np_chunks/
+np_scan
+.np_scan.log

@@ -147,14 +147,16 @@ The total is $(8\sqrt2-8)\sqrt x/L^2$. ∎
 | $10^{10}$ | 1916 / 1897.4 | 1.010 | 2366 / 2324.0 | 1.018 | 201 / 193.2 | 1.040 | 1.73% |
 | $10^{11}$ | 4796 / 4843.3 | 0.990 | 6163 / 6024.3 | 1.023 | 510 / 496.5 | 1.027 | 1.15% |
 | $10^{12}$ | 12565 / 12610.9 | 0.996 | 15901 / 15765.1 | 1.009 | 1292 / 1289.6 | 1.002 | 0.76% |
-| $10^{13}$ | 33138 / 33399.7 | 0.992 | | | | | |
-| $10^{14}$ | 89305 / 89751.2 | 0.995 | | | | | |
+| $10^{13}$ | 33138 / 33399.7 | 0.992 | 41821 / 41746.8 | 1.002 | 3411 / 3422.8 | 0.997 | |
+| $10^{14}$ | 89305 / 89751.2 | 0.995 | 112433 / 112118.0 | 1.003 | 9154 / 9211.8 | 0.994 | 0.33% |
 
-The rows for $10^{13}$ and $10^{14}$ are out of sample: they use J. Rusakiewicz's lists ([PRIOR_WORK.md](PRIOR_WORK.md)), with the model sum computed by [wilson_1e14.py](wilson_1e14.py) ([log](wilson_1e14.log)). A\* and B\* cannot be tested there yet, because they need $N_p$ for all $p\le10^7$ and $\mathcal Q_M$ up to $1.4\cdot10^7$. The Wilson counts run 0.4–0.8% below the model at all three points. The points are nested, so they are not independent; at $10^{14}$ the gap is 1.5 Poisson standard deviations, and less once clustering is counted.
+The rows for $10^{13}$ and $10^{14}$ are out of sample. They use J. Rusakiewicz's lists ([PRIOR_WORK.md](PRIOR_WORK.md)) and the complete sets $N_p$ for all primes $p\le10^7$ and $\mathcal Q_M$ up to $1.414\cdot10^7$, computed for this purpose by [np_scan.c](np_scan.c) (data: [Np_1e7.txt.gz](Np_1e7.txt.gz); analysis: [np_analysis.py](np_analysis.py), [log](np_analysis.log); the W column also by [wilson_1e14.py](wilson_1e14.py)). At $10^{14}$ the three mechanisms deviate by $-1.5$, $+0.9$ and $-0.6$ Poisson standard deviations, and their sum is within 0.09% of the model (211,081). The Wilson counts run 0.4–0.8% below the model at all three points. The points are nested and the counts cluster ([SECOND_MOMENT.md](SECOND_MOMENT.md)), so this is not significant.
+
+*Cross-check.* Every witness in Rusakiewicz's list to $10^{14}$ whose primes lie below $10^7$ was checked against our sets $N_p$: 326,522 checks, no failure. Our $N_p$ agree with the enumeration of this repository for all 78,330 primes $1000<p\le10^6$, and our $\mathcal Q_M$ with [mordell_primes.c](mordell_primes.c) up to $1.414\cdot10^6$.
 
 **D\*, D$_M$\*.**
-* Mean of $|N_p|-1$ over $30000\le p<10^6$: 1.2509, against 5/4.
-* Proportion of primes below $1.414\cdot10^6$ lying in $\mathcal Q_M$: 0.2501, against 1/4. This uses [mordell_primes.c](mordell_primes.c), which agrees with the enumeration for $q\le10^6$, apart from $q=7$, which the enumeration skips as too small to occur in a counted term.
+* Mean of $|N_p|-1$ over $30000\le p<10^6$: 1.2509; over $10^6\le p<3\cdot10^6$: 1.2472; over $3\cdot10^6\le p<10^7$: 1.2491. Model: 5/4.
+* Proportion of primes below $1.414\cdot10^6$ lying in $\mathcal Q_M$: 0.2501; below $10^7$: 0.2500; below $1.414\cdot10^7$: 0.2501. Model: 1/4. Among primes $q\equiv3\pmod4$ below $1.414\cdot10^7$ the share is 0.5001, which is the statement that $h(-q)\equiv1$ and $\equiv3\pmod4$ are equally frequent. This uses [mordell_primes.c](mordell_primes.c), which agrees with the enumeration for $q\le10^6$, apart from $q=7$, which the enumeration skips as too small to occur in a counted term.
 
 **O.**
 * Every term below $10^{11}$ has exactly one witness.
