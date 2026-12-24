@@ -20,6 +20,7 @@ The expected answer is **no**: $A(x)\sim(16+2\sqrt2)\sqrt x/\log^2x$ under a ran
 | Factorials modulo almost all primes (corollaries of Lemma T; **found earlier by philip-how, 19 Dec 2026**) | [FACTORIALS_MOD_P.md](FACTORIALS_MOD_P.md) | k3zksg |
 | Doubly forced family; "no" under Bateman–Horn plus a cube-root condition | [JACOBI_FAMILY.md](JACOBI_FAMILY.md) | xuwyyx |
 | Proposition C: $((q-1)/3)!\equiv1$ iff $B_{2,\chi}\equiv\chi(3)\pmod 3$ (a Bernoulli-number criterion; not a class-number condition) | [JACOBI_FAMILY.md](JACOBI_FAMILY.md) | k3zksg |
+| Proposition D: every known tool (Wilson, reflection, forced indices, small rows, all size constraints) is compatible with $A(x)=x^{o(1)}+A_{\rm forced}(x)$, $A_{\rm forced}\le x^{1/4+o(1)}$; no shifted third index | [BARRIER_NO.md](BARRIER_NO.md) | no |
 | Incidence criterion, $W(K,c)$ criterion, special indices, lemma of eighths | [PIGEONHOLE.md](PIGEONHOLE.md), [CONDITIONAL.md](CONDITIONAL.md), [SPECIAL_INDICES.md](SPECIAL_INDICES.md) | hqfz4c, xuwyyx |
 
 All results are collected, with proofs, in [paper/erdos1073.pdf](paper/erdos1073.pdf).
@@ -38,6 +39,8 @@ All results are collected, with proofs, in [paper/erdos1073.pdf](paper/erdos1073
 * Tying the cube root $\chi(((q-1)/3)!)$ to the argument of the cubic Gauss sum $g(\chi)$ (which would turn Proposition C into a Heath-Brown–Patterson-type statement): the two are independent on the 397 level-0 primes below $10^8$ ([gauss_cube.log](gauss_cube.log)).
 * A barrage of fractions $r(p-1)$ with denominator $\le60$ as forced witnesses: no new mechanism beyond Wilson, Mordell, and the third and sixth indices.
 * The other two doubly forced families: each needs two non-standard conditions.
+* Shifted third indices $\frac{2(q-1)}3+j$, $j\ne0$ fixed: finitely many primes each (BARRIER_NO.md §2), so W×T cannot be widened to a two-parameter family.
+* Stewart's least-prime-factor theorem, large sieve, Chebyshev/Hooley mass arguments, Alford–Granville–Pomerance analogy: none produces two small prime factors of the same $n!+1$ (BARRIER_NO.md §4).
 
 ## Related problems and other repositories
 
