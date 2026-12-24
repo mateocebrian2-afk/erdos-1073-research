@@ -223,7 +223,7 @@ We first guessed that a prime $\ell\mid M$ with $\ell\not\equiv\pm1\pmod9$ is au
 
 ## 7. Next steps
 
-1. Try to transport the Koymans–Uttenthal spin sieve to $\chi_9(\bar\pi)$ over $\mathbb Q(\zeta_9)$. This would give the density $1/3$ of $c(q)=0$ on $q\equiv1\pmod9$ (Weston–Zaurova, $m=9$). By their remark it would presumably be conditional on a short-character-sum hypothesis.
+1. (Done conditionally in [SPIN9.md](SPIN9.md): density $1/3$ under the cubic Conjecture $C_6$.) Transport the Koymans–Uttenthal spin sieve to $\chi_9(\bar\pi)$ over $\mathbb Q(\zeta_9)$. This would give the density $1/3$ of $c(q)=0$ on $q\equiv1\pmod9$ (Weston–Zaurova, $m=9$). By their remark it would presumably be conditional on a short-character-sum hypothesis.
 2. Explain the residual deficit of $r$ outside the three thin sets.
 3. Case (ii): no approach is in sight.
 

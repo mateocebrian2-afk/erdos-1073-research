@@ -1,0 +1,45 @@
+sanity reciprocity (x,y = 1 mod 27): 40/40
+sanity equivariance: 40/40
+prime degrees: {2: [6], 5: [6], 7: [3, 3], 11: [6], 13: [3, 3], 17: [2, 2, 2], 19: [1, 1, 1, 1, 1, 1], 37: [1, 1, 1, 1, 1, 1], 53: [2, 2, 2], 71: [2, 2, 2], 73: [1, 1, 1, 1, 1, 1]}
+
+T1: Prop 2 with nu divisible by sigma_8(mu)
+  N(mu)=349119559 N(nu)=14928160993551788131 : [mu nu]=None  [mu]=0 [nu]=None  (s5mu s2mu^2/nu)_9^3 exponent=3
+  N(mu)=107672432977 N(nu)=796541094113722182307 : [mu nu]=None  [mu]=6 [nu]=0  (s5mu s2mu^2/nu)_9^3 exponent=3
+  N(mu)=204704020369 N(nu)=70854204822066194059 : [mu nu]=None  [mu]=0 [nu]=3  (s5mu s2mu^2/nu)_9^3 exponent=6
+  N(mu)=20718428347 N(nu)=144781798842360172711 : [mu nu]=None  [mu]=3 [nu]=6  (s5mu s2mu^2/nu)_9^3 exponent=6
+  N(mu)=6508072171 N(nu)=84642700810650670333 : [mu nu]=None  [mu]=3 [nu]=3  (s5mu s2mu^2/nu)_9^3 exponent=0
+
+T2: Prop 2, kappa constant on classes mod 81 (gcd(N mu, N nu)=1)
+  class 0, perturb mod 81: 12 pairs, kappa exponents [6]
+  class 0, perturb mod 27: 12 pairs, kappa exponents [6]
+  class 1, perturb mod 81: 12 pairs, kappa exponents [3]
+  class 1, perturb mod 27: 12 pairs, kappa exponents [3]
+  class 2, perturb mod 81: 12 pairs, kappa exponents [3]
+  class 2, perturb mod 27: 12 pairs, kappa exponents [3]
+  class 3, perturb mod 81: 12 pairs, kappa exponents [3]
+  class 3, perturb mod 27: 12 pairs, kappa exponents [3]
+  class 4, perturb mod 81: 12 pairs, kappa exponents [6]
+  class 4, perturb mod 27: 12 pairs, kappa exponents [6]
+  class 5, perturb mod 81: 12 pairs, kappa exponents [6]
+  class 5, perturb mod 27: 12 pairs, kappa exponents [6]
+  T2 mod-81 constancy: True
+
+T3: Prop 4, [g]/(g/c2)_3^2 constant for a in a fixed class mod 81; general beta
+  beta=[0, 5, 1, 3, -6, 3] deg(c2)=[1] deg(c8)=[2, 2]: a=52 mod 81: 46 values, ratios [3]; vanishing 4 (violations 0); mod 27 ratios [3]
+  beta=[0, 3, 0, 1, 5, -3] deg(c2)=[1] deg(c8)=[2]: a=46 mod 81: 50 values, ratios [3]; vanishing 0 (violations 0); mod 27 ratios [3]
+  beta=[0, -1, 6, 1, 0, 0] deg(c2)=[1] deg(c8)=[1, 1]: a=22 mod 81: 48 values, ratios [0]; vanishing 2 (violations 0); mod 27 ratios [0]
+  beta=[0, 0, 6, 6, -6, 6] deg(c2)=[6] deg(c8)=[6]: a=16 mod 81: 25 values, ratios [6]; vanishing 25 (violations 0); mod 27 ratios [6]
+  beta=[0, 5, -3, -1, -2, -2] deg(c2)=[1, 1] deg(c8)=[1, 1]: a=41 mod 81: 47 values, ratios [6]; vanishing 3 (violations 0); mod 27 ratios [6]
+  beta=[0, 5, 3, 5, 0, 1] deg(c2)=[1, 1] deg(c8)=[1, 1]: a=21 mod 81: 48 values, ratios [0]; vanishing 2 (violations 0); mod 27 ratios [0]
+  beta=[0, 4, 5, -6, 6, 3] deg(c2)=[1] deg(c8)=[1, 1]: a=43 mod 81: 49 values, ratios [3]; vanishing 1 (violations 0); mod 27 ratios [3]
+  beta=[0, 3, -5, -5, -5, 4] deg(c2)=[1, 1, 1] deg(c8)=[1, 1]: a=57 mod 81: 47 values, ratios [3]; vanishing 3 (violations 0); mod 27 ratios [3]
+  prime degrees occurring in c2/c8: [1, 2, 6]
+
+T4: Prop 4 with gamma = 1 mod 27 (beta = 0 mod 27 required for that)
+  beta=[0, 0, 27, -54, -27, -54]: 30 values, ratios [0], deg(c2)=[1]
+  beta=[0, 54, -27, -54, 0, 0]: 30 values, ratios [0], deg(c2)=[1]
+  beta=[0, 27, -54, -27, 0, 54]: 29 values, ratios [0], deg(c2)=[1]
+  beta=[0, -54, 0, -27, 0, 0]: 28 values, ratios [0], deg(c2)=[1]
+
+T5: corrected Prop 2 (indicator of (nu, sigma_8 mu) = 1), mu, nu = 1 mod 27, norms allowed to share primes
+  T5: 80/80 pairs agree (42 with gcd(N mu, N nu) > 1, 13 with (nu, sigma_8 mu) != 1)

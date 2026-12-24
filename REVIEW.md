@@ -102,3 +102,21 @@ A second fresh subagent reviewed the revised CUBE_ROOT.md. It found **no mathema
 19. JACOBI_FAMILY.md: the Stickelberger congruence there holds modulo $\bar{\mathfrak P}^{m+1}$, not $\lambda^{m+1}$. Fixed.
 
 No objection remains open.
+
+## Round 6 (24 December 2026): SPIN9.md
+
+A fresh subagent reviewed SPIN9.md (spin over $\mathbb Q(\zeta_9)$, type I/II, conditional Theorem B) without our verdict, with its own ninth-power-symbol code at primes of every degree (kept as `spin9_z9.py`, `spin9_tests.py`). Objections and resolution:
+
+1. **[ERROR] Proposition 2 was false as stated.** When $(\nu,\sigma_8\mu)\ne1$, $(\sigma_8\mu/\nu)_9^9=0$, not 1, so $\Phi=0$ while the stated formula is nonzero. An explicit counterexample with $\mu,\nu\equiv1\pmod{27}$ is given in `spin9_tests.log`, T1. Fixed: $\Phi=\kappa\cdot\mathbf 1_{(\nu,\sigma_8\mu)=1}\cdot(\sigma_5\mu\sigma_2\mu^2/\nu)_3$ for all $\mu,\nu$ prime to 3; Proposition 3 now uses the kernel $\tilde\gamma$ with the indicator. That kernel is still bimultiplicative, periodic modulo $N(\mu)$, and principal exactly when $\gamma$ is. Checked by T5 (80/80 pairs, 13 with $(\nu,\sigma_8\mu)\ne1$).
+2. *Status and checks overstated.* The checks are now described exactly (859 checks on 331 prime ideals; the classes used), and the referee's extended checks are added (T2–T4: general classes mod 81, primes of degree 2 and 6, $\mathfrak P=\sigma_8\mathfrak P$).
+3. *§5.2 step 1: large divisors were split by $N\mathfrak d$.* Now split by $d_{\mathfrak d}=\mathfrak d\cap\mathbb Z$. It is also explained why coprimality with $\mathfrak c_{\sigma_2}$ is covered by $\mathfrak c_{\sigma_5}$.
+4. *Real $\beta$ ($\sigma_8\beta=\beta$).* Now excluded from Proposition 4 and treated separately ($[\gamma]=0$ unless $\gamma$ is a unit; $\ll X^{1/3}$ such $\beta$).
+5. *Exponent bookkeeping.* $\theta$, $\delta_0$, $D$ are fixed, and $\delta_1=\min(\theta,\delta/12,\delta_0/6)$. While fixing this we found an error of our own: the number of progressions is $\le\tau(\mathfrak c)s(\beta)$, not the modulus $R$. Corrected; the saving $X^{1/6-\delta/12}$ needs $\delta_0\le\delta/12$.
+6. *Citation for "$O(1)$ intervals".* Now KU Lemma 3.5(2) and Koymans–Milovic 2019.
+7. *Lattice step.* $[\mathcal O_M^0:\Lambda]=3$ is stated; the inert case ($\mathfrak a=p\mathcal O_M$, index $p^5$) is stated; the remark on FU is rephrased as a structural difference, not a simplification of their argument.
+8. *Overclaims.* "Assuming $C_6$" is replaced throughout by "conditional on $C_6$ and on completing §5.2"; "$C_6$ is sufficient, not necessary".
+9. *§6 large sieve.* Rephrased: higher moments beat the trivial bound only for a common shift; the obstruction is the $\beta$-dependent shifts.
+10. *§6 reason.* Now: in KU both elements of $\sigma H$ have order 2, so each $\mathfrak c_\rho$ descends; here $\sigma_2,\sigma_5$ have order 6 and $\mathfrak c_{\sigma_2}$ is stable under no nontrivial automorphism.
+11. *"Excluded by KU".* Corrected: $m=9$ is outside KU's scope (their conjecture assumes $m$ coprime to $w_K$); the right reference is Weston–Zaurova Conj. 3.1 with Prop. 3.3(4).
+12. *Citations.* KU's remark on higher $m$ is quoted; Koymans–Milovic (2019, 2021), Heath-Brown's cubic large sieve and FU Thm. 6.1 are cited; the note on sieve weights is added.
+13. *Minor.* $\kappa'=1$ for $\gamma\equiv1\pmod{27}$ is stated; $|I(\beta)|\ll X^{1/6}$.
