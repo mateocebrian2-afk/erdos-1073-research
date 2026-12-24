@@ -14,10 +14,10 @@ The expected answer is **no**: $A(x)\sim(16+2\sqrt2)\sqrt x/\log^2x$ under a ran
 
 | Result | File | Submitted |
 |---|---|---|
-| Theorem T: $\sum_{p<Y}|N_p|\ll Y^{8/5}$, $A(x)\le(0.537960+o(1))x/\log x$ | [UPPER_BOUND.md](UPPER_BOUND.md) | ffvjqc |
+| Theorem T: $\sum_{p<Y}|N_p|\ll Y^{8/5}$, $A(x)\le(0.537960+o(1))x/\log x$ (**found earlier by philip-how, 17–21 Dec 2026**) | [UPPER_BOUND.md](UPPER_BOUND.md) | ffvjqc |
 | Structured two-prime terms $O(x^{4/5}(\log x)^{1/5})$ | [UPPER_BOUND.md](UPPER_BOUND.md) | ffvjqc |
 | Proposition B: $3/5$ is the limit of arguments that use only the size constraints (T), (S), (A), (A′), (W) | [UPPER_BOUND.md](UPPER_BOUND.md) | k3zksg |
-| Factorials modulo almost all primes (corollaries of Lemma T) | [FACTORIALS_MOD_P.md](FACTORIALS_MOD_P.md) | k3zksg |
+| Factorials modulo almost all primes (corollaries of Lemma T; **found earlier by philip-how, 19 Dec 2026**) | [FACTORIALS_MOD_P.md](FACTORIALS_MOD_P.md) | k3zksg |
 | Doubly forced family; "no" under Bateman–Horn plus a cube-root condition | [JACOBI_FAMILY.md](JACOBI_FAMILY.md) | xuwyyx |
 | Proposition C: $((q-1)/3)!\equiv1$ iff $B_{2,\chi}\equiv\chi(3)\pmod 3$ (a Bernoulli-number criterion; not a class-number condition) | [JACOBI_FAMILY.md](JACOBI_FAMILY.md) | k3zksg |
 | Incidence criterion, $W(K,c)$ criterion, special indices, lemma of eighths | [PIGEONHOLE.md](PIGEONHOLE.md), [CONDITIONAL.md](CONDITIONAL.md), [SPECIAL_INDICES.md](SPECIAL_INDICES.md) | hqfz4c, xuwyyx |
@@ -38,6 +38,10 @@ All results are collected, with proofs, in [paper/erdos1073.pdf](paper/erdos1073
 * Tying the cube root $\chi(((q-1)/3)!)$ to the argument of the cubic Gauss sum $g(\chi)$ (which would turn Proposition C into a Heath-Brown–Patterson-type statement): the two are independent on the 397 level-0 primes below $10^8$ ([gauss_cube.log](gauss_cube.log)).
 * A barrage of fractions $r(p-1)$ with denominator $\le60$ as forced witnesses: no new mechanism beyond Wilson, Mordell, and the third and sixth indices.
 * The other two doubly forced families: each needs two non-standard conditions.
+
+## Related problems and other repositories
+
+See [RELATED_PROBLEMS.md](RELATED_PROBLEMS.md) (24 December 2026): the neighbouring Erdős problems (#1072, #1074, #1058, #977, #478, #398, #1057) and what their solutions do and do not give for #1073, and other GitHub repositories, in particular philip-how/number-theory-proofs, which has our Theorem T first.
 
 ## References used
 

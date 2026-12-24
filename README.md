@@ -2,7 +2,7 @@
 
 [Problem 1073](https://www.erdosproblems.com/1073) asks: let $A(x)$ count the composite $u<x$ with $u\mid n!+1$ for some $n$. Is $A(x)\le x^{o(1)}$? The sequence is OEIS [A256519](https://oeis.org/A256519): 25, 121, 169, 437, 551, …
 
-> **Prior work (see [PRIOR_WORK.md](PRIOR_WORK.md)).** The upper bound $x/\sqrt{\log x\log\log x}$, the list to $10^{12}$ and the constant $16+2\sqrt2$ were obtained earlier by B. Jain (Zenodo, 12 Dec 2026). J. Rusakiewicz (21 Dec 2026) proved the stronger bound $A(x)\le(0.5926+o(1))x/\log x$ and extended the list to $10^{14}$. Their data agree with ours. On his data the model's two-prime count is within 0.11% at $10^{14}$, and each of the three mechanisms within 0.6% (with our complete $N_p$ for $p\le10^7$).
+> **Prior work (see [PRIOR_WORK.md](PRIOR_WORK.md)).** The triple–resultant average bound (our Theorem T), the constant $0.538$ and the almost-all statements were obtained first, between 17 and 21 December 2026, in the AI-assisted notes of [github.com/philip-how/number-theory-proofs](https://github.com/philip-how/number-theory-proofs). Ours are independent, later rediscoveries. The upper bound $x/\sqrt{\log x\log\log x}$, the list to $10^{12}$ and the constant $16+2\sqrt2$ were obtained earlier by B. Jain (Zenodo, 12 Dec 2026). J. Rusakiewicz (21 Dec 2026) proved the stronger bound $A(x)\le(0.5926+o(1))x/\log x$ and extended the list to $10^{14}$. Their data agree with ours. On his data the model's two-prime count is within 0.11% at $10^{14}$, and each of the three mechanisms within 0.6% (with our complete $N_p$ for $p\le10^7$).
 
 **Prediction: the answer is no** (as also predicted by Jain). A parameter-free random model gives
 $$A(x)\sim(16+2\sqrt2)\,\frac{\sqrt x}{(\log x)^2}.$$

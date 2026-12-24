@@ -36,7 +36,7 @@
 \begin{abstract}
 Let $A(x)$ be the number of composite $u<x$ that divide $n!+1$ for some $n$. Erd\H{o}s asked whether $A(x)\le x^{o(1)}$. We do not settle the question; this paper collects what we can prove and what we can measure about it.
 
-On the side of upper bounds we show, without any hypothesis, that $\sum_{p<Y}\#\{n<p:\ n!\equiv-1\pmod p\}\ll Y^{8/5}(\log Y)^{-4/5}$, against $Y^{5/3}$ from Stewart's lemma. The proof bounds triples of consecutive solutions of $n!\equiv\lambda\pmod p$ by resultants of fixed polynomials, on average over primes. Combined with a reduction of Rusakiewicz, this gives $A(x)\le(0.537960\ldots+o(1))\,x/\log x$. It also gives the bound $O(x^{4/5}(\log x)^{1/5})$ for every family of two-prime terms whose witness determines one of the primes, and statements about $n!\bmod p$ for almost all primes $p$. We show that the exponent $8/5$ is the limit of any argument that uses only sizes: of these resultants, of the integers behind Stewart's lemma and its average, and of $n!+1$.
+On the side of upper bounds we show, without any hypothesis (as was found earlier, independently, in AI-assisted notes on GitHub), that $\sum_{p<Y}\#\{n<p:\ n!\equiv-1\pmod p\}\ll Y^{8/5}(\log Y)^{-4/5}$, against $Y^{5/3}$ from Stewart's lemma. The proof bounds triples of consecutive solutions of $n!\equiv\lambda\pmod p$ by resultants of fixed polynomials, on average over primes. Combined with a reduction of Rusakiewicz, this gives $A(x)\le(0.537960\ldots+o(1))\,x/\log x$. It also gives the bound $O(x^{4/5}(\log x)^{1/5})$ for every family of two-prime terms whose witness determines one of the primes, and statements about $n!\bmod p$ for almost all primes $p$. We show that the exponent $8/5$ is the limit of any argument that uses only sizes: of these resultants, of the integers behind Stewart's lemma and its average, and of $n!+1$.
 
 On the side of a negative answer we give two criteria: the answer is no as soon as $(p-1)!\equiv-1\pmod q$ for $y^{c}$ pairs of primes $p\le y<q\le y^{K}$, or as soon as $n!+1$ has on average slightly more than one prime factor below $n^K$. We also exhibit a family in which both congruences are forced by structure, which reduces a negative answer to the Bateman--Horn conjecture for two quadratics plus a condition at a single prime.
 
@@ -59,13 +59,14 @@ The following was known before this paper, as far as we are aware.
 \item The elementary bound $A(x)\le(1+o(1))\,x/\log\log x$, and certified values up to $2\cdot10^8$ \cite{EPAD}. (In the other direction, Lemma~\ref{lem:wilsonpairs} below gives $A(x)\gg\log x/(\log\log x)^2$.)
 \item B.~Jain \cite{Ja26}: $A(x)\ll x/\sqrt{\log x\log\log x}$, the complete list of the $29{,}985$ composite $u<10^{12}$, and the conjecture $A(x)\sim(16+2\sqrt2)\sqrt x/(\log x)^2$.
 \item J.~Rusakiewicz \cite{Ru26}: $A(x)\le(0.592551\ldots+o(1))\,x/\log x$, the complete list up to $10^{14}$ ($A(10^{14})=211{,}588$), and the observation that the model of Beeren, Harvey and Trudgian \cite{BHT} for $n!\equiv+1$ transfers to $g(p)$.
+\item The AI-assisted notes \cite{PH26} (17--21 December 2026): the triple--resultant average bound of Lemma~\ref{lem:T} and Theorem~\ref{thm:T} (modulo every prime power), the statements for almost all primes of Corollary~\ref{cor:almostall}, and the constant $0.538$ of Corollary~\ref{cor:constant}. We found these independently and later, and do not claim them.
 \item Stewart \cite{St04}: an interval of length $N$ contains $\ll N^{2/3}$ solutions of $n!\equiv\lambda\pmod p$; hence $g(p)\ll p^{2/3}$ and $G(Y)\ll Y^{5/3}/\log Y$. See also Garaev, Luca and Shparlinski \cite{GLS}.
 \end{itemize}
 The present paper was written independently of \cite{Ja26} at first. Our upper bound of the same order as Jain's, our list up to $10^{12}$, and our form of the conjectured constant coincide with his and are not claimed here. Our list agrees term by term with those of \cite{Ja26,Ru26}.
 
 \subsection*{Results}
 \begin{enumerate}[leftmargin=*,label=(\roman*)]
-\item \emph{An average form of Stewart's bound} (Theorem~\ref{thm:T}). For $1\le M\le2Q$,
+\item \emph{An average form of Stewart's bound} (Theorem~\ref{thm:T}; found first in \cite{PH26}). For $1\le M\le2Q$,
 \[
 \sum_{Q<p\le2Q}\ \max_{\lambda,I}\#\{n\in I:\ n!\equiv\lambda\pmod p\}\ll\frac{(MQ)^{4/5}}{(\log Q)^{4/5}}+\frac{Q}{\log Q},
 \]
@@ -150,7 +151,7 @@ The bound of Lemma~\ref{lem:T}(2) does not depend on $\lambda$ or $I$, and it in
 Take $H=\lceil(MQ/\log Q)^{1/5}\rceil$. Since $MQ\le2Q^2$, $\log(3H+2)\ll\log Q$, and both main terms are $\ll(MQ)^{4/5}(\log Q)^{-4/5}$. For $G(Y)$ take $I=[0,p-1]$, $\lambda=-1$, $M=2Q$, and sum over dyadic blocks.
 \end{proof}
 
-For a single prime the bound is useless, since $v_p(R_{h,h'})$ can be as large as $\log|R_{h,h'}|/\log p$; Stewart's bound remains the best individual one. The gain comes from the rarity of large valuations among the primes of $(Q,2Q]$. Averaging over primes is not new for these polynomials: Klurman and Munsch \cite{KM17} average the number of roots of $F_h$ modulo $p$, using the prime ideal theorem, to show that $n!$ misses many residues on average. We do not know of earlier almost-all results on multiplicities or on distinct values in short intervals. The same device gives such statements for almost all primes.
+For a single prime the bound is useless, since $v_p(R_{h,h'})$ can be as large as $\log|R_{h,h'}|/\log p$; Stewart's bound remains the best individual one. The gain comes from the rarity of large valuations among the primes of $(Q,2Q]$. Averaging over primes is not new for these polynomials: Klurman and Munsch \cite{KM17} average the number of roots of $F_h$ modulo $p$, using the prime ideal theorem, to show that $n!$ misses many residues on average. The triple--resultant argument, with these consequences for almost all primes, appeared first in \cite{PH26}. The same device gives:
 
 \begin{corollary}\label{cor:almostall}
 Let $Q$ be large.
@@ -622,6 +623,8 @@ All mathematics, code, computations and text in this paper were produced by Clau
 \bibitem{Ja26} B. Jain, preprint, Zenodo, doi:10.5281/zenodo.25141004 (12 December 2026).
 
 \bibitem{Mo61} L. J. Mordell, \emph{The congruence $((p-1)/2)!\equiv\pm1\pmod p$}, Amer. Math. Monthly 68 (1961), 145--146.
+
+\bibitem{PH26} philip-how, \emph{number-theory-proofs} (AI-assisted proof notes), \url{https://github.com/philip-how/number-theory-proofs}: \texttt{proofs/factorial-residue-fibre-average.md} (17 December 2026), \texttt{factorial-average-residue-multiplicity-resultants.md} (19 December 2026), \texttt{factorial-composite-divisor-count.md} (21 December 2026).
 
 \bibitem{Repo} M. Cebri\'an Fraile, \emph{erdos-1073-research}, \url{https://github.com/mateocebrian2-afk/erdos-1073-research}.
 

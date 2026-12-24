@@ -108,6 +108,8 @@ In each case there are at most $n^{s-2}$ choices of the middle factors. This giv
 
 Stewart's argument uses *pairs* of consecutive solutions. A pair at gap $h$ makes the smaller one a root of $F_h(X)=(X+1)\cdots(X+h)-1$, and for a single prime the bound $h$ on the number of roots cannot be improved. A *triple* of consecutive solutions is a common root of two such polynomials, so the prime must divide their resultant, which is a fixed nonzero integer. A fixed integer has few prime factors in $(Q,2Q]$, so on average over primes this is much stronger.
 
+> **Priority.** The triple–resultant argument and its average bound (Lemma T, Theorem T) appear first in the AI-assisted note `proofs/factorial-residue-fibre-average.md` of [github.com/philip-how/number-theory-proofs](https://github.com/philip-how/number-theory-proofs) (17 December 2026), modulo every prime power. The constant $0.538$ appears in `proofs/factorial-composite-divisor-count.md` (21 December 2026). We found these independently on 23 December and learned of them on 24 December.
+
 **Lemma T (23 December 2026).** For $h,h'\ge1$ let $R_{h,h'}=\mathrm{Res}\big(F_h(X),\,F_{h'}(X+h)\big)$.
 1. $R_{h,h'}\ne0$, and $\log|R_{h,h'}|\le h\big(h'\log(2h+h'+2)+1\big)$.
 2. Let $p$ be prime, $\lambda\not\equiv0\pmod p$, and $I\subseteq[0,p-1]$ a set of $M$ consecutive integers. Then for every $H\ge1$
