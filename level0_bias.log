@@ -1,0 +1,6 @@
+1128 level-0 primes q < 1.005e9 (all odd s < 12200 with q prime); c=0 for 365
+of which 197 with p = (9s^2+1)/2 also prime; c=0 for 55 of these
+s mod  3: chi2 =   4.13, dof =  2, p = 0.13
+s mod  9: chi2 =   9.87, dof =  8, p = 0.27
+s mod 27: chi2 =  23.79, dof = 26, p = 0.59
+s mod 81: chi2 =  87.16, dof = 80, p = 0.27

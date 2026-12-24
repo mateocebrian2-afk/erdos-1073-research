@@ -146,3 +146,29 @@ A new subagent, not told our verdict, re-checked SPIN9.md after round 6. It rera
 19. *Structure.* Split into Theorem B (rigorous reduction: (I) ⇒ density 1/3) and Proposition 5 (outline: $C_6$ ⇒ (I)), plus a Corollary.
 
 No objection remains open. The remaining condition is mathematical, not editorial: $C_6$, and the line-by-line proof of Proposition 5.
+
+## Round 8 (24 December 2026): LEVEL0_UNITS.md
+
+A new subagent, not told our verdict, refereed LEVEL0_UNITS.md, reran the scripts and wrote its own exact checks in $\mathcal O_{K_q}$ (178 primes up to 2500 for Theorem 1; exact unit identities for level-0 primes up to 13669; mpmath for larger ones).
+
+**Verdict: no error in the core mathematics.** Proposition 1 (sign included), Theorem 1, Corollary 2, the criterion and the index formula were found correct, and the logs reproduce. Objections and resolution:
+
+1. *Units claimed as new are classical.* The level-0 fields are Shanks's simplest cubic fields $L_m$, $m=(27s-3)/2\equiv12\pmod{27}$. We verified that $\varpi_2/\varpi_0$ (or its inverse) is a root of $f_m$ for all 55 primes; this is now an assertion in `level0_units.py`. We cite Lettl (1986), E. Lehmer (1988) and Hoshi–Iida (2026). The novelty claim is restricted to Theorem 1 and the mod-3 criterion.
+2. *Hypothesis $u\in W$ silently dropped.* Resolved more strongly than the referee proposed. New Lemma 3: $E/\{\pm1\}$ is free over $\mathbb Z[\omega]$, and $r(w_0)=\omega_1\ne1$ forces $3\nmid k=[E:W]$. So Theorem 4 holds unconditionally in $\mathbb Z[\omega]_{(1-\omega)}$; at $q=7$, $k=13$.
+3. *Index citation; $\vartheta_i\notin K_q$.* Clarified: $\vartheta_i/\vartheta_0=\pm N(\xi_a)\in K_q$, while $\vartheta_0\vartheta_1\vartheta_2=\sqrt q$. The index statements are restated for $\langle\vartheta_i/\vartheta_0\rangle$ (index $h_q$) and for Sinnott's $\langle\theta_i/\theta_j\rangle$ (index $4h_q$).
+4. *Remark in §2 false for $q\equiv1\pmod 9$.* Restricted to $q\not\equiv1\pmod 9$.
+5. *"Class number with an argument" overstated.* Now explicit: $\gamma'\equiv-1\pmod{1-\omega}$ always, and $\gamma'$ depends on the pairing of the $\theta$- and $\varpi$-families, so the criterion is an alignment statement. Restated with $\gamma'=\gamma_2/2$ ($N\gamma'=h_q/k$); (CR) iff $\gamma'\equiv-1\pmod3$.
+6. *§5 logic and proportions.* The hypothesis of JACOBI_FAMILY Thm 2 is now quoted exactly (it requires $p$ prime too). The split is Bateman–Horn plus a proportion $\ge S^{-o(1)}$, and the pair proportions 55/197 and 92/278 are given.
+7. *"Exact analogue of Mordell and Chowla".* Now "a cubic analogue of Chowla's theorem".
+8. *Proof details.* Added the invertibility of $k!$, the zero constant term, the leading coefficient $1/m!$, and $J\equiv-1\pmod 3$ (Ireland–Rosen).
+9. *Integrality.* The congruence is stated in $\mathbb Z[\zeta]_{(\lambda)}$.
+10. *Module statements.* Statements about $\langle\pm\varepsilon\rangle$ and the indices are now made in $E/\{\pm1\}$.
+11. *Class-number tables.* Now cited: Hoshi–Iida list $h=1,1,4,4,7,7,28$ for $q=61,\dots,4219$, equal to $N(\gamma')$ in our log, so $k=1$ there. The unrecorded Minkowski remark is removed.
+12. *Quadratic table.* Williams's formula, Mordell's $p>3$ and the references are added; $\theta$ is no longer used undefined in the quadratic paragraph; $k$ is defined.
+13. *Novelty of Theorem 1.* Hedged, with a pointer to Ankeny–Artin–Chowla-type congruences (Feng, Jakubec, Marko).
+14. *§4 precision.*
+    - The "no bias" claim is now backed by `level0_bias.py` ($\chi^2$ $p=0.13,0.27,0.59,0.27$).
+    - The criterion check is labelled a consistency check.
+    - The script now asserts its norm checks.
+    - The "no formula from the proof" wording is corrected.
+    - The growth remark is removed.
