@@ -31,7 +31,7 @@ All results are collected, with proofs, in [paper/erdos1073.pdf](paper/erdos1073
 
 ## Failed attempts (do not repeat)
 
-* Improving the exponent $3/5$ with size information alone: impossible (Proposition B; random sets satisfying every size constraint reach $0.38\,Q^{8/5}(\log Q)^{-4/5}$ for $Q=10^5,10^6,10^7$).
+* Improving the exponent $3/5$ with size information alone: impossible (Proposition B; random sets satisfying all the size constraints used in this work, namely (T), (S), (A) and (A′), reach $0.37$–$0.38\,Q^{8/5}(\log Q)^{-4/5}$ for $Q=10^5,10^6$).
 * Lai/Stewart-type arguments for small prime factors of $n!+1$: they give one small prime per $n$, never two.
 * Using Theorem T to improve the incidence criterion: no gain.
 * Rules for the cube root $((q-1)/3)!$ in terms of cubic residue symbols of small primes of $\mathbb Z[\omega]$ (norm $\le200$) or of simple expressions in $s$: none; the data behave like random labels.
@@ -46,4 +46,4 @@ Erdős–Stewart (1976) and Stewart (2004) on the prime factors of $n!+1$; Garae
 ## Next concrete step
 
 1. Adversarial review of Propositions B and C and of the corollaries in FACTORIALS_MOD_P.md (round 1 done, [REVIEW.md](REVIEW.md); objections resolved; round 2 on the revised texts), then submit them to erdosproblemaday.com as an update.
-2. (Done, negative: the cube root is independent of the Gauss-sum argument. Also, the criterion is invisible to class groups, so Cohen–Lenstra-type heuristics do not apply.) Remaining direction for the cube root: the condition $B_{2,\chi}\equiv\chi(3)\pmod 3$ is a statement about $L_3(0,\chi)$ modulo 3 for the 3-adic $L$-function of the real cubic field of conductor $q$; look for results on the distribution of such values (Iwasawa $\lambda$-, $\mu$-invariants, or the reduction mod 3 of Stickelberger-type elements) over families of cubic fields.
+2. (Done, negative: the cube root is independent of the Gauss-sum argument. Also, the criterion is invisible to class groups, so Cohen–Lenstra-type heuristics do not apply.) Remaining direction for the cube root: note that $B_{2,\chi}\equiv-\chi(3)T\pmod3$ is elementary, so the $L(-1,\chi)$ form adds no new handle. The condition is the residue mod 3 of the incomplete character sum $\sum_{a<q/3}\chi(a)$ along a quadratic family. Results on the distribution of $\sum_{a<q/3}\chi(a)$ (or of $L(1,\bar\chi\psi)$ times the Gauss sum) in residue classes, over cubic characters, would be the place to look; we know of none.

@@ -1,9 +1,9 @@
-"""A cubic analogue of Mordell's theorem for the level-0 Jacobi primes q = (27 s^2 + 1)/4 (JACOBI_FAMILY.md).
+"""Proposition C (a Bernoulli-number criterion for the cube root) for the level-0 Jacobi primes q = (27 s^2 + 1)/4 (JACOBI_FAMILY.md).
 For such q (always q = 7 mod 27), with chi a cubic character mod q and N_j = #{0<a<q/3 : chi(a) = w^j}:
     ((q-1)/3)! = 1 (mod q)   <=>   N_1 = N_2 (mod 3)   <=>   T := sum_{0<a<q/3} chi(a)  lies in  Z + 3 Z[w].
 Checks (1) the criterion against the direct factorial values in jf_12000.txt, and (2) the Dirichlet identity
     T = (sqrt(3)/(2 pi)) tau(chi) L(1, conj(chi) psi),  psi = (./3),
-and its Bernoulli form T = -(1/2) conj(chi)(3) B_{1, chi psi}; N(T) = h^-(K)/Q for the imaginary sextic field K of conductor 3q.
+and its Bernoulli form T = -(1/2) conj(chi)(3) B_{1, chi psi}; N(T) = h^-(K) (the unit index Q_K is 1) for the imaginary sextic field K of conductor 3q.
 Usage: python3 cubic_mordell.py"""
 import cmath, math
 from sympy import primitive_root, isprime

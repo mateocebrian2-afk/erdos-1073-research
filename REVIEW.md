@@ -40,4 +40,19 @@ Before submitting Propositions B and C and the corollaries in FACTORIALS_MOD_P.m
 
 **Numerical checks by the referee (independent code).** Proposition C: all 397 level-0 primes $q\le10^8$. Exact identity $\sum\chi\psi(a)a=-6q\chi(3)T$; the $L$-value form to $10^{-29}$. The family: 35 pairs with $s\le1400$. Lemma T: all resultants with $h,h'\le9$, and every prime $p<1200$. Corollary 1: the exceptional primes divide the corresponding resultants. No discrepancy with our claims or logs was found, apart from the barrier script, which has now been replaced.
 
-A second review round, of the revised texts, is recorded below.
+## Round 2 (revised texts)
+
+The referee checked every step of the new proofs and found them correct: the renewal bound, the expectation, the Bernstein exponent $3B/16M$, the union bound, the factorial moments, $T\equiv-\bar\chi(m!)$, $Q_K=1$, and $h^-\equiv1\pmod 3$. It reproduced barrier_random.log exactly and with an independent implementation. It also confirmed that every round-1 fix was in place. New objections:
+
+| Objection | Resolution |
+|---|---|
+| **B1.** Proposition B claimed that (T), (S), (D) are "all that size information gives". Real solution sets also satisfy (A), the bound $\#\{p: x,x+h\in S_p\}\le\log\lvert F_h(x)\rvert/\log Q$ used in Lemma A, and for $\lambda=-1$ (A′), $\#\{p: x\in S_p\}\le\log(x!+1)/\log Q$. The construction put 0 in every $S_p$ and violated both. | Each set now gets a random offset in $[Q^{0.7},Q^{0.7}+H)$. The proof adds (A) and (A′), via $\Pr(x\in S_p)\le2/H$ and Chernoff bounds, and the constant stays $100^{-1/5}$. Checked at $Q=10^5,10^6$ (all $x$) and $10^7$, with worst ratios $0.12$ for (A) and $0.06$ for (A′). The wording is now "the size constraints used in this work", not "all size information". |
+| **B2.** That $r\ge4$ configurations add nothing is a modelling statement. | Labelled as such. |
+| **B3.** Add the monotonicity step in the factorial-moment chain, and say that $32$ is the constant needed. | Done. |
+| **B4.** The check at $10^7$ with $h,h'\le H$ covers only consecutive triples. | Stated in the table. |
+| **C1.** The congruence $B_{2,\chi}\equiv-\chi(3)T\equiv-B_{1,\chi\psi}\pmod3$ has an elementary proof, valid for every $q\equiv1\pmod3$. So the $L(-1,\chi)$ form is equivalent to $T\bmod 3$. | The elementary proof is used, with Kummer's congruence as a remark. RESEARCH.md updated. |
+| **C2.** "Any class-group data cannot see this" is too strong. "Independent" and "uniform" claim more than the data show. Justify $w_K=6$. | Reworded to "the ideal $(T)$ and $h^-(K)$ do not see this" and "consistent with independence; not a function of". Added the $w_K=6$ argument. |
+| **C3.** Overfull box in the proof of part (2). | Pólya's expansion is now displayed. |
+| Leftovers: JACOBI_FAMILY.md Theorem 2 still had $(x/35)^{c/4}$; the cubic_mordell.py docstring; "every size constraint" in README and RESEARCH. | Fixed. The old SUBMISSION files are kept unchanged as records of what was sent. |
+
+A third round checked the changes made in response to round 2. Its result is below.

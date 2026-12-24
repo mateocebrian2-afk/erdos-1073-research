@@ -170,40 +170,65 @@ against $0.592551$ from Stewart's bound and $0.558517$ from GRH ([c_theta.py](c_
 * The resultants themselves look like random integers. For $h,h'\le12$, primes below $2\cdot10^5$ account for 17.6% of $\log|R_{h,h'}|$ in total, and the share falls as $h,h'$ grow. So there is no hidden smooth factor to remove.
 * With $a=2$ one would get $\theta=1/3$ and $A(x)\le(0.311180+o(1))\,x/\log x$. We see no way to prove any $a<4$: the primes where two fixed polynomials have a common root are the prime factors of one fixed integer, and neither GRH nor a sieve says more about them than its size.
 
-**Proposition B (the exponent $3/5$ is a barrier for size arguments).** Theorem T uses only the *sizes* of the resultants. Every solution set $S_p=\{n<p:\ n!\equiv\lambda\pmod p\}$, $Q<p\le2Q$, satisfies the following constraints, which are all that size information gives. For $h,h'\ge1$ let $\tau_p(h,h')=\#\{x:\ x,\,x+h,\,x+h+h'\in S_p\}$ (all triples, consecutive or not), and for $d\ge1$ let $\pi_p(d)=\#\{x:\ x,\,x+d\in S_p\}$.
-* (T) For every $h,h'$: $\sum_p\tau_p(h,h')\log p\le B(h,h'):=h\big(h'\log(2h+h'+2)+1\big)$. Indeed $\tau_p(h,h')$ is at most the number of common roots of $F_h$ and $F_{h'}(X+h)$ mod $p$, hence at most $v_p(R_{h,h'})$, and $\log|R_{h,h'}|\le B(h,h')$ (Lemma T).
-* (S) For every $p$ and $d$: $\pi_p(d)\le d$, since each such $x$ is a root of $F_d$ mod $p$ (Stewart).
-* (D) For every $p,h,h'$: $\tau_p(h,h')\le\min(h,h')$. This follows from (S), because $\tau_p(h,h')\le\min(\pi_p(h),\pi_p(h'))$.
+**Proposition B (the exponent $3/5$ is a barrier for size arguments).** Theorem T uses only the *sizes* of fixed integers that the primes must divide. Every solution set $S_p=\{n<p:\ n!\equiv\lambda\pmod p\}$, $Q<p\le2Q$, satisfies the following size constraints. They are all the size constraints used anywhere in this work. Write $\tau_p(h,h')=\#\{x:\ x,\,x+h,\,x+h+h'\in S_p\}$ (all triples, consecutive or not) and $\pi_p(d)=\#\{x:\ x,\,x+d\in S_p\}$.
+* (T) For every $h,h'$: $\sum_p\tau_p(h,h')\log p\le B(h,h'):=h\big(h'\log(2h+h'+2)+1\big)$. Each $x$ counted is a common root of $F_h$ and $F_{h'}(X+h)$ mod $p$, so $\tau_p\le v_p(R_{h,h'})$, and $\log|R_{h,h'}|\le B(h,h')$ (Lemma T).
+* (S) For every $p$ and $d$: $\pi_p(d)\le d$, because each such $x$ is a root of $F_d$ mod $p$ (Stewart).
+* (D) For every $p,h,h'$: $\tau_p(h,h')\le\min(h,h')$. This follows from (S), since $\tau_p(h,h')\le\min(\pi_p(h),\pi_p(h'))$.
+* (A) For every integer $x\ge1$ and $h\ge1$: $\#\{p:\ x,\,x+h\in S_p\}\le\log|F_h(x)|/\log Q$, because each such $p>Q$ divides $F_h(x)$. This is the input of Lemma A.
+* (A′) For $\lambda=-1$ (the case of $G(Y)$) and every $x\ge1$: $\#\{p:\ x\in S_p\}\le\log(x!+1)/\log Q$. This is "counting from $n$".
 
-*Claim.* For all large $Q$ there are sets $S_p\subseteq[0,p-1]$ satisfying (T), (S) and (D) with
+*Claim.* For all large $Q$ there are sets $S_p\subseteq[0,p-1]$ satisfying (T), (S), (D), (A) and (A′), with
 $$\sum_{Q<p\le2Q}|S_p|\ \ge\ (100^{-1/5}+o(1))\,\frac{Q^{8/5}}{(\log Q)^{4/5}}\qquad(100^{-1/5}=0.398).$$
-So any argument that uses only (T), (S) and (D) gives at best $\sum_{p\sim Q}|N_p|\ll Q^{8/5}(\log Q)^{-4/5}$, which is Theorem T. In particular this covers Lemma T applied to non-consecutive triples, Hölder-type combinations of triple counts, and Stewart's bound used prime by prime.
+So any argument that uses only these constraints gives at best $\sum_{p\sim Q}|N_p|\ll Q^{8/5}(\log Q)^{-4/5}$, which is Theorem T. This covers Lemma T applied to non-consecutive triples, Hölder-type combinations of triple counts, Stewart's bound used prime by prime, Lemma A, and counting from $n$.
+* Configurations of $r\ge4$ solutions are covered only in a modelling sense. Sizes bound the relevant gcd of resultants only by the smaller resultant, which gives nothing beyond (T).
 
-*Construction.* Let $H=\lceil(100Q^2/\log Q)^{1/5}\rceil$, $A=(H/2,H]\cap\mathbb Z$, $a=|A|\ge H/2$ and $t=\lfloor Q/H\rfloor-1$. For each prime $p$ independently, take gaps $g_1,\dots,g_t$ i.i.d. uniform on $A$ and put $S_p=\{0,\,g_1,\,g_1+g_2,\dots,g_1+\dots+g_t\}\subseteq[0,Q)$. Then $\sum_p|S_p|=\pi_Q(t+1)=(1+o(1))\,Q^2/(H\log Q)$, which is the bound in the claim.
+*Construction.* Let $H=\lceil(100Q^2/\log Q)^{1/5}\rceil$, $A=(H/2,H]\cap\mathbb Z$, $a=|A|\ge H/2$, $X=\lceil Q^{0.7}\rceil$ and $t=\lfloor(Q-X-H)/H\rfloor$. For each prime $p$ independently:
+* take an offset $o_p$ uniform in $[X,X+H)$ and gaps $g_1,\dots,g_t$ i.i.d. uniform on $A$;
+* put $S_p=\{o_p,\,o_p+g_1,\dots,o_p+g_1+\dots+g_t\}\subseteq[X,Q)$.
 
-*Proof that (T), (S), (D) hold with probability $1-o(1)$.*
-* *Renewal bound.* Let $u(z)$ be the probability that $z$ is a partial sum of an infinite i.i.d. sequence uniform on $A$. Then $u(z)\le1/a$ for every $z\ge1$. For $z\le H$, only $g=z$ can contribute, because no partial sum lies in $(0,H/2]$; so $u(z)=\frac1a[z\in A]$. For $z>H$, $u(z)=\frac1a\sum_{g\in A}u(z-g)$ is an average of values $\le1/a$. By the strong Markov property at the elements of $S_p$, any finite set $r_1<\dots<r_m$ lies in $S_p$ with probability at most $a^{-(m-1)}$.
-* *(T), expectation.* Two elements of $S_p$ differ by more than $H/2$, so $\tau_p(h,h')=0$ unless $h,h'>H/2$. For such $h,h'$, $\mathbb E\,\tau_p(h,h')\le\mathbb E|S_p|\cdot a^{-2}\le4(t+1)/H^2$. Hence $\mathbb E\,C\le(1+o(1))\,4Q^2/H^3$, where $C=\sum_p\tau_p(h,h')\log p$, while $B(h,h')\ge\frac{H^2}4\log H$. The choice of $H$ gives $H^5\log H\ge(40-o(1))Q^2$, so $\mathbb E\,C\le B/2$.
-* *(T), concentration.* $C$ is a sum of independent terms $0\le X_p\le M:=(t+1)\log(2Q)$, and $\sum_p\operatorname{Var}X_p\le M\,\mathbb E\,C$. Bernstein's inequality with deviation $s=B/2$ gives $\Pr(C>B)\le\exp(-3B/16M)$, and $3B/16M\gg Q^{1/5}(\log Q)^{-3/5}$. A union bound over the fewer than $4Q^2$ patterns with $h+h'<2Q$ (the others have $\tau_p=0$) finishes the proof.
-* *(S).* For $d\le H/2$, $\pi_p(d)=0$, and for $d>t$, $\pi_p(d)\le|S_p|-1=t<d$. For $H/2<d\le t$, bound the $k$-th factorial moment of $\pi_p(d)$. A $k$-set of left endpoints splits into $r$ maximal chains $x,x+d,x+2d,\dots$, it has $k+r$ required points, and there are at most $\binom Qr2^k$ such sets. So
-$$\mathbb E\binom{\pi_p(d)}k\le\sum_{r\le k}\binom Qr2^ka^{-(k+r-1)}\le a\,k\Big(\frac{2eQ}{a^2k}\Big)^k\le a\,k\Big(\frac{16eQ}{H^3}\Big)^k\quad(k>H/2).$$
-With $k=d+1$, $\Pr(\pi_p(d)>d)\le a(d+1)(16eQ/H^3)^{d+1}=\exp(-\Omega(H\log Q))$, which survives a union bound over $p$ and $d$.
-* *(D)* follows from (S). ∎
+Then $\sum_p|S_p|=\pi_Q(t+1)=(1+o(1))\,Q^2/(H\log Q)$, which is the bound in the claim.
 
-*Numerical instance* ([barrier_random.c](barrier_random.c), [log](barrier_random.log)). For $Q=10^5$ ($H=155$, all 8392 primes) and $Q=10^6$ ($H=374$, all 70,435 primes), checked pattern by pattern (and for $Q=10^7$, $H=909$, all 606,028 primes, with $h,h'\le H$: $\max C/B=0.36$, $\max\pi_p(d)/d=0.11$): (T) holds for all triples with $h,h'\le8H$ (resp. $2H$), with $\max C/B=0.32$ (resp. $0.35$). (S) holds for every prime and every $d$, with $\max\pi_p(d)/d=0.27$ (resp. $0.20$). (D) holds with ratio below $0.07$. The sets reach $\sum_p|S_p|=0.38\,Q^{8/5}(\log Q)^{-4/5}$.
+*Proof that all five constraints hold with probability $1-o(1)$.*
+* *Renewal bounds.*
+  * Let $u(z)$ be the probability that $z$ is a partial sum of an infinite i.i.d. sequence uniform on $A$. Then $u(z)\le1/a$ for every $z\ge1$. For $z\le H$, only $g=z$ can contribute, since no partial sum lies in $(0,H/2]$; so $u(z)=\frac1a[z\in A]$. For $z>H$, $u(z)=\frac1a\sum_{g\in A}u(z-g)$ is an average of earlier values.
+  * By the strong Markov property at the elements of $S_p$, any $m$ given points lie in $S_p$ with probability at most $a^{-(m-1)}$.
+  * Also $\Pr(x\in S_p)\le2/H$ for every $x$, because the uniform offset ranges over $H$ values and an interval of length $H$ contains at most two partial sums.
+* *(T), expectation.* $\tau_p$ is translation invariant, and two elements of $S_p$ differ by more than $H/2$. So $\tau_p(h,h')=0$ unless $h,h'>H/2$. For such $h,h'$ we have $\mathbb E\,\tau_p(h,h')\le\mathbb E|S_p|\cdot a^{-2}\le4(t+1)/H^2$. Hence $\mathbb E\,C\le(1+o(1))\,4Q^2/H^3$, where $C=\sum_p\tau_p(h,h')\log p$. Also $B(h,h')\ge\frac{H^2}4\log H$, so $\mathbb E\,C\le B/2$ as soon as $H^5\log H\ge(32+o(1))Q^2$; the choice of $H$ gives $(40-o(1))Q^2$.
+* *(T), concentration.* $C$ is a sum of independent terms $0\le X_p\le M:=(t+1)\log(2Q)$, with $\sum_p\operatorname{Var}X_p\le M\,\mathbb E\,C$. Bernstein's inequality with deviation $s=B/2$ gives $\Pr(C>B)\le\exp(-3B/16M)$, and $3B/16M\gg Q^{1/5}(\log Q)^{-3/5}$. A union bound over the fewer than $Q^2$ patterns with $h+h'<Q$ (the others have $\tau_p=0$) finishes this part.
+* *(S).* For $d\le H/2$, $\pi_p(d)=0$, and for $d>t$, $\pi_p(d)\le|S_p|-1=t<d$. For $H/2<d\le t$, bound the factorial moments of $\pi_p(d)$:
+  * A $k$-set of left endpoints splits into $r$ maximal chains $x,x+d,x+2d,\dots$, so it requires $k+r$ points.
+  * There are at most $\binom Qr\binom{k-1}{r-1}\le\binom Qr2^k$ such sets.
+  * Each term satisfies $\binom Qra^{-r}\le(eQ/(ra))^r$, and $(eQ/(ra))^r$ increases for $r\le Q/a$. Since $k\le t+1$ and $(t+1)a\le Q(H+1)/(2H)<Q$, every term with $r\le k$ is at most $(eQ/(ka))^k$. Hence
+  $$\mathbb E\binom{\pi_p(d)}k\le\sum_{r\le k}\binom Qr2^ka^{-(k+r-1)}\le a\,k\Big(\frac{2eQ}{a^2k}\Big)^k\le a\,k\Big(\frac{16eQ}{H^3}\Big)^k\quad(k>H/2).$$
+  * With $k=d+1$, $\Pr(\pi_p(d)>d)\le a(d+1)(16eQ/H^3)^{d+1}=\exp(-\Omega(H\log Q))$, which survives a union bound over $p$ and $d$.
+* *(D)* follows from (S).
+* *(A).* Both $x,x+h\in S_p$ requires $x\ge X$ and $h>H/2$. The events are independent over $p$, and $\Pr(x,x+h\in S_p)\le\frac2H\cdot\frac1a$. So the count has mean $\mu\le4\pi_Q/H^2\ll Q^{1/5}(\log Q)^{-3/5}$. The budget is $\kappa\ge(h\log x-\log2)/\log Q\ge0.7h-o(1)\ge0.3H$. By Chernoff, $\Pr(\text{count}\ge\kappa)\le(e\mu/\kappa)^{\kappa}=\exp(-\Omega(H\log Q))$. Take a union bound over $x,h<Q$.
+* *(A′).* $x\in S_p$ requires $x\ge X$. The mean is $\mu\le2\pi_Q/H\ll Q^{3/5}(\log Q)^{-4/5}$, while the budget is at least $\log(x!)/\log Q\ge0.6x\ge0.6Q^{0.7}$. Chernoff and a union bound over $x<Q$ finish the proof. ∎
+
+*Numerical instance* ([barrier_random.c](barrier_random.c), [log](barrier_random.log)), on every prime of the block:
+
+| | $Q=10^5$ | $Q=10^6$ | $Q=10^7$ |
+|---|---|---|---|
+| $H$ | 155 | 374 | 909 |
+| primes | 8392 | 70,435 | 606,028 |
+| (T), max $C/B$ | 0.31 ($h,h'\le8H$) | 0.34 ($h,h'\le2H$) | 0.36 ($h,h'\le H$, consecutive triples only) |
+| (S), max $\pi_p(d)/d$, every $d$ | 0.27 | 0.20 | 0.11 |
+| (A), max ratio | 0.12 ($h\le4H$, all $x$) | 0.07 ($h\le H$, all $x$) | 0.04 ($h\le H$, the 3 lowest $x$-blocks) |
+| (A′), max ratio, all $x$ | 0.06 | 0.04 | 0.03 |
+| $\sum_p|S_p|/(Q^{8/5}(\log Q)^{-4/5})$ | 0.37 | 0.38 | 0.39 |
 
 *Scope.*
 * The budget in (T) is the upper bound $B(h,h')$ of Lemma T(1), which is what the method knows. The true sizes are of the same order: $\log|R_{h,h'}|/B(h,h')$ lies between $0.58$ and $0.72$ for $h,h'\le32$. With the true sizes, the claim would still hold with a smaller constant if this ratio stays bounded below for $h,h'\asymp Q^{2/5}$, but we have no proof of that.
 * The claim concerns full intervals, that is $M\asymp Q$ in Theorem T. The shorter intervals used in Theorem S′ are not addressed.
-* The sets are not symmetric under $n\mapsto p-1-n$, so arguments that use the reflection of $N_p$ are not covered. We checked that the reflection changes only the constant in Lemma T.
-* An earlier version of this proposition used only consecutive triples, with a deterministic gap sequence. Those sets violated (T) for non-consecutive triples and, in our first script, Stewart's bound (S). The random construction above replaces it.
+* The sets are not symmetric under $n\mapsto p-1-n$, and they do not contain the Wilson element $p-1$. So arguments that use the reflection of $N_p$ are not covered. We checked that the reflection changes only the constant in Lemma T.
+* History: the first version of this proposition used only consecutive triples and a deterministic gap sequence. The second version did not respect (A) and (A′). Both were found by the adversarial review ([REVIEW.md](REVIEW.md)).
 
 So an improvement must use some arithmetic fact beyond sizes: about *which* primes divide the resultants, or about how the roots of $F_h$ are distributed modulo primes. The ones we know of all fail:
 * *GRH* says nothing about the prime factors of one fixed integer, such as $R_{h,h'}$. Applied to pairs it gives Theorem G, which is weaker.
 * *Effective Chebotarev without GRH* controls the roots of $F_h$ modulo primes only for $h\ll(\log Q)^{1/5}$, because $\log d_{K_h}\asymp h^2\log h$.
 * *Equidistribution of roots of polynomials modulo primes* is known only in degree 2 (Duke–Friedlander–Iwaniec, Tóth).
 * *Lattice reduction* (writing the common root as $a/b$ with $|a|,|b|\le\sqrt p$, or using higher-degree relations with small coefficients) saves only powers of $\log Q$.
-* *More points*: configurations of $r\ge4$ solutions and non-consecutive triples, with or without Hölder's inequality, give no constraint beyond (T) and (S), so Proposition B covers them. The reflected set $S_p\cup(p-1-S_p)$ is not covered by Proposition B, but in Lemma T it changes only the constant.
+* *More points*: non-consecutive triples, with or without Hölder's inequality, give no constraint beyond (T), so Proposition B covers them. Configurations of $r\ge4$ solutions give nothing more in the size-only model. The reflected set $S_p\cup(p-1-S_p)$ is not covered by Proposition B, but in Lemma T it changes only the constant.
 * *Stewart's bound* $3p^{2/3}$ for a single prime has not been improved, as far as we know.
 
 **What would suffice.** Each line is a hypothesis about factorials modulo primes, with the exponent it gives through the same argument.

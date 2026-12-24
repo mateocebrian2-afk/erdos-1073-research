@@ -77,7 +77,7 @@ See [NOTE.md](NOTE.md). Submissions to erdosproblemaday.com: [SUBMISSION.md](SUB
 | [composition_1e14.log](composition_1e14.log) | out-of-sample test of the model on Rusakiewicz's list to $10^{14}$ |
 | [side_1072.py](side_1072.py) | distribution of $f(p)/p$ for problem #1072 |
 | [fractional_indices.py](fractional_indices.py), [third_indices.c](third_indices.c) | solutions at fractional indices $j(p-1)/m$; check of the third-index lemma to $2\cdot10^6$ |
-| [barrier_random.c](barrier_random.c) | Proposition B: the random sets that satisfy every size constraint and reach $Q^{8/5}(\log Q)^{-4/5}$, checked for $Q=10^5,10^6,10^7$ |
+| [barrier_random.c](barrier_random.c) | Proposition B: random sets that satisfy all the size constraints used in this work (Lemma T, Stewart, Lemma A, counting from $n$) and reach $Q^{8/5}(\log Q)^{-4/5}$, checked for $Q=10^5,10^6,10^7$ |
 | [cubic_mordell.py](cubic_mordell.py), [bernoulli_mod3.c](bernoulli_mod3.c), [gauss_cube.c](gauss_cube.c) | Proposition C: the cube root $((q-1)/3)!$ via $B_{1,\chi\psi}$ and $B_{2,\chi}$ modulo 3 (exact in $\mathbb Z[\omega]$); independence from the cubic Gauss sum |
 | [jacobi_family.c](jacobi_family.c), [jacobi_bh.py](jacobi_bh.py), [structured_scan.py](structured_scan.py), [verify_family.c](verify_family.c), [stewart_check.py](stewart_check.py), [lemma_a_check.py](lemma_a_check.py), [region_shares.py](region_shares.py), [fraction_scan.py](fraction_scan.py), [octic_check.c](octic_check.c) | the doubly forced family: cube roots $((q-1)/3)!$ for $s\le12000$ ([jf_12000.txt](jf_12000.txt)), Bateman–Horn comparison, members ([jacobi_members.txt](jacobi_members.txt)), scan of the $10^{14}$ list for fractional witnesses |
 
