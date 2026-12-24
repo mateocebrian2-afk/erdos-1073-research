@@ -1,0 +1,9 @@
+Bateman-Horn constant C = 8.86292
+s <=  12199 (pq up to 6.73e+17): pairs obs   197, BH    169.7, ratio 1.161 | members obs    55, BH/3    56.6, ratio 0.973
+s <=  50000 (pq up to 1.90e+20): pairs obs   544, BH    509.1, ratio 1.069 | members obs   169, BH/3   169.7, ratio 0.996
+s <= 100000 (pq up to 3.04e+21): pairs obs   930, BH    890.3, ratio 1.045 | members obs   305, BH/3   296.8, ratio 1.028
+s <= 200000 (pq up to 4.86e+22): pairs obs  1620, BH   1572.1, ratio 1.030 | members obs   517, BH/3   524.0, ratio 0.987
+s <= 300000 (pq up to 2.46e+23): pairs obs  2242, BH   2200.9, ratio 1.019 | members obs   711, BH/3   733.6, ratio 0.969
+s <= 450000 (pq up to 1.25e+24): pairs obs  3132, BH   3088.9, ratio 1.014 | members obs  1023, BH/3  1029.6, ratio 0.994
+s <= 600000 (pq up to 3.94e+24): pairs obs  3964, BH   3934.3, ratio 1.008 | members obs  1298, BH/3  1311.4, ratio 0.990
+s <= 699997 (pq up to 7.29e+24): pairs obs  4525, BH   4480.9, ratio 1.010 | members obs  1489, BH/3  1493.6, ratio 0.997

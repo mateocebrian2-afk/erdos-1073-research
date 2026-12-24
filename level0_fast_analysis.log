@@ -1,0 +1,38 @@
+level-0 primes, complete range: 20153 (s from 1 to 299997, q up to 6.075e+11); plus 2283 W x T pairs beyond (s up to 699997, q up to 3.307e+12); 21308 from the fast algorithm (max residual 1.1e-05, theta-check disagreements 0)
+
+== all level-0 primes ==
+all: c=0 for 6599/20153 = 0.3274  (95% CI 0.3210-0.3340; two-sided p vs 1/3: 0.077)
+
+== W x T pairs (p and q both prime) ==
+pairs: c=0 for 1489/4525 = 0.3291  (95% CI 0.3154-0.3430; two-sided p vs 1/3: 0.549)
+W x T members (pair and c = 0): 1489
+
+== by range of s ==
+        1 <= s < 12200   : all   365/1128   = 0.3236   pairs   55/197   = 0.2792
+    12200 <= s < 30000   : all   470/1370   = 0.3431   pairs   64/163   = 0.3926
+    30000 <= s < 60000   : all   698/2173   = 0.3212   pairs   87/281   = 0.3096
+    60000 <= s < 100000  : all   873/2786   = 0.3134   pairs   99/289   = 0.3426
+   100000 <= s < 150000  : all  1026/3221   = 0.3185   pairs  113/349   = 0.3238
+   150000 <= s < 212001  : all  1321/3979   = 0.3320   pairs  127/415   = 0.3060
+   212001 <= s < 300001  : all  1846/5496   = 0.3359   pairs  166/548   = 0.3029
+   300001 <= s < 450001  : all  (not computed)              pairs  312/890   = 0.3506
+   450001 <= s < 600001  : all  (not computed)              pairs  275/832   = 0.3305
+   600001 <= s < 10000000: all  (not computed)              pairs  191/561   = 0.3405
+
+trend in log s: slope +0.0017 per unit of log s (s.e. 0.0030)
+
+== dependence of [c = 0] on congruences of s (chi-square statistic, permutation p-value) ==
+  s mod  3: chi2 =    3.37, permutation p = 0.192
+  s mod  9: chi2 =    9.63, permutation p = 0.301
+  s mod 27: chi2 =   32.69, permutation p = 0.176
+  s mod 81: chi2 =   79.49, permutation p = 0.485
+  s mod  5: chi2 =    6.07, permutation p = 0.190
+  s mod  7: chi2 =    4.40, permutation p = 0.527
+  s mod  8: chi2 =    0.33, permutation p = 0.952
+  s mod 11: chi2 =   13.26, permutation p = 0.216
+  s mod 13: chi2 =    6.70, permutation p = 0.747
+
+== class-number element: N(gamma') (= h_q if k = 1) ==
+  N(gamma') mod 3 values: {1: 19025}
+  [c=0] against N(gamma') mod 9: chi2 = 1.58, permutation p = 0.441
+  counts (N mod 9, c==0): {(1, False): 4313, (1, True): 2047, (4, False): 4232, (4, True): 2077, (7, False): 4246, (7, True): 2110}
