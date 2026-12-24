@@ -1,0 +1,6 @@
+1. a_q(y^2=x^3+16) = -L: 207 primes q < 3000, failures: 0
+2. supplementary laws: 8988 primes q < 2e5, failures: 0, 0
+3. q=19: L=7, M=1, c=2
+3. q=37: L=-11, M=1, c=2
+3. q=4933: L=7, M=27, c=0
+4. T = (q+2)/3 - conj(chi(m!)) mod 3: 1124 primes q < 2e4, failures: 0

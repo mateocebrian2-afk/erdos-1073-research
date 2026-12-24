@@ -67,3 +67,22 @@ The referee checked the new steps and found them correct: $\Pr(x\in S_p)\le2/H$,
 | **SUBMISSION_4.md**, items 1–9: overclaims in the title, introduction and status; (W) missing; the modelling caveat for $r\ge4$ dropped; numerical caveats dropped; (A) quantifiers; $N$ undefined; the cube-root fact not cited in (1); "(3) is not a square" imprecise; "two primes" should count multiplicity; "data and model say no". | All corrected in the text sent. |
 
 No objection remains open.
+
+## Round 4 (24 December 2026): CUBE_ROOT.md
+
+A fresh subagent reviewed CUBE_ROOT.md, its programs and logs, without our verdict. It found §0, Lemma 1, Lemma 2, Corollary 3 and Theorem A correct and reproduced all logs, and raised 20 objections. Resolution:
+
+1. *Weston–Zaurova "equivalence" overclaimed* (their density counts exact order, so only $P(c=0)=1/3$ is equivalent). Fixed: Corollary A2 now states the equivalence only for "the density of $c(q)=0$ exists and equals 1/3", cites Prop. 3.3(4), and says $P(c=1)=P(c=2)$ is a separate spin statement.
+2. *§5 input 2 misstated* (Theorem 2 needs $c=0$ on the pairs with both $p,q$ prime, a density-0 subset). Fixed: (CR) restated; data 92/278 ($s\le20000$) and 55/197 ($s<12200$).
+3. *Decay rate and mechanism of the bias of $r$.* The reviewer fitted $\alpha=0.325\pm0.019$ (not $1/2$) and found Lemma 5 ($n_\pm=(L\mp9M)/2$) and the two further thin sets. We verified everything (`fast9e.c`: identities for all $q\equiv1\pmod9$ below $10^9$, 56,896 thin-set primes all with $r=0$, ray excess gone after removal, fit reproduced), added Lemma 4 (prime factors of $n_\pm$) with proof, Lemma 5, extended Corollary A1, and replaced the heuristic. The residual deficit $0.33250\pm0.00016$ outside the thin sets is reported as unexplained.
+4. *Entropy bias figure wrong* (0.029 bits, not 0.06). Fixed: replaced by permutation tests (case (i) $z=14.1$ at $N=9$, explained by $c\equiv2M-r$; case (ii) $z\le2.4$).
+5. *$\chi^2=5.28$ has 8 d.f.* (goodness of fit), the independence test gives 2.15 with 4 d.f. Fixed in CUBE_ROOT.md, JACOBI_FAMILY.md and the paper.
+6. *Citation*: $\binom{2m}m\equiv-L$ is Jacobi (1837). Fixed.
+7. *Stickelberger sign*: now proved in CUBE_ROOT.md with the sign fixed, $m!\equiv+g(\chi)\lambda^{-2m}$ in the localisation at $\mathfrak P$.
+8. *"$q$-adic Kummer" overclaim*: now called a reformulation that adds no new handle; "we know of no method".
+9. *`fast9.c` check is essentially Corollary 3*: said so; `cuberoot.c` now checks both forms of Theorem A and Lemma 2 against $m!$ (rerun byte-identical).
+10. *Unbacked checks*: `cube_checks.py` added ($a_q=-L$, supplementary laws, examples, 3-adic form).
+11. *Attribution, "explicit formula"*: Lemmas 1–2 marked classical (Jacobi; Lemmermeyer Ch. 7; Ireland–Rosen Ch. 9); Theorem A described as a one-line consequence of (0), explicit only on thin sets.
+12. *"Genuinely non-abelian"; moduli tested*: now "numerically not a function of …", moduli listed exactly with $|L|<3\cdot10^6$.
+13.–19. Minor wording, log attributions (totals now printed by `fast9.c`), lemma text fixes, the 3-adic form of Prop. C with proof, full references, "would be conditional", "open to our knowledge": all fixed.
+20. *JACOBI_FAMILY.md "9049 primes"*: corrected to 8,988 below $2\cdot10^5$ plus 61 level-0 primes above; the paper now carries the three-line proof instead.

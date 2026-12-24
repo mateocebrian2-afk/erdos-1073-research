@@ -20,3 +20,10 @@ paper/*.aux
 paper/*.out
 paper/*.fls
 paper/*.fdb_latexmk
+cuberoot
+ell_test
+fast9
+fast9e
+fixedM
+fixedM_classes
+level0

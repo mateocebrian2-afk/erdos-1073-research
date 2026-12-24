@@ -1,6 +1,6 @@
 # Research log: Erdős problem #1073
 
-Kept up to date with the current state, references, failed attempts and the next concrete step. Last update: 23 December 2026.
+Kept up to date with the current state, references, failed attempts and the next concrete step. Last update: 24 December 2026.
 
 ## Problem (exact statement)
 
@@ -21,6 +21,7 @@ The expected answer is **no**: $A(x)\sim(16+2\sqrt2)\sqrt x/\log^2x$ under a ran
 | Doubly forced family; "no" under Bateman–Horn plus a cube-root condition | [JACOBI_FAMILY.md](JACOBI_FAMILY.md) | xuwyyx |
 | Proposition C: $((q-1)/3)!\equiv1$ iff $B_{2,\chi}\equiv\chi(3)\pmod 3$ (a Bernoulli-number criterion; not a class-number condition) | [JACOBI_FAMILY.md](JACOBI_FAMILY.md) | k3zksg |
 | Proposition D: every known tool (Wilson, reflection, forced indices, small rows, all size constraints) is compatible with $A(x)=x^{o(1)}+A_{\rm forced}(x)$, $A_{\rm forced}\le x^{1/4+o(1)}$; no shifted third index | [BARRIER_NO.md](BARRIER_NO.md) | no |
+| Cube root of $((q-1)/3)!$: for $q\equiv1\pmod9$, $c(q)\equiv2M-\log\chi_9(M)$ (Theorem A), so the cube class is the ninth-power residuacity of $a_q(y^2=x^3+16)$, an open case ($m=9$, $K=\mathbb Q(\sqrt{-3})$) of the Weston–Zaurova conjecture; for $q\equiv4,7\pmod9$ (all level-0 primes) it is a $q$-adic Kummer problem for cubic Gauss sums | [CUBE_ROOT.md](CUBE_ROOT.md) | no |
 | Incidence criterion, $W(K,c)$ criterion, special indices, lemma of eighths | [PIGEONHOLE.md](PIGEONHOLE.md), [CONDITIONAL.md](CONDITIONAL.md), [SPECIAL_INDICES.md](SPECIAL_INDICES.md) | hqfz4c, xuwyyx |
 
 All results are collected, with proofs, in [paper/erdos1073.pdf](paper/erdos1073.pdf).
@@ -28,7 +29,7 @@ All results are collected, with proofs, in [paper/erdos1073.pdf](paper/erdos1073
 ## The two walls
 
 * **Upper bound.** An upper bound cannot answer the question, since the data say the answer is no. It still measures what can be proved. The triple–resultant method stops at exponent $3/5$ (Proposition B). Going further needs arithmetic input that is not available unconditionally: which primes divide the resultants $\operatorname{Res}(F_h,F_{h+h'})$, or equidistribution of the roots of $F_h(X)=(X+1)\cdots(X+h)-1$ modulo primes, where $F_h$ has degree up to $Q^{2/5}$.
-* **Answer "no".** Every route needs two primes dividing $n!+1$ for the same $n$, at least $x^c$ times. The criteria [W(K,c), incidences] reduce this to knowing that $n!\bmod q$ hits $-1$ about as often as chance predicts at level $q\le n^K$, which is far beyond current technology. In the best structured case (the doubly forced family), what is needed is Bateman–Horn for two quadratics plus the congruence $B_{2,\chi}\equiv\chi(3)\pmod3$ for a positive proportion of the family (Proposition C). This congruence concerns which associate a Bernoulli number is; class numbers do not see it, and we know of no result on it.
+* **Answer "no".** Every route needs two primes dividing $n!+1$ for the same $n$, at least $x^c$ times. The criteria [W(K,c), incidences] reduce this to knowing that $n!\bmod q$ hits $-1$ about as often as chance predicts at level $q\le n^K$, which is far beyond current technology. In the best structured case (the doubly forced family), what is needed is Bateman–Horn for two quadratics plus $((q-1)/3)!\equiv1$ (equivalently $B_{2,\chi}\equiv\chi(3)\pmod3$, Proposition C) for a positive proportion of the family. CUBE_ROOT.md locates this condition precisely: the level-0 primes satisfy $q\equiv7\pmod{27}$, where the cube class of $((q-1)/3)!$ is the $q$-adic phase of the cubic Gauss sum, a $q$-adic analogue of Kummer's problem. Class numbers do not see it, and no method is known; numerically it is uniform (365/393/370 on the 1,128 level-0 primes below $1.005\cdot10^9$).
 
 ## Failed attempts (do not repeat)
 
@@ -41,6 +42,8 @@ All results are collected, with proofs, in [paper/erdos1073.pdf](paper/erdos1073
 * The other two doubly forced families: each needs two non-standard conditions.
 * Shifted third indices $\frac{2(q-1)}3+j$, $j\ne0$ fixed: finitely many primes each (BARRIER_NO.md §2), so W×T cannot be widened to a two-parameter family.
 * Stewart's least-prime-factor theorem, large sieve, Chebyshev/Hooley mass arguments, Alford–Granville–Pomerance analogy: none produces two small prime factors of the same $n!+1$ (BARRIER_NO.md §4).
+* Guess that a prime $\ell\mid M$ with $\ell\not\equiv\pm1\pmod9$ is automatically a ninth-power residue mod $q$ (from a careless use of Eisenstein reciprocity): false; $\chi_9(\ell)$ is uniform in every class $\ell\bmod9$ (CUBE_ROOT.md §6).
+* Determining the cube class of $((q-1)/3)!$ by congruences on $(L,M)$ modulo $9,27,81$, or by cubic characters of $2,3,5,7,6,10,12,18,L\pm M,2L+M$: no (CUBE_ROOT.md §4). The only correlation, with $\chi(3)$ on $q\equiv1\pmod9$, is explained by Theorem A.
 
 ## Related problems and other repositories
 
@@ -48,9 +51,10 @@ See [RELATED_PROBLEMS.md](RELATED_PROBLEMS.md) (24 December 2026): the neighbour
 
 ## References used
 
-Erdős–Stewart (1976) and Stewart (2004) on the prime factors of $n!+1$; Garaev–Luca–Shparlinski (2004) and Klurman–Munsch (2017) on factorials modulo $p$; Cosgrave–Dilcher (2017) on Jacobi primes and Gauss factorials; Mordell (1961); Berndt–Evans–Williams, *Gauss and Jacobi Sums*; Washington, *Cyclotomic Fields* (Thm 4.9, 4.17); Luca–Shparlinski (2005) and later work on $P(n!+1)$; Jain (Zenodo, 12 Dec 2026); Rusakiewicz (erdosproblemaday.com, 21 Dec 2026). Full list and comparison in [PRIOR_WORK.md](PRIOR_WORK.md) and in the paper.
+Weston–Zaurova (IJNT 2009) and Koymans–Uttenthal (Math. Proc. Camb. Phil. Soc. 2025) on power residues of $a_p$ for CM curves; Friedlander–Iwaniec–Mazur–Rubin (2013) on spins; Heath-Brown–Patterson (1979) on cubic Gauss sums; Ireland–Rosen and Lemmermeyer on cubic reciprocity and its supplements; Erdős–Stewart (1976) and Stewart (2004) on the prime factors of $n!+1$; Garaev–Luca–Shparlinski (2004) and Klurman–Munsch (2017) on factorials modulo $p$; Cosgrave–Dilcher (2017) on Jacobi primes and Gauss factorials; Mordell (1961); Berndt–Evans–Williams, *Gauss and Jacobi Sums*; Washington, *Cyclotomic Fields* (Thm 4.9, 4.17); Luca–Shparlinski (2005) and later work on $P(n!+1)$; Jain (Zenodo, 12 Dec 2026); Rusakiewicz (erdosproblemaday.com, 21 Dec 2026). Full list and comparison in [PRIOR_WORK.md](PRIOR_WORK.md) and in the paper.
 
 ## Next concrete step
 
 1. (Done.) Three rounds of adversarial review ([REVIEW.md](REVIEW.md)), no open objections; submitted on 24 Dec 2026 as k3zksg. Wait for the verdict and answer any objection.
-2. (Done, negative: the cube root is independent of the Gauss-sum argument. Also, the criterion is invisible to class groups, so Cohen–Lenstra-type heuristics do not apply.) Remaining direction for the cube root: note that $B_{2,\chi}\equiv-\chi(3)T\pmod3$ is elementary, so the $L(-1,\chi)$ form adds no new handle. The condition is the residue mod 3 of the incomplete character sum $\sum_{a<q/3}\chi(a)$ along a quadratic family. Results on the distribution of $\sum_{a<q/3}\chi(a)$ (or of $L(1,\bar\chi\psi)$ times the Gauss sum) in residue classes, over cubic characters, would be the place to look; we know of none.
+2. (Done, negative: the cube root is independent of the Gauss-sum argument.) Cube-root analysis (CUBE_ROOT.md, 24 Dec): the case $q\equiv1\pmod9$ reduces to the conjugate ninth-power spin $\chi_9(\bar\pi)$ (Theorem A; Weston–Zaurova $m=9$); the case $q\equiv4,7\pmod9$, which contains the level-0 primes, is a $q$-adic Kummer problem with no known method.
+3. Next: try to transport the Koymans–Uttenthal spin sieve to $\chi_9(\bar\pi)$ over $\mathbb Q(\zeta_9)$ (would prove the cube-class density $1/3$ on $q\equiv1\pmod9$, possibly under a short-character-sum hypothesis). This does not reach the level-0 primes; for #1073 itself the honest status is that both walls stand.

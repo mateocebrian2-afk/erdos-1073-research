@@ -1,0 +1,9 @@
+M=5 N=135: classes with >=5 primes: 12, non-constant: 12
+M=5 N=675: classes with >=5 primes: 60, non-constant: 60
+M=5 N=3375: classes with >=5 primes: 300, non-constant: 300
+M=7 N=189: classes with >=5 primes: 18, non-constant: 18
+M=7 N=1323: classes with >=5 primes: 126, non-constant: 126
+M=19 N=513: classes with >=5 primes: 54, non-constant: 54
+M=19 N=9747: classes with >=5 primes: 1026, non-constant: 1026
+M=2 N=216: classes with >=5 primes: 6, non-constant: 6
+M=2 N=1728: classes with >=5 primes: 48, non-constant: 48
