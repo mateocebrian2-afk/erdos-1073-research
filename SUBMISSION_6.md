@@ -60,3 +60,6 @@ Checks:
 * No human mathematician has reviewed it.
 
 **How to check.** SPIN9.md contains the statements and proofs. spin9_check.py, spin9_tests.py and spin9_tests2.py, with spin9_z9.py, do the arithmetic in $\mathbb Z[\zeta_9]$. REVIEW.md lists the objections and their resolutions.
+
+---
+*Sent on 24 December 2026 through erdosproblemaday.com/submit as "A verified partial result", with the publication box **checked** (public). Reference **vrtsdf**; if published, the page will be /submission/vrtsdf. Links sent: the repository, SPIN9.md, SUBMISSION_6.md, REVIEW.md, CUBE_ROOT.md. AI field: "Claude (Anthropic; Claude Opus 5.5), directed by Mateo Cebrián Fraile, did the mathematics, code, computations and text. Two separate Claude Opus 5.5 instances refereed SPIN9.md adversarially without our verdict (one found Prop. 2 false as first stated); all objections and resolutions are in REVIEW.md. No human mathematician has reviewed the proofs."*
