@@ -1,6 +1,6 @@
 """Statistics for the cube class c(q) of ((q-1)/3)! (output of cuberoot.c).
 
-Usage: python3 cuberoot_analysis.py FILE [FILE ...]
+Usage: python3 cuberoot_analysis.py FILE [FILE ...]   (plain or .gz)
 Lines: q L M c t   (see cuberoot.c).  c = 0 iff ((q-1)/3)! is a cube mod q.
 
 Tests:
@@ -11,14 +11,18 @@ Tests:
  3. independence of c from the cubic character of small integers a
     (chi_pi(a) = a^{(q-1)/3} mod pi, read as a power of omega): chi-square
     of the 3x3 table, 4 degrees of freedom (5% point 9.49, 1% point 13.28);
- 4. level-0 primes (L = 1) against s = M modulo 3, 9, 27.
+ 4. level-0 primes (L = 1) against s = M modulo 3, 9, 27;
+ 5. permutation test for the dependence of c on (L mod N, M mod N): the drop of
+    H(c | class) against 1000 random permutations of c (seed 1), as a z-score;
+    and P(c = 2M mod 3) on q = 1 mod 9.
 """
 import sys, math
 from collections import Counter, defaultdict
 
 rows = []
 for fn in sys.argv[1:]:
-    for line in open(fn):
+    opener = __import__('gzip').open if fn.endswith('.gz') else open
+    for line in opener(fn, 'rt'):
         q, L, M, c, t = map(int, line.split())
         rows.append((q, L, M, c, t))
 rows.sort()
@@ -112,3 +116,25 @@ for N in (3, 9, 27):
     for q, L, M, c, t in lev0:
         cls[M % N][c] += 1
     print(f"   s mod {N}: " + "; ".join(f"{k}:{dict(v)}" for k, v in sorted(cls.items())))
+
+print("\n5. Permutation test: z = (mean shuffled H(c|class) - observed) / sd, 1000 shuffles, seed 1")
+import numpy as np
+rng = np.random.default_rng(1)
+for name, sel in (("q = 1 mod 9", [r for r in rows if r[0] % 9 == 1]),
+                  ("q = 4,7 mod 9", [r for r in rows if r[0] % 9 != 1])):
+    c = np.array([r[3] for r in sel])
+    for N in (9, 27, 81):
+        keys = np.array([(r[1] % N) * N + (r[2] % N) for r in sel])
+        _, cls = np.unique(keys, return_inverse=True)
+        K = cls.max() + 1
+        def hcond(cc):
+            t = np.bincount(cls * 3 + cc, minlength=3 * K).reshape(K, 3).astype(float)
+            nk = t.sum(1)
+            with np.errstate(divide="ignore", invalid="ignore"):
+                pk = np.where(t > 0, t / nk[:, None], 1.0)
+                return float(-(t * np.log2(pk)).sum() / len(cc))
+        h0 = hcond(c)
+        sims = np.array([hcond(rng.permutation(c)) for _ in range(1000)])
+        print(f"   {name:14s} N={N:3d}: H(c|class) = {h0:.4f}, shuffled {sims.mean():.4f} +- {sims.std(ddof=1):.4f}, z = {(sims.mean()-h0)/sims.std(ddof=1):.1f}")
+sel = [r for r in rows if r[0] % 9 == 1]
+print(f"   q = 1 mod 9: P(c = 2M mod 3) = {sum(1 for r in sel if r[3] == (2*r[2]) % 3)/len(sel):.4f}  (n = {len(sel)})")

@@ -7,8 +7,8 @@ The conditional answer **no** to #1073 runs through the doubly forced family W×
 * **Case (i), $q\equiv1\pmod9$.** Jacobi's congruence gives at once $c(q)=-\log\chi_9(L)$, a ninth-power residue symbol (Theorem A). With two classical cubic-reciprocity lemmas this becomes $c(q)\equiv2M-\log\chi_9(M)$.
   * This is explicit on three thin sets: where $M$, $(L-9M)/2$ or $(L+9M)/2$ is a perfect cube.
   * Through the curve $y^2=x^3+16$, the statement "the density of $c(q)=0$ is $1/3$" is equivalent to a case of the Weston–Zaurova conjecture that is open, as far as we know.
-* **Case (ii), $q\equiv4,7\pmod9$,** which contains every level-0 prime. Here $c(q)$ is not determined by $L$ and $M$. Stickelberger's congruence identifies it with the cube class of the $\mathfrak P$-adic leading coefficient of the cubic Gauss sum. This is a reformulation, not a reduction, and we know of no method for it.
-* All computations are consistent with equidistribution of $c(q)=0$ at density $1/3$. They cover all primes below $3\cdot10^6$, 31.7 million primes $q\equiv1\pmod9$ below $4\cdot10^9$, and all 1,128 level-0 primes below $1.005\cdot10^9$.
+* **Case (ii), $q\equiv4,7\pmod9$,** which contains every level-0 prime. Here (0) leaves $c(q)$ undetermined, and numerically $c$ is not a function of $(L,M)$ modulo 9, 27 or 81. Stickelberger's congruence identifies it with the cube class of the $\mathfrak P$-adic leading coefficient of the cubic Gauss sum. This is a reformulation, not a reduction, and we know of no method for it.
+* All computations are consistent with equidistribution of $c(q)=0$ at density $1/3$. They cover all 108,339 primes $q\equiv1\pmod3$ below $3\cdot10^6$, 31.7 million primes $q\equiv1\pmod9$ below $4\cdot10^9$, and all 1,128 level-0 primes below $1.005\cdot10^9$.
 
 ## 0. Notation and background
 
@@ -24,7 +24,7 @@ The conditional answer **no** to #1073 runs through the doubly forced family W×
   * Replacing $M$ by $-M$ (that is, $\pi$ by $\bar\pi$) changes $c$ into $-c$, so only the event $c=0$ is intrinsic.
   * For level-0 primes ($L=1$) we have $m!^3\equiv1$ and $9\nmid q-1$, so $c(q)=0\iff m!\equiv1$.
 
-**Jacobi's congruence.** Jacobi (1837) proved $\binom{2m}m\equiv-L\pmod q$ (Berndt–Evans–Williams, *Gauss and Jacobi Sums*, Ch. 9). Since $2m+j\equiv-(m+1-j)$, we have $(3m)!=(2m)!\,(-1)^m m!$. With Wilson's theorem this gives $(2m)!\equiv-1/m!$, and therefore
+**Jacobi's congruence.** Jacobi (1837) proved $\binom{2m}m\equiv-L\pmod q$ (Berndt–Evans–Williams, *Gauss and Jacobi Sums*, Ch. 9). Since $2m+j\equiv-(m+1-j)$, we have $(3m)!\equiv(2m)!\,(-1)^m m!\pmod q$. With Wilson's theorem this gives $(2m)!\equiv-1/m!$, and therefore
 $$m!^3\equiv1/L\pmod q.\tag{0}$$
 `cuberoot.c` checks (0) for all primes below $3\cdot10^6$.
 
@@ -34,7 +34,9 @@ $$m!^3\equiv1/L\pmod q.\tag{0}$$
 * Proposition C of JACOBI_FAMILY.md gives a Bernoulli-number criterion for level-0 primes.
 * We found no result on the distribution of $c(q)$.
 
-## 1. Lemmas (classical; proofs given for completeness)
+## 1. Lemmas
+
+Lemmas 1 and 2 are classical; we give the proofs for completeness. Lemma 4 is presumably known, but we found no reference; it came out of the adversarial review.
 
 **Lemma 1.** If $\ell\ne3$ is a prime dividing $M$, then $\chi(\ell)=1$.
 
@@ -98,7 +100,8 @@ $$r(q)\equiv\log\chi_9(n_+)-\tfrac{n_++1}9\equiv\log\chi_9(n_-)+\tfrac{n_-+1}9\p
 
 *Proof.*
 * From $q=n_+^2+9Mn_++27M^2\equiv n_+^2\pmod 9$ we get $n_+\equiv\pm1\pmod 9$. Also $n_+\equiv L/2\equiv2\pmod3$, so $n_+\equiv-1\pmod9$.
-* By Lemma 4, $n_+\equiv-\omega M(\sqrt{-3})^3\pmod\pi$. Hence $\log\chi_9(n_+)=\frac{q-1}9+r+M$, using $\chi_9(\omega)=\omega^{(q-1)/9}$ and $\chi_9((\sqrt{-3})^3)=\chi(\sqrt{-3})=\omega^M$.
+* By Lemma 4 and $\pi\equiv0$ (so that $L\equiv-3M\sqrt{-3}$), $n_+\equiv-\omega M(\sqrt{-3})^3\pmod\pi$. Here $\chi(\omega)=\omega^{(q-1)/3}=1$ because $9\mid q-1$, so $n_+$ is a cube mod $q$ and $\chi_9(n_+)$ is defined.
+* Hence $\log\chi_9(n_+)=\frac{q-1}9+r+M$. This uses $\chi_9(-1)=1$ (as $\frac{q-1}9$ is even), $\chi_9(\omega)=\omega^{(q-1)/9}$ and $\chi_9((\sqrt{-3})^3)=\chi(\sqrt{-3})=\omega^M$.
 * Write $n_+=9j-1$. Then $\frac{q-1}9\equiv j-M\pmod 3$.
 * The case of $n_-$ follows by $M\mapsto-M$. ∎
 
@@ -129,7 +132,7 @@ These identities, and the next corollary, were found by the adversarial review (
 * The finer statement $P(c=1)=P(c=2)$ is not part of the Weston–Zaurova conjecture. It depends on the normalisation $M>0$ and is a separate spin statement.
 
 **Remark (spin form).**
-* Since $L\equiv\bar\pi\pmod\pi$, Theorem A reads $c(q)=-\log\chi_9(\bar\pi)$. This is a "conjugate spin" of order 9, in the sense of Friedlander–Iwaniec–Mazur–Rubin (Invent. Math. 193 (2013) 697–749) and Koymans–Uttenthal.
+* Since $L\equiv\bar\pi\pmod\pi$, Theorem A reads $c(q)=-\log\chi_9(\bar\pi)$. This is an order-9 analogue of the spins of Friedlander–Iwaniec–Mazur–Rubin (Invent. Math. 193 (2013) 697–749) and Koymans–Uttenthal. Those are residue symbols in fields that contain the relevant roots of unity, whereas $\chi_9(\bar\pi)$ exists here only because $\bar\pi$ is a cube mod $\pi$; a genuine spin would live over $\mathbb Q(\zeta_9)$.
 * Numerically it is not a function of $(L,M)\bmod 81$ (§4).
 * For fixed $M$ it is not a function of $L$ modulo the moduli tested by `fixedM_classes.c` ($|L|<3\cdot10^6$): $27M$ and $27M^2$ for $M=5,7,19$, also $27M^3$ for $M=5$, and $27M^3$, $27M^6$ for $M=2$.
 * The natural route to a proof is the Vinogradov-type sieve of Koymans–Uttenthal, transported to $\mathbb Q(\zeta_9)$. They write that results for higher $m$ *would be* conditional on short-character-sum conjectures. We have not attempted this.
@@ -142,18 +145,18 @@ The three cube roots of $1/L$ differ by powers of $\omega$. Since $\omega$ is a 
 $$\big(\tfrac{q-1}3\big)!\equiv g(\chi)\,\lambda^{-2m}\pmod{\mathfrak P}.$$
 
 *Proof.* This is Stickelberger's congruence, in a form with the sign fixed.
-* $g(\chi)=\sum_x\chi(x)(1+\lambda)^x=\sum_j a_j\lambda^j$ with $a_j=\sum_x\chi(x)\binom xj\in\mathbb Z_q$.
-* Since $q=\lambda^{q-1}\cdot$unit, to know $g$ modulo $\mathfrak P^{2m+1}$ it is enough to know each $a_j$, $j\le2m$, modulo $q$.
-* Modulo $q$, $a_j\equiv\sum_x x^m\binom xj$. Here $\binom xj$ is a polynomial of degree $j$ with leading coefficient $1/j!$, and $\sum_x x^e\equiv0$ unless $(q-1)\mid e$, $e>0$.
+* $g(\chi)=\sum_x\chi(x)(1+\lambda)^x=\sum_j a_j\lambda^j$ with $a_j=\sum_x\chi(x)\binom xj\in\mathbb Z[\omega]$.
+* $\mathfrak P$ is totally ramified over $\pi$, so $v_{\mathfrak P}(\pi)=q-1\ge2m+1$. Hence, to know $g$ modulo $\mathfrak P^{2m+1}$, it is enough to know each $a_j$, $j\le2m$, modulo $\pi$, and $\mathbb Z[\omega]/\pi=\mathbb F_q$.
+* Modulo $\pi$, $a_j\equiv\sum_x x^m\binom xj$. Here $\binom xj$ is a polynomial of degree $j$ with leading coefficient $1/j!$, and $\sum_x x^e\equiv0$ unless $(q-1)\mid e$, $e>0$.
 * So $a_j\equiv0$ for $j<2m$, and $a_{2m}\equiv(q-1)/(2m)!\equiv-1/(2m)!$.
 * Finally $(2m)!\equiv-1/m!$. ∎
 
-Checked for $q\le79$ during the review.
+`cube_checks.py` checks $a_j\equiv0$ ($j<2m$) and $a_{2m}\equiv m!$ for all 59 primes $q\equiv1\pmod 3$ below 700.
 
 So $c(q)$ is the cube class of the leading $\mathfrak P$-adic coefficient of $g(\chi)$. The cube of that coefficient is fixed by $g(\chi)^3=qJ(\chi,\chi)$, which is (0) again. The class itself records which cube root the Gauss sum picks, in the $\mathfrak P$-adic sense.
 * This is a $q$-adic counterpart of Kummer's problem on the complex argument of cubic Gauss sums, which Heath-Brown and Patterson settled with cubic metaplectic forms (J. reine angew. Math. 310 (1979) 111–130).
-* The reformulation adds no new handle, since the leading coefficient is $1/(2m)!$ by construction. We know of no method for it.
-* On the 397 level-0 primes below $10^8$, the $q$-adic and complex choices are consistent with independence (`gauss_cube.log`). The $3\times3$ independence test gives $\chi^2=2.15$ with 4 d.f.; goodness of fit to the uniform distribution on 9 cells gives $\chi^2=5.28$ with 8 d.f.
+* The reformulation adds no new handle, since the leading coefficient is $-1/(2m)!\equiv m!$ by construction. We know of no method for it.
+* On the 397 level-0 primes below $10^8$, the $q$-adic and complex choices are consistent with independence (`gauss_cube.log`). The $3\times3$ independence test gives $\chi^2=2.15$ with 4 d.f.; goodness of fit to the uniform distribution on 9 cells gives $\chi^2=5.28$ with 8 d.f. (`cube_stats.py`).
 
 **A 3-adic form.** Let $T=\sum_{0<a<q/3}\chi(a)=n_0+n_1\omega+n_2\omega^2$, where $n_j=\#\{a\le m:\chi(a)=\omega^j\}$. Then for every prime $q\equiv1\pmod 3$,
 $$T\equiv\tfrac{q+2}3-\bar\chi(m!)\pmod 3.$$
@@ -163,7 +166,7 @@ $$T\equiv\tfrac{q+2}3-\bar\chi(m!)\pmod 3.$$
 * $\chi(m!)=\omega^{n_1+2n_2}=\omega^{D}$, so $\bar\chi(m!)=(1-\lambda')^{-D}\equiv1+D\lambda'$.
 * Since $\frac{q+2}3=m+1$, the claim follows. ∎
 
-`cube_checks.py` checks this for all primes below $2\cdot10^4$. With Proposition C it ties $c(q)$ to $B_{1,\chi\psi}$ and $B_{2,\chi}$ modulo 3.
+`cube_checks.py` checks this for the 1,124 primes $q\equiv1\pmod3$ below $2\cdot10^4$, and `bernoulli_mod3.log` for 9,049 primes. With Proposition C it ties $c(q)$ to $B_{1,\chi\psi}$ and $B_{2,\chi}$ modulo 3.
 
 ## 4. Computations
 
@@ -177,9 +180,9 @@ $$T\equiv\tfrac{q+2}3-\bar\chi(m!)\pmod 3.$$
 | $q\equiv7\ (9)$ | 36,126 | 0.3299 | 0.3336 | 0.3365 | 2.36 |
 
 * **No congruence determination.** In both cases, every class of $(L\bmod N,M\bmod N)$ with at least 10 primes contains more than one value of $c$, for $N=9$, 27 and 81.
-* **Weak dependence.** We permuted the values of $c$ (60 shuffles) and measured the drop of $H(c\mid L,M\bmod N)$.
-  * Case (i): $z=14.1$ at $N=9$ and $z=2.2$ at $N=81$. The dependence runs through $M\bmod3$: $c\equiv2M-r$, and $r$ is biased towards 0 (see below), with $P(c\equiv2M)=0.350$ for $q<3\cdot10^6$.
-  * Case (ii): $z=0.3$ at $N=9$ and $z=2.4$ at $N=81$, which is borderline given the number of tests.
+* **Weak dependence.** `cuberoot_analysis.py` permutes the values of $c$ (1000 shuffles, fixed seed) and measures the drop of $H(c\mid L,M\bmod N)$ as a $z$-score.
+  * Case (i): $z\approx10$ at $N=9$ (11.5), $z\approx4$ at $N=27$ and $z\approx2$ at $N=81$. The dependence runs through $M\bmod3$: $c\equiv2M-r$, and $r$ is biased towards 0 (see below), with $P(c\equiv2M)=0.3502$ for $q<3\cdot10^6$.
+  * Case (ii): $z\approx0.4$, $1$ and $2$ at $N=9,27,81$, which is borderline given the number of tests.
   * (An earlier version of this file gave a wrong bias estimate here.)
 * **Cubic characters** ($3\times3$ tables, $\chi^2$ with 4 d.f., 1% point 13.3):
   * $a=2,5,7,6,10,12,18$, $L\pm M$, $2L+M$: all $\le6.5$.
@@ -187,16 +190,16 @@ $$T\equiv\tfrac{q+2}3-\bar\chi(m!)\pmod 3.$$
   * $\chi(M)\equiv1$ always (Corollary 3).
 * **Level-0 primes** (`level0.c`, `level0_1e9.txt`: all $s<12200$, i.e. $q<1.005\cdot10^9$).
   * There are 1,128 such primes, giving 365/393/370 for $c=0/1/2$ ($\chi^2=1.19$).
-  * Of them, 197 belong to W×T ($p=(9s^2+1)/2$ also prime), and 55 of these have $c=0$, i.e. $pq\mid(p-1)!+1$.
+  * Of them, 197 also have $p=(9s^2+1)/2$ prime, and 55 of these are members of W×T ($c=0$, i.e. $pq\mid(p-1)!+1$). On these 197 the split is 55/85/57 ($\chi^2=8.57$, 2 d.f., $p=0.014$); on the other 931 level-0 primes it is 310/308/313 (`cube_stats.py`).
   * Three implementations agree on the shared primes: `cuberoot.c` with `level0.c` on 87, and `gauss_cube.c` with `level0.c` on 397.
 
 **Case (i) to $4\cdot10^9$** (`fast9.c`, `fast9_4e9.log`; factorial-free by Theorem A).
 * Over the 31,658,740 primes, $P(c=0)=0.33335$; the standard error is 0.00008. The dyadic ranges $[2^{30},2^{31})$ and $[2^{31},4\cdot10^9)$ give 0.3334 and 0.3335.
 * `fast9.c` checks $c\equiv\log\chi(3)-r$ for every prime. Given its definitions ($c:=-\log\chi_9(L)$, $\sqrt{-3}:=-L/(3M)$), this check amounts to Corollary 3. The check against $m!$ itself is the one in `cuberoot.c`.
-* $P(c=0)$ shows no dependence on $\arg\pi$ (`fast9e_1e9.log`, 20 bins; homogeneity $\chi^2=42.2$ with 38 d.f.).
+* $P(c=0)$ shows no dependence on $\arg\pi$ (`fast9e_1e9.log`, 20 bins; homogeneity $\chi^2=42.2$ with 38 d.f., computed by `cube_stats.py`).
 
 **The bias of $r$** (`fast9_4e9.log`, `fast9e.c`, `fast9e_1e9.log`). The marginal of $c$ is uniform, but $r=2M-c$ is not: $P(r=0)=0.33562$ overall below $4\cdot10^9$, and 0.3350 in the last range.
-* The excess $P(r=0)-\frac13$ decays like $q^{-\alpha}$ with $\alpha=0.325\pm0.019$, from a weighted fit over the dyadic ranges $k=22,\dots,31$. This matches the thin sets of Corollary A1. Each of them has $\asymp X^{2/3}/\log X$ members up to $X$, and the count grows by a factor of about 4 from $10^8$ to $10^9$.
+* The excess $P(r=0)-\frac13$ decays like $q^{-\alpha}$ with $\alpha=0.325\pm0.019$, from a weighted fit over the dyadic ranges $k=22,\dots,31$ (`cube_stats.py`; fit $\chi^2=9.3$ on 8 d.f.). This matches the thin sets of Corollary A1. Each has $O(X^{2/3})$ members up to $X$, and heuristically $\asymp X^{2/3}/\log X$, so the expected exponent $1/3$ is itself heuristic. The count is 13,947 below $10^8$ (`fast9e_1e8.log`) and 56,896 below $10^9$, a factor of 4.08.
 * Earlier we described an excess at $\arg\pi\approx\pi/6$ and $5\pi/6$. These are the rays where $n_+$ or $n_-$ is small, and the excess disappears once the thin sets are removed: the bins then give 0.3314–0.3332.
 * Outside the thin sets, $P(r=0)=0.33250$ (standard error 0.00016, 8,417,670 primes below $10^9$). This small deficit shrinks with $q$: 0.3216 in $[2^{21},2^{22})$, 0.3330 in $[2^{29},10^9)$. We have no explanation for it.
 
@@ -206,15 +209,13 @@ $$T\equiv\tfrac{q+2}3-\bar\chi(m!)\pmod 3.$$
 
 ## 5. What this means for #1073
 
-The level-0 primes satisfy $q\equiv7\pmod{27}$, so they fall in case (ii). JACOBI_FAMILY.md, Theorem 2 needs two inputs:
+The level-0 primes satisfy $q\equiv7\pmod{27}$, so they fall in case (ii). The hypothesis of JACOBI_FAMILY.md, Theorem 2 (at least $S^c$ members of W×T up to $S$, for arbitrarily large $S$) follows from two inputs:
 1. Bateman–Horn for the pair $\frac{9s^2+1}2,\frac{27s^2+1}4$;
 2. condition (CR): $c(q)=0$ for a proportion $\ge S^{-o(1)}$ of the pairs in which **both** numbers are prime.
 
-These pairs have density 0 among the level-0 primes, so a result for all level-0 primes would not suffice. In any case none is available: case (ii) is the reformulated problem of §3. Theorem A concerns case (i) only.
+These pairs have (conjecturally) density 0 among the level-0 primes, so a result for all level-0 primes would not suffice. In any case none is available: case (ii) is the reformulated problem of §3. Theorem A concerns case (i) only.
 
-The data are consistent with (CR) holding with proportion $1/3$:
-* 92 of the 278 pairs with $s\le20000$ (JACOBI_FAMILY.md);
-* 55 of the 197 pairs with $s<12200$ (`level0.c`).
+The share of $c=0$ on the pairs is consistent with (CR) at proportion $1/3$: 92 of the 278 pairs with $s\le20000$ ($z=-0.08$; JACOBI_FAMILY.md), of which the 197 with $s<12200$ give 55 ($z=-1.6$). These are not independent samples. The split of the other two values is less even: 55/85/57 on the 197 pairs ($p=0.014$) and 92/107/79 on the 278 ($p=0.12$), against 310/308/313 on the level-0 primes with $p$ not prime (`cube_stats.py`). We record this, and do not read much into it given the number of comparisons.
 
 ## 6. A failed attempt
 
@@ -232,10 +233,12 @@ We first guessed that a prime $\ell\mid M$ with $\ell\not\equiv\pm1\pmod9$ is au
 |---|---|
 | `cuberoot.c` | $c(q)$ from $m!$ for all primes $q\equiv1\pmod 3$ in a range; checks (0), Lemma 2 and both forms of Theorem A |
 | `cuberoot_3e6.txt.gz` | output for $q<3\cdot10^6$ (columns $q,L,M,c,t$) |
-| `cuberoot_analysis.py`, `.log` | the tables of §4 |
-| `cube_checks.py`, `.log` | $a_q(E)=-L$; the supplementary laws; the examples of A1; the 3-adic form of §3 |
+| `cuberoot_analysis.py`, `.log` | the tables of §4 and the permutation test |
+| `cube_checks.py`, `.log` | $a_q(E)=-L$; the supplementary laws; the examples of A1; the 3-adic form and the Stickelberger form of §3 |
 | `fast9.c`, `fast9_4e9.log` | case (i) to $4\cdot10^9$ by Theorem A, with totals |
-| `fast9e.c`, `fast9e_1e9.log` | case (i) to $10^9$: Lemma 5, the thin sets, and tables by cube-free part, size of $M$ and $\arg\pi$ |
+| `fast9e.c`, `fast9e_1e9.log`, `fast9e_1e8.log` | case (i) to $10^9$ (and $10^8$): Lemma 5, the thin sets, and tables by cube-free part, size of $M$ and $\arg\pi$ |
+| `cube_stats.py`, `.log` | statistics recomputed from the logs: decay fit, homogeneity in $\arg\pi$, the Gauss-sum $\chi^2$, the level-0 splits |
+| `gauss_cube.c`, `.log`; `bernoulli_mod3.c`, `.log` | earlier code (JACOBI_FAMILY.md): complex argument of $g(\chi)$ on level-0 primes; the congruences of Proposition C |
 | `ell_test.c`, `ell_test.log` | Lemma 1 and the ninth-power characters of the prime factors of $M$ |
 | `fixedM.c`, `fixedM.log`, `fixedM_classes.c`, `.log` | families with $M$ fixed |
 | `level0.c`, `level0_1e9.txt` | level-0 primes $q<1.005\cdot10^9$ (columns $s,q,c$, and whether $p$ is prime) |

@@ -4,3 +4,4 @@
 3. q=37: L=-11, M=1, c=2
 3. q=4933: L=7, M=27, c=0
 4. T = (q+2)/3 - conj(chi(m!)) mod 3: 1124 primes q < 2e4, failures: 0
+5. Stickelberger form (a_j = 0 for j < 2m, a_2m = m!): 59 primes q < 700, failures: 0

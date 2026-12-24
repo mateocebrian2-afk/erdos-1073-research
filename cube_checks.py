@@ -10,6 +10,9 @@
    (L = 7, M = 27, c = 0), by direct computation of ((q-1)/3)!.
 4. The general form of Proposition C(1), T = (q+2)/3 - conj(chi(m!)) mod 3
    in Z[omega], with T = sum_{0<a<q/3} chi(a), for all q = 1 (mod 3) below 2*10^4.
+5. The Stickelberger form of CUBE_ROOT.md section 3: the coefficients
+   a_j = sum_x chi(x) binom(x, j), reduced mod pi (where chi(x) = x^m), satisfy
+   a_j = 0 for j < 2m and a_{2m} = -1/(2m)! = m!, for all q = 1 (mod 3) below 700.
 """
 from sympy import primerange
 
@@ -90,3 +93,24 @@ for q in primerange(7, 20000):
     n += 1
     bad += (T != rhs)
 print(f"4. T = (q+2)/3 - conj(chi(m!)) mod 3: {n} primes q < 2e4, failures: {bad}")
+
+# 5
+from math import comb
+bad = n = 0
+for q in primerange(7, 700):
+    if q % 3 != 1:
+        continue
+    m = (q - 1) // 3
+    f = 1
+    for i in range(2, m + 1):
+        f = f * i % q
+    ok = True
+    for j in range(2 * m + 1):
+        aj = sum(pow(x, m, q) * (comb(x, j) % q) for x in range(1, q)) % q
+        if j < 2 * m and aj != 0:
+            ok = False
+        if j == 2 * m and aj != f:
+            ok = False
+    n += 1
+    bad += (not ok)
+print(f"5. Stickelberger form (a_j = 0 for j < 2m, a_2m = m!): {n} primes q < 700, failures: {bad}")

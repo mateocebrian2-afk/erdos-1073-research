@@ -402,4 +402,6 @@
 # e=0:   43   46   49
 # e=1:   45   54   38
 # e=2:   40   45   37
-# chi-square against uniform: 5.28 (4 degrees of freedom; 5% critical value 9.49)
+# chi-square against uniform on the 9 cells: 5.28 (8 degrees of freedom; 5% critical value 15.51)
+# 3x3 independence chi-square: 2.15 (4 degrees of freedom; 5% critical value 9.49)
+# (the summary lines above were added by hand; they are recomputed by cube_stats.py)

@@ -9,7 +9,7 @@
  * c, r, the pair (c, log chi(3)), and r split by 2 | M, 3 | M, in dyadic
  * ranges of q.
  *
- * Usage: ./fast9 HI       (all primes q = 1 mod 9, 19 <= q < HI <= 4e9)
+ * Usage: ./fast9e HI      (all primes q = 1 mod 9, 19 <= q < HI <= 4e9)
  */
 #include <stdio.h>
 #include <stdlib.h>

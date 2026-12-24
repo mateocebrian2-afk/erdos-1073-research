@@ -86,3 +86,19 @@ A fresh subagent reviewed CUBE_ROOT.md, its programs and logs, without our verdi
 12. *"Genuinely non-abelian"; moduli tested*: now "numerically not a function of …", moduli listed exactly with $|L|<3\cdot10^6$.
 13.–19. Minor wording, log attributions (totals now printed by `fast9.c`), lemma text fixes, the 3-adic form of Prop. C with proof, full references, "would be conditional", "open to our knowledge": all fixed.
 20. *JACOBI_FAMILY.md "9049 primes"*: corrected to 8,988 below $2\cdot10^5$ plus 61 level-0 primes above; the paper now carries the three-line proof instead.
+
+## Round 5 (24 December 2026): CUBE_ROOT.md after round 4
+
+A second fresh subagent reviewed the revised CUBE_ROOT.md. It found **no mathematical error**. It checked every round-4 fix and all the new material (Lemma 4 numerically on 141,293 pairs, Lemma 5, Corollary A1, the Stickelberger proof, the 3-adic form), re-ran every program, and got identical logs. It raised 19 objections on provenance and wording. Resolution:
+
+1–4. *Numbers with no script behind them* (permutation $z$-values, the Stickelberger check for small $q$, the decay fit, the thin-set count below $10^8$, the homogeneity $\chi^2$, the Gauss-sum $\chi^2$ with its d.f. in `gauss_cube.log`). Added: a permutation test in `cuberoot_analysis.py` (1000 shuffles, fixed seed; $z$ now quoted to one figure), check 5 in `cube_checks.py` (59 primes below 700), `cube_stats.py`/`.log` (fit, homogeneity, Gauss-sum $\chi^2$, level-0 splits) and `fast9e_1e8.log` (13,947). The summary lines of `gauss_cube.log` are corrected (8 d.f. for goodness of fit; 2.15 with 4 d.f. for independence) and marked as hand-added.
+5. *"$c$ not determined by $L,M$"* is literally false. Now "(0) leaves $c$ undetermined; numerically not a function of $(L,M)$ mod 9, 27, 81".
+6. *$\asymp X^{2/3}/\log X$ is only heuristic.* Now "$O(X^{2/3})$, heuristically $\asymp$"; the exponent $1/3$ is marked heuristic.
+7. *Lemma 4 under a "classical" heading.* Now "presumably known; no reference found; came out of the review".
+8.–11. Stickelberger proof now works modulo $\pi$ in $\mathbb Z[\omega]$ with $v_{\mathfrak P}(\pi)=q-1\ge2m+1$; "leading coefficient $-1/(2m)!\equiv m!$"; $(3m)!\equiv\dots\pmod q$; Lemma 5 proof states $\chi_9(-1)=1$ and that $n_+$ is a cube.
+12. §5 now says the hypothesis of Theorem 2 *follows from* (BH)+(CR), and "(conjecturally) density 0".
+13. §5 data: the 197 pairs are a subset of the 278; the uneven split 55/85/57 ($p=0.014$) and 92/107/79 ($p=0.12$) is now reported; "consistent" is limited to the share of $c=0$.
+14.–18. "197 also have $p$ prime; 55 are members"; exact ranges; LMAX printed by `fixedM_classes.c`; files table completed; spin remark reworded ("order-9 analogue").
+19. JACOBI_FAMILY.md: the Stickelberger congruence there holds modulo $\bar{\mathfrak P}^{m+1}$, not $\lambda^{m+1}$. Fixed.
+
+No objection remains open.

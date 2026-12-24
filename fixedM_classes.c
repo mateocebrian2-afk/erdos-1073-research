@@ -24,6 +24,6 @@ int main(int argc, char **argv) {
     }
     long long big = 0, mixed = 0;
     for (long long k = 0; k < N; k++) { long long s = cnt[k][0] + cnt[k][1] + cnt[k][2]; if (s >= 5) { big++; if ((cnt[k][0] > 0) + (cnt[k][1] > 0) + (cnt[k][2] > 0) > 1) mixed++; } }
-    printf("M=%lld N=%lld: classes with >=5 primes: %lld, non-constant: %lld\n", M, N, big, mixed);
+    printf("M=%lld N=%lld LMAX=%lld: classes with >=5 primes: %lld, non-constant: %lld\n", M, N, LMAX, big, mixed);
     return 0;
 }

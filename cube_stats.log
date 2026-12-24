@@ -1,0 +1,8 @@
+1. bias of r: P(r=0)-1/3 ~ q^(-alpha), alpha = 0.325 +- 0.019  (chi2 of fit 9.3 on 8 d.f.)
+2. c against arg(pi), 20 bins: homogeneity chi2 = 42.2 on 38 d.f.
+3. gauss_cube (397 level-0 primes): independence chi2 = 2.15 (4 d.f.); goodness of fit to uniform = 5.28 (8 d.f.)
+4. level0.c, s < 12200: all level-0 primes 365/393/370 (n=1128, chi2=1.19, 2 d.f., p=0.553)
+   pairs (p also prime) 55/85/57 (n=197, chi2=8.57, 2 d.f., p=0.014)
+   level-0 primes with p not prime 310/308/313 (n=931, chi2=0.04, 2 d.f., p=0.980)
+   jf files: column fc agrees with c of level0.c on 1114/1114 shared s
+   jf files, s <= 20000: pairs 92/107/79 (n=278, chi2=4.24, 2 d.f., p=0.120)
