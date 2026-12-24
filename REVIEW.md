@@ -172,3 +172,24 @@ A new subagent, not told our verdict, refereed LEVEL0_UNITS.md, reran the script
     - The script now asserts its norm checks.
     - The "no formula from the proof" wording is corrected.
     - The growth remark is removed.
+
+## Round 9 (24 December 2026): revised LEVEL0_UNITS.md
+
+A new subagent, not told our verdict, re-checked the note after round 8. It reran everything and wrote its own high-precision code (computing $\gamma'$ directly from the $\vartheta$'s, 54 primes plus $q=7$), a 3-saturation test, an exact $q=7$ computation and a C recomputation of $c(q)$ for all 397 entries below $10^8$.
+
+**Verdict: no substantive objection.** Lemma 3, Theorem 4, the index claims, the identification with simplest cubic fields and the Hoshi–Iida class numbers were found correct. Objections and resolution:
+
+1. *Summary said the roots of $f_{m'}$ generate the units.* False at $q=7$ ($k=13$). Rewritten: they generate $W$, of index $k$, and the "Classical" bullet is corrected.
+2. *$k=1$ for all $q>7$ via Cusick's bound.* Recorded as the referee's argument and not used, since we have not written it out.
+3. *Simplest-cubic identification only numerical.* Added a proof: $\sum\rho$ and $\sum\rho\rho'$ come from $A\pm B$, with $A-B=\pm\sqrt{\mathrm{disc}}=\pm27qs$. Also $\sigma(\rho_0)=w_0^{-1}$.
+4. *$r(\pm w_0^\beta)$ undefined for non-integral $\beta$.* The proof of (2)⇔(3) now goes through $u^k\in W$ and $3\nmid k$.
+5. *$k=13$ at $q=7$ not computed.* Added the computation with $E=\langle-1,\eta_0,\eta_1\rangle$: $w_0=\eta_0^{-3}\eta_1$, $w_1=\eta_0^{-1}\eta_1^{-4}$, determinant 13. Verified numerically.
+6. *Index citation.* Now the analytic class number formula, $h_qR_E=|\sum\omega^i\log\vartheta_i|^2$ (checked by the referee to 12 digits), plus Sinnott Thm. 4.1/Prop. 5.1 and Kim–Ryu Thm. 1.1.
+7. *"needs a proportion $\ge S^{-o(1)}$".* Now: a proportion $\ge S^{c-1}\log^2S$ suffices.
+8. *Notation.* The cube roots of unity in $\mathbb F_q$ are now $\nu_i$, the field is $\mathcal L_{m'}$, and "$L\ne\pm1$" is corrected to "$L\ne1$".
+9. *Files table.* The period equation is checked in floating point, and the table now says so.
+10. *$N(\varepsilon)$ precision.* The precision is lost in the small embedding, not the large one.
+11. *Citations and data.* Hoshi–Iida's title is given, with the location of $m'=336$. The referee's eight further matches are recorded. Lehmer's title and pages are added.
+12. *$\chi^2$ mod 81 marginal.* Noted in the text.
+
+No objection remains open.
