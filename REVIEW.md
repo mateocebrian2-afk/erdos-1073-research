@@ -55,4 +55,15 @@ The referee checked every step of the new proofs and found them correct: the ren
 | **C3.** Overfull box in the proof of part (2). | Pólya's expansion is now displayed. |
 | Leftovers: JACOBI_FAMILY.md Theorem 2 still had $(x/35)^{c/4}$; the cubic_mordell.py docstring; "every size constraint" in README and RESEARCH. | Fixed. The old SUBMISSION files are kept unchanged as records of what was sent. |
 
-A third round checked the changes made in response to round 2. Its result is below.
+## Round 3 (changes made after round 2)
+
+The referee checked the new steps and found them correct: $\Pr(x\in S_p)\le2/H$, the means and budgets for (A) and (A′), the Chernoff and union bounds, (T) and (S) with the offset, the constant $100^{-1/5}$, the elementary $B_2$ congruence and $w_K=6$. It reran barrier_random.c exactly and confirmed that the lgamma budgets are valid lower bounds. It also ran an independent implementation with exact budgets. The paper compiles cleanly. Remaining objections, all presentational:
+
+| Objection | Resolution |
+|---|---|
+| **B5.** The list of "size constraints used in this work" omits (W), the witnesses-near-$p$ bound $\#\{p: p-1-j\in S_p\}\le\log|j!-(-1)^j|/\log Q$. | (W) added to the list and to the claim, with a one-line proof: by Hoeffding, $\max S_p\le0.76Q$. It is checked in barrier_random.c: ratio $\le1.0\cdot10^{-3}$ at $10^5$ and $2.8\cdot10^{-4}$ at $10^6$. |
+| **B6.** The paper's lead sentence ("any argument that uses only the sizes of fixed integers…") is broader than the proposition. | Now "any argument that uses only the constraints (T), (S), (A), (A′), (W) below". |
+| **B7.** (A) also holds for $x=0$ except $(0,1)$. | Stated. |
+| **SUBMISSION_4.md**, items 1–9: overclaims in the title, introduction and status; (W) missing; the modelling caveat for $r\ge4$ dropped; numerical caveats dropped; (A) quantifiers; $N$ undefined; the cube-root fact not cited in (1); "(3) is not a square" imprecise; "two primes" should count multiplicity; "data and model say no". | All corrected in the text sent. |
+
+No objection remains open.

@@ -174,12 +174,13 @@ against $0.592551$ from Stewart's bound and $0.558517$ from GRH ([c_theta.py](c_
 * (T) For every $h,h'$: $\sum_p\tau_p(h,h')\log p\le B(h,h'):=h\big(h'\log(2h+h'+2)+1\big)$. Each $x$ counted is a common root of $F_h$ and $F_{h'}(X+h)$ mod $p$, so $\tau_p\le v_p(R_{h,h'})$, and $\log|R_{h,h'}|\le B(h,h')$ (Lemma T).
 * (S) For every $p$ and $d$: $\pi_p(d)\le d$, because each such $x$ is a root of $F_d$ mod $p$ (Stewart).
 * (D) For every $p,h,h'$: $\tau_p(h,h')\le\min(h,h')$. This follows from (S), since $\tau_p(h,h')\le\min(\pi_p(h),\pi_p(h'))$.
-* (A) For every integer $x\ge1$ and $h\ge1$: $\#\{p:\ x,\,x+h\in S_p\}\le\log|F_h(x)|/\log Q$, because each such $p>Q$ divides $F_h(x)$. This is the input of Lemma A.
+* (A) For every integer $x\ge0$ and $h\ge1$ with $(x,h)\ne(0,1)$: $\#\{p:\ x,\,x+h\in S_p\}\le\log|F_h(x)|/\log Q$, because each such $p>Q$ divides $F_h(x)\ne0$. This is the input of Lemma A.
 * (A′) For $\lambda=-1$ (the case of $G(Y)$) and every $x\ge1$: $\#\{p:\ x\in S_p\}\le\log(x!+1)/\log Q$. This is "counting from $n$".
+* (W) For $\lambda=-1$ and every $j\ge1$: $\#\{p:\ p-1-j\in S_p\}\le\log|j!-(-1)^j|/\log Q$. By reflection, $p-1-j\in N_p$ if and only if $p\mid j!-(-1)^j$. This is the "witnesses near $p$" bound.
 
-*Claim.* For all large $Q$ there are sets $S_p\subseteq[0,p-1]$ satisfying (T), (S), (D), (A) and (A′), with
+*Claim.* For all large $Q$ there are sets $S_p\subseteq[0,p-1]$ satisfying (T), (S), (D), (A), (A′) and (W), with
 $$\sum_{Q<p\le2Q}|S_p|\ \ge\ (100^{-1/5}+o(1))\,\frac{Q^{8/5}}{(\log Q)^{4/5}}\qquad(100^{-1/5}=0.398).$$
-So any argument that uses only these constraints gives at best $\sum_{p\sim Q}|N_p|\ll Q^{8/5}(\log Q)^{-4/5}$, which is Theorem T. This covers Lemma T applied to non-consecutive triples, Hölder-type combinations of triple counts, Stewart's bound used prime by prime, Lemma A, and counting from $n$.
+So any argument that uses only these constraints gives at best $\sum_{p\sim Q}|N_p|\ll Q^{8/5}(\log Q)^{-4/5}$, which is Theorem T. This covers Lemma T applied to non-consecutive triples, Hölder-type combinations of triple counts, Stewart's bound used prime by prime, Lemma A, counting from $n$, and the witnesses near $p$.
 * Configurations of $r\ge4$ solutions are covered only in a modelling sense. Sizes bound the relevant gcd of resultants only by the smaller resultant, which gives nothing beyond (T).
 
 *Construction.* Let $H=\lceil(100Q^2/\log Q)^{1/5}\rceil$, $A=(H/2,H]\cap\mathbb Z$, $a=|A|\ge H/2$, $X=\lceil Q^{0.7}\rceil$ and $t=\lfloor(Q-X-H)/H\rfloor$. For each prime $p$ independently:
@@ -188,7 +189,7 @@ So any argument that uses only these constraints gives at best $\sum_{p\sim Q}|N
 
 Then $\sum_p|S_p|=\pi_Q(t+1)=(1+o(1))\,Q^2/(H\log Q)$, which is the bound in the claim.
 
-*Proof that all five constraints hold with probability $1-o(1)$.*
+*Proof that all six constraints hold with probability $1-o(1)$.*
 * *Renewal bounds.*
   * Let $u(z)$ be the probability that $z$ is a partial sum of an infinite i.i.d. sequence uniform on $A$. Then $u(z)\le1/a$ for every $z\ge1$. For $z\le H$, only $g=z$ can contribute, since no partial sum lies in $(0,H/2]$; so $u(z)=\frac1a[z\in A]$. For $z>H$, $u(z)=\frac1a\sum_{g\in A}u(z-g)$ is an average of earlier values.
   * By the strong Markov property at the elements of $S_p$, any $m$ given points lie in $S_p$ with probability at most $a^{-(m-1)}$.
@@ -203,7 +204,8 @@ Then $\sum_p|S_p|=\pi_Q(t+1)=(1+o(1))\,Q^2/(H\log Q)$, which is the bound in the
   * With $k=d+1$, $\Pr(\pi_p(d)>d)\le a(d+1)(16eQ/H^3)^{d+1}=\exp(-\Omega(H\log Q))$, which survives a union bound over $p$ and $d$.
 * *(D)* follows from (S).
 * *(A).* Both $x,x+h\in S_p$ requires $x\ge X$ and $h>H/2$. The events are independent over $p$, and $\Pr(x,x+h\in S_p)\le\frac2H\cdot\frac1a$. So the count has mean $\mu\le4\pi_Q/H^2\ll Q^{1/5}(\log Q)^{-3/5}$. The budget is $\kappa\ge(h\log x-\log2)/\log Q\ge0.7h-o(1)\ge0.3H$. By Chernoff, $\Pr(\text{count}\ge\kappa)\le(e\mu/\kappa)^{\kappa}=\exp(-\Omega(H\log Q))$. Take a union bound over $x,h<Q$.
-* *(A′).* $x\in S_p$ requires $x\ge X$. The mean is $\mu\le2\pi_Q/H\ll Q^{3/5}(\log Q)^{-4/5}$, while the budget is at least $\log(x!)/\log Q\ge0.6x\ge0.6Q^{0.7}$. Chernoff and a union bound over $x<Q$ finish the proof. ∎
+* *(A′).* $x\in S_p$ requires $x\ge X$. The mean is $\mu\le2\pi_Q/H\ll Q^{3/5}(\log Q)^{-4/5}$, while the budget is at least $\log(x!)/\log Q\ge0.6x\ge0.6Q^{0.7}$. Chernoff and a union bound over $x<Q$ finish this part.
+* *(W).* The gaps have mean $(3/4+o(1))H$, so by Hoeffding's inequality $\max S_p\le0.76\,Q$ for all $p$ with probability $1-o(1)$. Then $p-1-j\in S_p$ forces $j\ge0.2\,Q$, and the budget is at least $\log(j!/2)/\log Q>0.2\,Q>\pi_Q$, which bounds every count. ∎
 
 *Numerical instance* ([barrier_random.c](barrier_random.c), [log](barrier_random.log)), on every prime of the block:
 
@@ -215,6 +217,7 @@ Then $\sum_p|S_p|=\pi_Q(t+1)=(1+o(1))\,Q^2/(H\log Q)$, which is the bound in the
 | (S), max $\pi_p(d)/d$, every $d$ | 0.27 | 0.20 | 0.11 |
 | (A), max ratio | 0.12 ($h\le4H$, all $x$) | 0.07 ($h\le H$, all $x$) | 0.04 ($h\le H$, the 3 lowest $x$-blocks) |
 | (A′), max ratio, all $x$ | 0.06 | 0.04 | 0.03 |
+| (W), max ratio, all $j$ | $1.0\cdot10^{-3}$ ($\max S_p=0.78Q$) | $2.8\cdot10^{-4}$ ($\max S_p=0.77Q$) | not checked |
 | $\sum_p|S_p|/(Q^{8/5}(\log Q)^{-4/5})$ | 0.37 | 0.38 | 0.39 |
 
 *Scope.*

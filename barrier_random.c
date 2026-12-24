@@ -11,6 +11,8 @@
  *   (A)  Lemma A's constraint: for every x and h <= LA, #{p : x, x+h in S_p} <= log|F_h(x)| / log Q,
  *        where log|F_h(x)| >= log((x+h)!/x!) - log 2 is used as the (smaller, hence safe) budget;
  *   (A') counting from n (lambda = -1): for every x, #{p : x in S_p} <= log(x!+1)/log Q >= lgamma(x+1)/log Q.
+ *   (W)  witnesses near p (lambda = -1): for every j >= 1, #{p : p-1-j in S_p} <= log|j! - (-1)^j|/log Q,
+ *        with budget (lgamma(j+1) - log 2)/log Q for j >= 2; also reports max(S_p)/Q.
  * Prints the worst ratio for each constraint and sum |S_p| / (Q^{8/5} (log Q)^{-4/5}).
  *
  * Usage: ./barrier_random Q LTMULT LAMULT [MAXBLOCKS]   (LT = LTMULT*H, LA = LAMULT*H; (A) is checked on
@@ -47,6 +49,8 @@ int main(int argc, char **argv) {
     long *touched = malloc(sizeof(long) * (size_t)(t + 1) * (4 * LTM + 2) * (4 * LTM + 2) + 16);
     long *pc = calloc(t + 2, sizeof(long));
     int *cx = calloc(Q, sizeof(int));                 /* (A'): #{p : x in S_p} */
+    int *cw = calloc(2 * Q, sizeof(int));             /* (W): #{p : p-1-j in S_p} by j */
+    double maxel = 0;
     long *s = malloc(sizeof(long) * (t + 1));
     long nprimes = 0; double sumS = 0, maxpair = 0, maxtrip = 0;
     for (long p = Q + 1; p <= 2 * Q; p++) {
@@ -55,7 +59,8 @@ int main(int argc, char **argv) {
         gen(p, s);
         sumS += t + 1;
         double lp = log((double)p);
-        for (long i = 0; i <= t; i++) cx[s[i]]++;
+        for (long i = 0; i <= t; i++) { cx[s[i]]++; cw[p - 1 - s[i]]++; }
+        if ((double)s[t] / Q > maxel) maxel = (double)s[t] / Q;
         for (long i = 0; i <= t; i++)
             for (long j = i + 1; j <= t && s[j] - s[i] <= t + 1; j++) pc[s[j] - s[i]]++;
         for (long d = 1; d <= t + 1; d++) if (pc[d]) { double r = (double)pc[d] / d; if (r > maxpair) maxpair = r; pc[d] = 0; }
@@ -86,6 +91,9 @@ int main(int argc, char **argv) {
     /* (A') */
     double maxAp = 0; long xAp = 0;
     for (long x = 1; x < Q; x++) if (cx[x]) { double r = cx[x] / (lgamma((double)x + 1) / lq); if (r > maxAp) { maxAp = r; xAp = x; } }
+    /* (W) */
+    double maxW = 0; long jW = -1, bad01 = cw[0] + cw[1];
+    for (long j = 2; j < 2 * Q; j++) if (cw[j]) { double r = cw[j] / ((lgamma((double)j + 1) - log(2.0)) / lq); if (r > maxW) { maxW = r; jW = j; } }
     /* (A): x-blocks starting at omin, regenerating the sets for each block */
     long X0 = 30000000L / (LA + 1); if (X0 > 100000) X0 = 100000;
     uint16_t *cA = malloc(sizeof(uint16_t) * (size_t)X0 * (LA + 1));
@@ -116,6 +124,7 @@ int main(int argc, char **argv) {
     printf("(A)  #{p: x, x+h in S_p} / (log|F_h(x)|/log Q), h <= %d*H, %ld x-blocks of %ld from Q^0.7%s: max = %.3f (x=%ld, h=%ld)\n",
            LAM, nb, X0, (maxblocks < 0 ? " (all x)" : ""), maxA, xA, hA);
     printf("(A') #{p: x in S_p} / (log(x!+1)/log Q), all x: max = %.4f (x=%ld)\n", maxAp, xAp);
+    printf("(W)  #{p: p-1-j in S_p} / (log|j!-(-1)^j|/log Q), all j >= 2: max = %.2e (j=%ld); elements with j<=1: %ld; max(S_p)/Q = %.3f\n", maxW, jW, bad01, maxel);
     printf("sum|S_p| = %.0f = %.3f Q^{8/5}(log Q)^{-4/5}\n", sumS, sumS / (pow((double)Q, 1.6) / pow(lq, 0.8)));
     return 0;
 }

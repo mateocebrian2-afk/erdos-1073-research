@@ -170,23 +170,24 @@ Let $Q$ be large.
 The loss is in the step $\sum_pv_p(R)\log p\le\log|R|$, which allows every resultant to have all its prime factors in $(Q,2Q]$; a typical integer has about $\log2/\log Q$ of them there. If $\sum_{Q<p\le2Q}\sum_{h,h'\le H}\#\{\text{common roots of }F_h(X),F_{h'}(X+h)\bmod p\}\ll H^aQ^{o(1)}$, the argument gives $G(Y)\ll Y^{1+\theta+o(1)}$ with $\theta=(a-1)/(a+1)$; Lemma~\ref{lem:T} gives $a=4$. A random model predicts $a=2$, and the data agree: the number of $n<p$ with $n!\equiv(n+h)!\equiv(n+h+h')!\pmod p$, $h,h'\le64$, summed over $p\in(Q,2Q]$, is $316$, $289$, $262$ for $Q=2^{12},2^{14},2^{16}$, against the predictions $309$, $269$, $238$. Using four or more consecutive solutions makes the exponent worse.
 \end{remark}
 
-The exponent $3/5$ cannot be lowered by any argument that uses only the sizes of fixed integers that the primes must divide. Let $S_p=\{n<p:\ n!\equiv\lambda\pmod p\}$, and for $h,h',d\ge1$ let $\tau_p(h,h')=\#\{x:\ x,x+h,x+h+h'\in S_p\}$ (all triples, consecutive or not) and $\pi_p(d)=\#\{x:\ x,x+d\in S_p\}$. Each $x$ counted by $\tau_p(h,h')$ is a common root of $F_h(X)$ and $F_{h'}(X+h)$ modulo $p$, and each $x$ counted by $\pi_p(d)$ is a root of $F_d$. If $x,x+h\in S_p$ then $p\mid F_h(x)$, and if $\lambda=-1$ and $x\in S_p$ then $p\mid x!+1$. These give the size constraints used in this paper:
+The exponent $3/5$ cannot be lowered by any argument that uses only the constraints (T), (S), (A), (A$'$), (W) below, which are the size constraints used in this paper. Let $S_p=\{n<p:\ n!\equiv\lambda\pmod p\}$, and for $h,h',d\ge1$ let $\tau_p(h,h')=\#\{x:\ x,x+h,x+h+h'\in S_p\}$ (all triples, consecutive or not) and $\pi_p(d)=\#\{x:\ x,x+d\in S_p\}$. Each $x$ counted by $\tau_p(h,h')$ is a common root of $F_h(X)$ and $F_{h'}(X+h)$ modulo $p$, and each $x$ counted by $\pi_p(d)$ is a root of $F_d$. If $x,x+h\in S_p$ then $p\mid F_h(x)$. If $\lambda=-1$, then $x\in S_p$ gives $p\mid x!+1$, and $p-1-j\in S_p$ gives $p\mid j!-(-1)^j$ by reflection. So:
 \begin{align*}
 &\text{(T)}\quad\textstyle\sum_{Q<p\le2Q}\tau_p(h,h')\log p\le B(h,h'):=h\bigl(h'\log(2h+h'+2)+1\bigr)\quad\text{for all }h,h',\\
 &\text{(S)}\quad\pi_p(d)\le d\quad\text{for all }p,d\ \text{(Stewart)},\\
-&\text{(A)}\quad\#\{p:\ x,x+h\in S_p\}\le\log|F_h(x)|/\log Q\quad\text{for all }x,h\ge1,\\
-&\text{(A$'$)}\quad\#\{p:\ x\in S_p\}\le\log(x!+1)/\log Q\quad\text{for all }x\ge1,\text{ when }\lambda=-1,
+&\text{(A)}\quad\#\{p:\ x,x+h\in S_p\}\le\log|F_h(x)|/\log Q\quad\text{for all }x\ge0,\ h\ge1,\ (x,h)\ne(0,1),\\
+&\text{(A$'$)}\quad\#\{p:\ x\in S_p\}\le\log(x!+1)/\log Q\quad\text{for all }x\ge1,\text{ when }\lambda=-1,\\
+&\text{(W)}\quad\#\{p:\ p-1-j\in S_p\}\le\log|j!-(-1)^j|/\log Q\quad\text{for all }j\ge1,\text{ when }\lambda=-1,
 \end{align*}
-together with $\tau_p(h,h')\le\min(h,h')$, which follows from (S). Constraint (A) is the input of the averaged form of Stewart's lemma, and (A$'$) is ``counting from $n$''.
+together with $\tau_p(h,h')\le\min(h,h')$, which follows from (S). Constraint (A) is the input of the averaged form of Stewart's lemma, (A$'$) is ``counting from $n$'', and (W) is the bound for witnesses near $p$.
 
 \begin{proposition}[the limit of size arguments]\label{prop:barrier}
-For every large $Q$ there are sets $S_p\subseteq[0,p-1]$, one for each prime $p\in(Q,2Q]$, satisfying {\rm(T)}, {\rm(S)}, {\rm(A)} and {\rm(A$'$)}, with $\sum_p|S_p|\ge(100^{-1/5}+o(1))\,Q^{8/5}(\log Q)^{-4/5}$.
+For every large $Q$ there are sets $S_p\subseteq[0,p-1]$, one for each prime $p\in(Q,2Q]$, satisfying {\rm(T)}, {\rm(S)}, {\rm(A)}, {\rm(A$'$)} and {\rm(W)}, with $\sum_p|S_p|\ge(100^{-1/5}+o(1))\,Q^{8/5}(\log Q)^{-4/5}$.
 \end{proposition}
 
 The proof of Theorem~\ref{thm:T} uses only (T) for consecutive triples. So any improvement must use arithmetic information beyond sizes: on \emph{which} primes divide the resultants, or on how the roots of $F_h$ are distributed modulo primes. The proposition concerns full intervals ($M\asymp Q$). Its budget in (T) is the upper bound of Lemma~\ref{lem:T}(1); numerically $\log|R_{h,h'}|$ is $0.58$--$0.72$ of it for $h,h'\le32$. Its sets are not symmetric under $n\mapsto p-1-n$. Configurations of four or more solutions are covered only in the sense that sizes bound the relevant gcd of resultants by the smaller resultant.
 
 \begin{proof}
-Let $H=\lceil(100Q^2/\log Q)^{1/5}\rceil$, $\mathcal A=\mathbb{Z}\cap(H/2,H]$, $a=|\mathcal A|\ge H/2$, $X=\lceil Q^{0.7}\rceil$ and $t=\lfloor(Q-X-H)/H\rfloor$. For each $p$ independently, take an offset $o_p$ uniform in $[X,X+H)$ and $g_1,\dots,g_t$ i.i.d.\ uniform on $\mathcal A$. Let $S_p=\{o_p,o_p+g_1,o_p+g_1+g_2,\dots\}$. Then $S_p\subseteq[X,Q)$, and $\sum_p|S_p|=\pi_Q(t+1)=(1+o(1))Q^2/(H\log Q)$. We show that all four constraints hold with probability $1-o(1)$.
+Let $H=\lceil(100Q^2/\log Q)^{1/5}\rceil$, $\mathcal A=\mathbb{Z}\cap(H/2,H]$, $a=|\mathcal A|\ge H/2$, $X=\lceil Q^{0.7}\rceil$ and $t=\lfloor(Q-X-H)/H\rfloor$. For each $p$ independently, take an offset $o_p$ uniform in $[X,X+H)$ and $g_1,\dots,g_t$ i.i.d.\ uniform on $\mathcal A$. Let $S_p=\{o_p,o_p+g_1,o_p+g_1+g_2,\dots\}$. Then $S_p\subseteq[X,Q)$, and $\sum_p|S_p|=\pi_Q(t+1)=(1+o(1))Q^2/(H\log Q)$. We show that all five constraints hold with probability $1-o(1)$.
 
 Let $u(z)$ be the probability that $z$ is a partial sum of an infinite i.i.d.\ sequence uniform on $\mathcal A$. Then $u(z)=[z\in\mathcal A]/a$ for $1\le z\le H$, since no partial sum lies in $(0,H/2]$, and for $z>H$, $u(z)=a^{-1}\sum_{g\in\mathcal A}u(z-g)$ is an average of earlier values. Hence $u(z)\le1/a$ for all $z\ge1$. By the strong Markov property, $m$ given points lie in $S_p$ with probability at most $a^{-(m-1)}$. Also $\Pr(x\in S_p)\le2/H$, since the offset takes $H$ values and an interval of length $H$ contains at most two partial sums.
 
@@ -201,9 +202,11 @@ With $k=d+1$ this gives $\Pr(\pi_p(d)>d)\le\exp(-\Omega(H\log Q))$, which surviv
 (A): We need $x\ge X$ and $h>H/2$. The count is a sum of independent indicators with mean at most $\pi_Q\cdot\frac2H\cdot\frac1a\ll Q^{1/5}(\log Q)^{-3/5}$. The budget is at least $(h\log x-\log2)/\log Q\ge0.3H$. Chernoff's bound $(e\mu/\kappa)^\kappa$ gives $\exp(-\Omega(H\log Q))$ for each $(x,h)$, and we take a union bound over $x,h<Q$.
 
 (A$'$): We need $x\ge X$. The mean is at most $2\pi_Q/H\ll Q^{3/5}$, while the budget is at least $\log(x!)/\log Q\ge0.6\,Q^{0.7}$. Conclude with Chernoff's bound and a union bound over $x<Q$.
+
+(W): The gaps have mean $(3/4+o(1))H$, so by Hoeffding's inequality $\max S_p\le0.76\,Q$ for all $p$, with probability $1-o(1)$. Then $p-1-j\in S_p$ forces $j\ge0.2\,Q$, and the budget $\log(j!/2)/\log Q$ exceeds $\pi_Q$.
 \end{proof}
 
-A program in \cite{Repo} builds these sets, using every prime of the block, and checks the constraints. For $Q=10^5$ and $10^6$: (T) holds for all triples with $h,h'\le8H$ (resp.\ $2H$), with $\max C/B=0.31$ (resp.\ $0.34$). (S) holds for every $p$ and $d$ ($\max\pi_p(d)/d\le0.27$). (A) holds with ratio at most $0.12$ and (A$'$) with ratio at most $0.06$. The sets reach $\sum_p|S_p|=0.37$--$0.38\,Q^{8/5}(\log Q)^{-4/5}$. The arithmetic inputs one might try instead do not help. GRH says nothing about the prime factors of a fixed integer. Equidistribution of roots of polynomials modulo primes is known only in degree $2$. Lattice reduction of the common root saves only powers of $\log Q$. Each of the following hypotheses would lower the exponent through the same argument:
+A program in \cite{Repo} builds these sets, using every prime of the block, and checks the constraints. For $Q=10^5$ and $10^6$: (T) holds for all triples with $h,h'\le8H$ (resp.\ $2H$), with $\max C/B=0.31$ (resp.\ $0.34$). (S) holds for every $p$ and $d$ ($\max\pi_p(d)/d\le0.27$). (A) holds with ratio at most $0.12$, (A$'$) with ratio at most $0.06$, and (W) with ratio at most $10^{-3}$. The sets reach $\sum_p|S_p|=0.37$--$0.38\,Q^{8/5}(\log Q)^{-4/5}$. The arithmetic inputs one might try instead do not help. GRH says nothing about the prime factors of a fixed integer. Equidistribution of roots of polynomials modulo primes is known only in degree $2$. Lattice reduction of the common root saves only powers of $\log Q$. Each of the following hypotheses would lower the exponent through the same argument:
 
 \begin{center}
 \begin{tabular}{@{}lcc@{}}
