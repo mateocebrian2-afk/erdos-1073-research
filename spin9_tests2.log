@@ -1,0 +1,12 @@
+Prop 2 with a common prime factor: 60/60 agree (42 with nonzero prediction)
+mu = b*d^3, N(b)=6859 N(d)=127: kernel values [0]
+mu = b*d^3, N(b)=29791 N(d)=523: kernel values [0]
+mu = b*d^3, N(b)=4096 N(d)=739: kernel values [0]
+mu = b*d^3, N(b)=6859 N(d)=127: kernel values [0]
+mu = b*d^3, N(b)=29791 N(d)=2368: kernel values [0]
+random mu, N=1153: kernel values [0, 3, 6]
+random mu, N=739: kernel values [0, 3, 6]
+random mu, N=1369: kernel values [0, 3, 6]
+random mu, N=7543: kernel values [0, 3, 6]
+random mu, N=271: kernel values [0, 3, 6]
+real beta: 792 non-unit gamma, 0 with nonzero spin (Prop 4 predicts 0)

@@ -120,3 +120,29 @@ A fresh subagent reviewed SPIN9.md (spin over $\mathbb Q(\zeta_9)$, type I/II, c
 11. *"Excluded by KU".* Corrected: $m=9$ is outside KU's scope (their conjecture assumes $m$ coprime to $w_K$); the right reference is Weston–Zaurova Conj. 3.1 with Prop. 3.3(4).
 12. *Citations.* KU's remark on higher $m$ is quoted; Koymans–Milovic (2019, 2021), Heath-Brown's cubic large sieve and FU Thm. 6.1 are cited; the note on sieve weights is added.
 13. *Minor.* $\kappa'=1$ for $\gamma\equiv1\pmod{27}$ is stated; $|I(\beta)|\ll X^{1/6}$.
+
+## Round 7 (24 December 2026): revised SPIN9.md
+
+A new subagent, not told our verdict, re-checked SPIN9.md after round 6. It reran all checks and wrote new ones (`spin9_tests2.py`). It also compared Proposition 3 with Koymans–Rome (P1)–(P3) and the sieve with FU Thm. 6.1. Verdict: **no substantive error**; Propositions 1–4 correct as stated; §5.2 has no gap that would stop its completion; the conditional labelling is honest. Objections and resolution:
+
+1. *Small-primes count needed $\delta_0\le2/9$.* We replaced the displayed bound with the full sum, which is valid for $\delta_0<1/4$.
+2. *Principal case in step 3: cube-free part bounded wrongly.* We corrected it to $R^2$ (primes dividing $R$ contribute at most $p^2$), and removed the "modulus $\le R$" case, which $C_6$ covers. The count is now $X^{1/3+(4/3)(\delta/12+\theta_0+\delta_0)+\varepsilon}$, still negligible.
+3. *Hypotheses of the sieve not stated.* §5.1 now states FU Thm. 6.1 (= FIMR Prop. 5.2) and matches them: 18 generators per ideal, classes mod 81, type II with $\theta=1/36$, $\eta<\min(\vartheta,\theta_0)/73$. The "weights" remark is removed.
+4. *FU Remark 9.9 (β-dependent absorbed modulus).* Cited. We explain why the truncation at $\Delta$ makes our bound uniform, and note that we have not examined their remark in detail.
+5. *Prop. 3, case $X>Y$.* Reworded: by $\Phi(\mu,\nu)=\Phi(\nu,\mu)$ it is the same form with $\mu,\nu$ swapped.
+6. *"Propositions 1–4 checked numerically".* Now: 1, 2 and 4 checked; Prop. 3's principality criterion spot-checked (`spin9_tests2.py`, P3); KR's theorem not checked numerically.
+7. *Field lowering alone does not give Dirichlet characters.* Now credited to "Proposition 4 and §5.2 (generic $\beta$)".
+8. *Summary wording.* Both conditions are now stated everywhere; "this method needs $C_6$ … not an impossibility result".
+9. *§7, WZ instance.* Now "the instance $\delta^1_9(E)=1/3$ of Conjecture 3.1"; Chebotarev subsets would need weights as in KU Thm. 3.8.
+10. *KU scope.* Now: KU treat only $m=3$ and exclude $\mathbb Q(\sqrt{-3})$ throughout; their Conj. 1.1 restricts to $\gcd(m,w_K)=1$, WZ's does not.
+11. *"$O(1)$ intervals" citation.* Now "the analogue for $\Omega$ of KU Lemma 3.5(2)", with the argument (monotone pieces of the log-embedding inequalities, norm a degree-6 polynomial).
+12. *FU lattices.* Reworded: their lattices are far from full rank in the fields containing them (Lemma 9.5); the degree claim is removed.
+13. *References.* Heath-Brown and Baier–Young are given in full. The successive-minima bound is called "standard (e.g. Henk 2002)" instead of "Davenport".
+14. *Other files.* CUBE_ROOT.md (two places), RESEARCH.md and README now carry both conditions. SUBMISSION_6.md is rewritten after this round.
+15. *§6 wording.* Now "for generic $\beta$"; "within this one-variable reduction (binary-form sums not examined)"; the shifts block even the second moment.
+16. *Notation clashes.* The field is now $\Omega$, the shift in $C_n$ is $u$, and the truncation is $\Delta$.
+17. *Provenance of checks.* `spin9_check.log` now prints the 331 distinct prime ideals; the T3 description is now exact (degrees 1 and 6 in both, degree 2 only in $\mathfrak c_{\sigma_8}$, no degree 3).
+18. *Prop. 4 proof step 2.* Reworded: $\gamma\equiv1\pmod{27}$ is the local ninth power that kills the Hilbert symbols and $(\lambda/\gamma)_9$.
+19. *Structure.* Split into Theorem B (rigorous reduction: (I) ⇒ density 1/3) and Proposition 5 (outline: $C_6$ ⇒ (I)), plus a Corollary.
+
+No objection remains open. The remaining condition is mathematical, not editorial: $C_6$, and the line-by-line proof of Proposition 5.

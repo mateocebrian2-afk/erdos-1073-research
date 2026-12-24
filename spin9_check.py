@@ -158,6 +158,7 @@ def cube_class(q):
 
 okA = nA = 0
 tested_q = set()
+tested_ideals = set()
 for trial in range(4000):
     g = [random.randint(-3, 3) for _ in range(6)]
     if not any(g):
@@ -177,7 +178,10 @@ for trial in range(4000):
         raise ValueError((q, alpha, L, M))
     s = spin(g)
     nA += 1; okA += (s == pred); tested_q.add(q)
-print(f"(A) degree-1 primes: {okA}/{nA} agree with omega^(-c(q)); {len(tested_q)} distinct q")
+    # the prime ideal (g) = (q, zeta - r): r is the root of x^6+x^3+1 mod q at which g vanishes
+    r = [r for r in range(2, q) if (r**6 + r**3 + 1) % q == 0 and sum(gi * pow(r, i, q) for i, gi in enumerate(g)) % q == 0]
+    tested_ideals.add((q, r[0]))
+print(f"(A) degree-1 primes: {okA}/{nA} agree with omega^(-c(q)); {len(tested_ideals)} distinct prime ideals above {len(tested_q)} distinct q")
 
 # (B) twisted multiplicativity with mu, nu = 1 mod 27
 def rand_1mod27(sz):

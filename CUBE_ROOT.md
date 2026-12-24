@@ -135,7 +135,7 @@ These identities, and the next corollary, were found by the adversarial review (
 * Since $L\equiv\bar\pi\pmod\pi$, Theorem A reads $c(q)=-\log\chi_9(\bar\pi)$. This is an order-9 analogue of the spins of Friedlander–Iwaniec–Mazur–Rubin (Invent. Math. 193 (2013) 697–749) and Koymans–Uttenthal. Those are residue symbols in fields that contain the relevant roots of unity, whereas $\chi_9(\bar\pi)$ exists here only because $\bar\pi$ is a cube mod $\pi$; a genuine spin would live over $\mathbb Q(\zeta_9)$.
 * Numerically it is not a function of $(L,M)\bmod 81$ (§4).
 * For fixed $M$ it is not a function of $L$ modulo the moduli tested by `fixedM_classes.c` ($|L|<3\cdot10^6$): $27M$ and $27M^2$ for $M=5,7,19$, also $27M^3$ for $M=5$, and $27M^3$, $27M^6$ for $M=2$.
-* The natural route to a proof is the Vinogradov-type sieve of Koymans–Uttenthal, transported to $\mathbb Q(\zeta_9)$. They write that results for higher $m$ *would be* conditional on short-character-sum conjectures. We have not attempted this.
+* The natural route to a proof is the Vinogradov-type sieve of Koymans–Uttenthal, transported to $\mathbb Q(\zeta_9)$. They write that results for higher $m$ *would be* conditional on short-character-sum conjectures. This is carried out in [SPIN9.md](SPIN9.md): conditional on $C_6$ and on completing the proof of its Proposition 5 (given in outline).
 
 ## 3. Case (ii): $q\equiv4,7\pmod 9$ (contains the level-0 primes)
 
@@ -223,7 +223,7 @@ We first guessed that a prime $\ell\mid M$ with $\ell\not\equiv\pm1\pmod9$ is au
 
 ## 7. Next steps
 
-1. (Done conditionally in [SPIN9.md](SPIN9.md): density $1/3$ under the cubic Conjecture $C_6$.) Transport the Koymans–Uttenthal spin sieve to $\chi_9(\bar\pi)$ over $\mathbb Q(\zeta_9)$. This would give the density $1/3$ of $c(q)=0$ on $q\equiv1\pmod9$ (Weston–Zaurova, $m=9$). By their remark it would presumably be conditional on a short-character-sum hypothesis.
+1. (Done conditionally in [SPIN9.md](SPIN9.md): density $1/3$ conditional on the cubic Conjecture $C_6$ and on completing the proof of its Proposition 5, given in outline.) Transport the Koymans–Uttenthal spin sieve to $\chi_9(\bar\pi)$ over $\mathbb Q(\zeta_9)$. This would give the density $1/3$ of $c(q)=0$ on $q\equiv1\pmod9$ (Weston–Zaurova, $m=9$). By their remark it would presumably be conditional on a short-character-sum hypothesis.
 2. Explain the residual deficit of $r$ outside the three thin sets.
 3. Case (ii): no approach is in sight.
 
