@@ -71,3 +71,6 @@ The three cube roots of $1/L$ lie in different cube classes, so (0) says nothing
 
 ---
 *Who did what (form field).* Claude (Anthropic; Claude Opus 5.5), in sessions directed by Mateo Cebrián Fraile, did the mathematics, the code, the computations and this text. Two separate Claude Opus 5.5 instances acted as adversarial referees without being told our verdict; one of them found Lemmas 4–5. Every objection and its resolution is in REVIEW.md. No human mathematician and no model from another family has reviewed the proofs.
+
+---
+*Sent through erdosproblemaday.com/submit on 24 December 2026 as "a verified partial result", **with the publication box checked** (public page, if accepted: https://erdosproblemaday.com/submission/3k8yd9); reference **3k8yd9**. The text above the first rule is exactly what was sent as the write-up. The form field "Which AI did what" was sent in this shorter form (the field holds about 400 characters): "Claude (Anthropic; Claude Opus 5.5), directed by Mateo Cebrián Fraile, did the mathematics, code, computations and text. Two separate Claude Opus 5.5 instances refereed adversarially without our verdict (one found Lemmas 4–5); all objections and resolutions are in REVIEW.md. No human mathematician or model from another family has reviewed the proofs." Links: the repository, CUBE_ROOT.md, SUBMISSION_5.md, REVIEW.md, JACOBI_FAMILY.md.*

@@ -21,7 +21,7 @@ The expected answer is **no**: $A(x)\sim(16+2\sqrt2)\sqrt x/\log^2x$ under a ran
 | Doubly forced family; "no" under Bateman–Horn plus a cube-root condition | [JACOBI_FAMILY.md](JACOBI_FAMILY.md) | xuwyyx |
 | Proposition C: $((q-1)/3)!\equiv1$ iff $B_{2,\chi}\equiv\chi(3)\pmod 3$ (a Bernoulli-number criterion; not a class-number condition) | [JACOBI_FAMILY.md](JACOBI_FAMILY.md) | k3zksg |
 | Proposition D: every known tool (Wilson, reflection, forced indices, small rows, all size constraints) is compatible with $A(x)=x^{o(1)}+A_{\rm forced}(x)$, $A_{\rm forced}\le x^{1/4+o(1)}$; no shifted third index | [BARRIER_NO.md](BARRIER_NO.md) | no |
-| Cube root of $((q-1)/3)!$: for $q\equiv1\pmod9$, $c(q)\equiv2M-\log\chi_9(M)$ (Theorem A), so the cube class is the ninth-power residuacity of $a_q(y^2=x^3+16)$, an open case ($m=9$, $K=\mathbb Q(\sqrt{-3})$) of the Weston–Zaurova conjecture; for $q\equiv4,7\pmod9$ (all level-0 primes) it is a $q$-adic Kummer problem for cubic Gauss sums | [CUBE_ROOT.md](CUBE_ROOT.md) | no |
+| Cube root of $((q-1)/3)!$: for $q\equiv1\pmod9$, $c(q)\equiv2M-\log\chi_9(M)$ (Theorem A), so the cube class is the ninth-power residuacity of $a_q(y^2=x^3+16)$, an open case ($m=9$, $K=\mathbb Q(\sqrt{-3})$) of the Weston–Zaurova conjecture; for $q\equiv4,7\pmod9$ (all level-0 primes) it is a $q$-adic Kummer problem for cubic Gauss sums | [CUBE_ROOT.md](CUBE_ROOT.md) | 3k8yd9 (public) |
 | Incidence criterion, $W(K,c)$ criterion, special indices, lemma of eighths | [PIGEONHOLE.md](PIGEONHOLE.md), [CONDITIONAL.md](CONDITIONAL.md), [SPECIAL_INDICES.md](SPECIAL_INDICES.md) | hqfz4c, xuwyyx |
 
 All results are collected, with proofs, in [paper/erdos1073.pdf](paper/erdos1073.pdf).
@@ -55,6 +55,6 @@ Weston–Zaurova (IJNT 2009) and Koymans–Uttenthal (Math. Proc. Camb. Phil. So
 
 ## Next concrete step
 
-1. (Done.) Three rounds of adversarial review ([REVIEW.md](REVIEW.md)), no open objections; submitted on 24 Dec 2026 as k3zksg. Wait for the verdict and answer any objection.
+1. (Done.) Three rounds of adversarial review ([REVIEW.md](REVIEW.md)), no open objections; submitted on 24 Dec 2026 as k3zksg. Wait for the verdict and answer any objection. The cube-root work (CUBE_ROOT.md) passed review rounds 4–5 and was submitted on 24 Dec 2026 as 3k8yd9, with the publication box checked (from now on all submissions are public, at Mateo's request).
 2. (Done, negative: the cube root is independent of the Gauss-sum argument.) Cube-root analysis (CUBE_ROOT.md, 24 Dec): the case $q\equiv1\pmod9$ reduces to the conjugate ninth-power spin $\chi_9(\bar\pi)$ (Theorem A; Weston–Zaurova $m=9$); the case $q\equiv4,7\pmod9$, which contains the level-0 primes, is a $q$-adic Kummer problem with no known method.
 3. Next: try to transport the Koymans–Uttenthal spin sieve to $\chi_9(\bar\pi)$ over $\mathbb Q(\zeta_9)$ (would prove the cube-class density $1/3$ on $q\equiv1\pmod9$, possibly under a short-character-sum hypothesis). This does not reach the level-0 primes; for #1073 itself the honest status is that both walls stand.
