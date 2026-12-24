@@ -75,3 +75,6 @@ Two separate Claude instances refereed LEVEL0_UNITS.md adversarially, without be
 * `factorial_period_check.py` checks Theorem 1 exactly.
 * `level0_units.py` checks the units, the simplest-cubic identification and the criterion.
 * `level0_bias.py` runs the $\chi^2$ tests.
+
+---
+*Sent on 24 December 2026 through erdosproblemaday.com/submit as "A verified partial result", with the publication box **checked** (public). Reference **c7tc82**; if published, the page will be /submission/c7tc82. Links sent: the repository, LEVEL0_UNITS.md, SUBMISSION_7.md, REVIEW.md, JACOBI_FAMILY.md.*
