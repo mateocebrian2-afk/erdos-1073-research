@@ -16,10 +16,10 @@ The expected answer is **no**: $A(x)\sim(16+2\sqrt2)\sqrt x/\log^2x$ under a ran
 |---|---|---|
 | Theorem T: $\sum_{p<Y}|N_p|\ll Y^{8/5}$, $A(x)\le(0.537960+o(1))x/\log x$ | [UPPER_BOUND.md](UPPER_BOUND.md) | ffvjqc |
 | Structured two-prime terms $O(x^{4/5}(\log x)^{1/5})$ | [UPPER_BOUND.md](UPPER_BOUND.md) | ffvjqc |
-| Proposition B: $3/5$ is the limit of arguments that use only the sizes of the resultants (all triples) and Stewart's bound | [UPPER_BOUND.md](UPPER_BOUND.md) | no |
-| Factorials modulo almost all primes (corollaries of Lemma T) | [FACTORIALS_MOD_P.md](FACTORIALS_MOD_P.md) | no |
+| Proposition B: $3/5$ is the limit of arguments that use only the size constraints (T), (S), (A), (A′), (W) | [UPPER_BOUND.md](UPPER_BOUND.md) | k3zksg |
+| Factorials modulo almost all primes (corollaries of Lemma T) | [FACTORIALS_MOD_P.md](FACTORIALS_MOD_P.md) | k3zksg |
 | Doubly forced family; "no" under Bateman–Horn plus a cube-root condition | [JACOBI_FAMILY.md](JACOBI_FAMILY.md) | xuwyyx |
-| Proposition C: $((q-1)/3)!\equiv1$ iff $B_{2,\chi}\equiv\chi(3)\pmod 3$ (a Bernoulli-number criterion; not a class-number condition) | [JACOBI_FAMILY.md](JACOBI_FAMILY.md) | no |
+| Proposition C: $((q-1)/3)!\equiv1$ iff $B_{2,\chi}\equiv\chi(3)\pmod 3$ (a Bernoulli-number criterion; not a class-number condition) | [JACOBI_FAMILY.md](JACOBI_FAMILY.md) | k3zksg |
 | Incidence criterion, $W(K,c)$ criterion, special indices, lemma of eighths | [PIGEONHOLE.md](PIGEONHOLE.md), [CONDITIONAL.md](CONDITIONAL.md), [SPECIAL_INDICES.md](SPECIAL_INDICES.md) | hqfz4c, xuwyyx |
 
 All results are collected, with proofs, in [paper/erdos1073.pdf](paper/erdos1073.pdf).
@@ -45,5 +45,5 @@ Erdős–Stewart (1976) and Stewart (2004) on the prime factors of $n!+1$; Garae
 
 ## Next concrete step
 
-1. Adversarial review of Propositions B and C and of the corollaries in FACTORIALS_MOD_P.md (round 1 done, [REVIEW.md](REVIEW.md); objections resolved; round 2 on the revised texts), then submit them to erdosproblemaday.com as an update.
+1. (Done.) Three rounds of adversarial review ([REVIEW.md](REVIEW.md)), no open objections; submitted on 24 Dec 2026 as k3zksg. Wait for the verdict and answer any objection.
 2. (Done, negative: the cube root is independent of the Gauss-sum argument. Also, the criterion is invisible to class groups, so Cohen–Lenstra-type heuristics do not apply.) Remaining direction for the cube root: note that $B_{2,\chi}\equiv-\chi(3)T\pmod3$ is elementary, so the $L(-1,\chi)$ form adds no new handle. The condition is the residue mod 3 of the incomplete character sum $\sum_{a<q/3}\chi(a)$ along a quadratic family. Results on the distribution of $\sum_{a<q/3}\chi(a)$ (or of $L(1,\bar\chi\psi)$ times the Gauss sum) in residue classes, over cubic characters, would be the place to look; we know of none.

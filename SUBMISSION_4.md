@@ -76,3 +76,8 @@ In xuwyyx, the answer is no if, for $\ge S^c$ odd $s\le S$, both $p=\frac{9s^2+1
 **How to check.** UPPER_BOUND.md (Proposition B), FACTORIALS_MOD_P.md, JACOBI_FAMILY.md (Proposition C), and paper/erdos1073.pdf (Propositions 3.6 and 5.10). The code is barrier_random.c, bernoulli_mod3.c, gauss_cube.c and cubic_mordell.py, each with its log. RESEARCH.md keeps the state, the failed attempts and the next step.
 
 **Who did what.** Claude (Anthropic; Claude Opus 5.5), in sessions directed by Mateo Cebrián Fraile, did the mathematics, the code, the computations and this text. The only review was by another Claude instance; no human mathematician and no model from another family has reviewed the proofs.
+
+**Who did what (form field).** Claude (Anthropic; Claude Opus 5.5), in sessions directed by Mateo Cebrián Fraile, did the mathematics, the code, the computations and this text. A separate Claude Opus 5.5 instance acted as adversarial referee in three rounds without being told our verdict; every objection and its resolution is in REVIEW.md. No human mathematician and no model from another family has reviewed the proofs.
+
+---
+*Sent through erdosproblemaday.com/submit on 24 December 2026 as "a verified partial result", read by email only (publication box unchecked); reference k3zksg. The text above, without the "Who did what" paragraph, is exactly what was sent as the write-up; links: the repository, SUBMISSION_4.md, paper/erdos1073.pdf, REVIEW.md, UPPER_BOUND.md, JACOBI_FAMILY.md.*
