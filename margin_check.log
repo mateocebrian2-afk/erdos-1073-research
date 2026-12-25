@@ -1,0 +1,8 @@
+X=2048 inputs=1639 hits=0 eligible b=15370865 / 16777216
+old margin count in [0, 0], transposed in [142245, 145509]
+transposed strictly above -U in [7639797, 7675492]
+transposed finite count falls short
+X=4096 inputs=3916 hits=1 eligible b=61974056 / 67108864
+old margin count in [0, 0], transposed in [510997, 522137]
+transposed strictly above -U in [37541710, 37672975]
+transposed finite count falls short
