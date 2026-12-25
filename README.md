@@ -43,6 +43,8 @@ See [NOTE.md](NOTE.md). Submissions to erdosproblemaday.com: [SUBMISSION.md](SUB
 
 **Signed Wilson-gap errors (25 December 2026).** [SIGNED_GAP.md](SIGNED_GAP.md) bounds the signed error by 23.5% of its weighted absolute sum throughout a finite range. A separate mean-square theorem allows both prime intervals to vary for almost all common factorial targets. The target 1 remains open at unbounded scales.
 
+**Fixed target and reciprocal frequencies (25 December 2026).** [FIXED_MODES.md](FIXED_MODES.md) certifies more than 87.3% of the additive zero-frequency prediction for every real scale from 2^18 to 2^20. At unbounded scales two dilated reciprocal coordinates reduce the question to a mixed frequency band. The required lower bound on that band is open.
+
 **Proved results.**
 * **Upper bound** ([UPPER_BOUND.md](UPPER_BOUND.md)): $A(x)\le(0.6484+o(1))\,x/\sqrt{\log x\log\log x}$, via a divisor count of $n!+1$ and Stewart's lemma. The same order was obtained earlier by Jain, and it is superseded by Rusakiewicz's $x/\log x$.
 * **Incidence criterion** ([PIGEONHOLE.md](PIGEONHOLE.md)): the answer is no as soon as $\#\{(n,q): n\le N,\ q\le N^K \text{ prime},\ q\mid n!+1\}\ge N+N^{2/3+\delta}$ infinitely often, for some fixed $K$. The data give $1.48N$ at $N=1000$, $K=3$, in agreement with the model $\approx\frac94\pi(N)+N\log K$. Unconditionally only $\pi(N)$ is known. Closing this gap, which amounts to equidistribution of $n!\bmod q$ at level $N^K$ with $K>e$, is where a solution would have to come from.
