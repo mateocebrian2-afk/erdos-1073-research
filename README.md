@@ -21,6 +21,8 @@ See [NOTE.md](NOTE.md). Submissions to erdosproblemaday.com: [SUBMISSION.md](SUB
 
 **Cancellation near the third index (25 December 2026).** [CANCELLATION.md](CANCELLATION.md) gives a sufficient inequality involving four lags at the exact endpoint, and proves averaged bounds for the mean and the lag correlations over logarithmically many displaced endpoints. The estimates allow the exact endpoint to be exceptional. The [checks](cancellation.log) include the 4,835 prime pairs with $q>7$.
 
+**Unshifted interval bounds (25 December 2026).** [ENDPOINT.md](ENDPOINT.md) verifies mean energy at most $179/26$ throughout $2133/2\le X<757481/2$ and at most $272/39$ on every consecutive block of at least 114 certified prime pairs. It shows which moment constraints still allow arbitrary rotations in a relaxed model, and gives a reconstruction identity for actual characters. The asymptotic inequality remains open.
+
 **Proved results.**
 * **Upper bound** ([UPPER_BOUND.md](UPPER_BOUND.md)): $A(x)\le(0.6484+o(1))\,x/\sqrt{\log x\log\log x}$, via a divisor count of $n!+1$ and Stewart's lemma. The same order was obtained earlier by Jain, and it is superseded by Rusakiewicz's $x/\log x$.
 * **Incidence criterion** ([PIGEONHOLE.md](PIGEONHOLE.md)): the answer is no as soon as $\#\{(n,q): n\le N,\ q\le N^K \text{ prime},\ q\mid n!+1\}\ge N+N^{2/3+\delta}$ infinitely often, for some fixed $K$. The data give $1.48N$ at $N=1000$, $K=3$, in agreement with the model $\approx\frac94\pi(N)+N\log K$. Unconditionally only $\pi(N)$ is known. Closing this gap, which amounts to equidistribution of $n!\bmod q$ at level $N^K$ with $K>e$, is where a solution would have to come from.

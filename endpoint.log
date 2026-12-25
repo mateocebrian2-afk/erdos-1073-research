@@ -1,0 +1,40 @@
+Pair rows, numerical unit overlaps 4835 4328
+k, twice real correlation, unit overlap 1 -247 4327
+k, twice real correlation, unit overlap 2 -93 4326
+k, twice real correlation, unit overlap 3 70 4325
+k, twice real correlation, unit overlap 4 101 4324
+Total, windows, mean 23137 4831 23137/4831
+Attainment 113 293367 311495 113 763 109 7
+Attainment 114 293367 313183 121 816 117 272/39
+Attainment 200 29747 51623 204 1235 200 247/40
+Attainment 500 29747 101425 583 3165 579 1055/193
+Attainment 1000 29747 170277 1078 5607 1074 1869/358
+Last exception t, s range, M, energy, windows 2132 1067 2105 29 178 25
+Dyadic M >= 25 blocks 7466
+lag upper 1 11/92
+lag upper 2 13/58
+lag upper 3 13/100
+lag upper 4 7/52
+weighted upper 13/155
+mean upper, attaining endpoints 179/26 1067 2133
+Dyadic M >= 31 blocks 7426
+lag upper 1 11/92
+lag upper 2 13/58
+lag upper 3 13/100
+lag upper 4 9/68
+weighted upper 13/155
+mean upper, attaining endpoints 25/4 1143 2245
+Dyadic M >= 100 blocks 7197
+lag upper 1 11/92
+lag upper 2 25/214
+lag upper 3 17/224
+lag upper 4 9/68
+weighted upper 233/4620
+mean upper, attaining endpoints 447/76 26103 51623
+Dyadic M >= 500 blocks 5644
+lag upper 1 -1/1244
+lag upper 2 5/416
+lag upper 3 10/169
+lag upper 4 64/607
+weighted upper 177/12340
+mean upper, attaining endpoints 3239/614 85557 170447

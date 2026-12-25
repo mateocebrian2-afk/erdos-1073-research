@@ -1,6 +1,6 @@
 # Research log: Erdős problem #1073
 
-Kept up to date with the current state, references, failed attempts and the next concrete step. Last update: 24 December 2026.
+Kept up to date with the current state, references, failed attempts and the next concrete step. Last update: 25 December 2026.
 
 ## Problem (exact statement)
 
@@ -66,3 +66,4 @@ Weston–Zaurova (IJNT 2009) and Koymans–Uttenthal (Math. Proc. Camb. Phil. So
 6. (25 December 2026.) [CR_CERTIFIED.md](CR_CERTIFIED.md) recovers the integer character sum in Proposition C with explicit error bounds. Of 4836 W×T prime pairs below the product cutoff $10^{25}$, 1597 pass. [UNIT_INDEX.md](UNIT_INDEX.md) supplies the regulator proof of $k=1$ for $q>7$. The missing step for this route remains a growing lower bound for successful pairs, which finite enumeration cannot establish.
 7. (25 December 2026.) [UNIT_DISTRIBUTION.md](UNIT_DISTRIBUTION.md) gives a lift of the exponent to modulus 27 and a class-number congruence. Even both class numbers modulo 27 together fail to decide (CR). A remaining question is to control the coefficient of $\omega$ in the short character sum $T$ modulo 3 along prime pairs. Conditioning on the real class number modulo 9 still leaves all three classes in each row of the finite sample.
 8. (25 December 2026.) [CANCELLATION.md](CANCELLATION.md) derives two estimates averaged over offsets and an exact-endpoint criterion using four ordered correlations. The finite mean five-term energy is 4.78928 on the pair sample, below the threshold 7. The average proof loses the initial phase, so the open question is to use arithmetic of the unshifted $T$ in inequality (2), alongside the independent problem of getting a polynomial lower bound for the number of prime pairs.
+9. (25 December 2026.) [ENDPOINT.md](ENDPOINT.md) checks all four lags jointly in 7,466 dyadic blocks. The unit congruence and the weighted shifted estimates still allow arbitrary central phases in a relaxed multiplicative model. Formula (4) ties the actual phase to a product of local ratios by periodicity and evenness. Controlling the mixed products across consecutive prime parameters, or finding a shorter expression suited to averaging, remains open.
