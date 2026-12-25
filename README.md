@@ -39,6 +39,8 @@ See [NOTE.md](NOTE.md). Submissions to erdosproblemaday.com: [SUBMISSION.md](SUB
 
 **Two variable indices (25 December 2026).** [ROUGH_BRANCHES.md](ROUGH_BRANCHES.md) uses integers with at most three prime factors to prove a positive lower bound on genuine prime pairs passing at least one of two cubic character tests. This frees the shift from the simultaneous quadratic-prime condition. The residual scalar congruences and the half-index sign remain open. The [checks](rough_branches.log) include a direct scan of both witnesses.
 
+**Exact two-index tests (25 December 2026).** [SCALAR.md](SCALAR.md) gives 3,227 directly verified products in the specified family up to q = 8,388,608 and a finite lower bound on every dyadic interval in the stated range. A separate weighted sieve criterion starts with divisors of d! − 1. Its growth and distribution hypotheses remain open.
+
 **Proved results.**
 * **Upper bound** ([UPPER_BOUND.md](UPPER_BOUND.md)): $A(x)\le(0.6484+o(1))\,x/\sqrt{\log x\log\log x}$, via a divisor count of $n!+1$ and Stewart's lemma. The same order was obtained earlier by Jain, and it is superseded by Rusakiewicz's $x/\log x$.
 * **Incidence criterion** ([PIGEONHOLE.md](PIGEONHOLE.md)): the answer is no as soon as $\#\{(n,q): n\le N,\ q\le N^K \text{ prime},\ q\mid n!+1\}\ge N+N^{2/3+\delta}$ infinitely often, for some fixed $K$. The data give $1.48N$ at $N=1000$, $K=3$, in agreement with the model $\approx\frac94\pi(N)+N\log K$. Unconditionally only $\pi(N)$ is known. Closing this gap, which amounts to equidistribution of $n!\bmod q$ at level $N^K$ with $K>e$, is where a solution would have to come from.
