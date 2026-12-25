@@ -1,0 +1,5 @@
+direct check below 10000: 28
+A(10^6) = 131 by Omega: {2: 113, 3: 16, 4: 2}
+weighted triangles and multiset product at sigma=2: OK
+selected set / block length / prime range checks: 98304
+log(8/5) = 0.470003629246
