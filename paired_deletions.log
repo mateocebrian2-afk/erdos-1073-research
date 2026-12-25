@@ -1,0 +1,63 @@
+X, M, pool, L, energy, windows 3000 44 27 4 127 40
+All single deletions
+trials, energy failures (-,+), sign agreements, ties 27 2 1 12 0
+mean energies, normalized second moments (-,+,mixed) 4.94167 5.04444 0.92756 1.07082 -0.06704
+agreement 0.44444
+rho and limiting sign formula at this rho -0.09125 0.47091
+All subsets 17550
+trials, energy failures (-,+), sign agreements, ties 17550 1044 1054 8402 0
+mean energies, normalized second moments (-,+,mixed) 4.98067 5.00316 0.96972 0.99106 -0.07322
+agreement 0.47875
+X, M, pool, L, energy, windows 5000 72 35 5 374 68
+All single deletions
+trials, energy failures (-,+), sign agreements, ties 35 1 1 15 0
+mean energies, normalized second moments (-,+,mixed) 4.88613 4.83319 1.26959 1.20417 -0.08366
+agreement 0.42857
+rho and limiting sign formula at this rho 0.02500 0.50796
+All subsets 324632
+trials, energy failures (-,+), sign agreements, ties 324632 8300 8449 164668 0
+mean energies, normalized second moments (-,+,mixed) 5.00020 4.99897 1.00044 0.99535 0.01839
+agreement 0.50725
+X, M, pool, L, energy, windows 10000 112 50 5 552 108
+All single deletions
+trials, energy failures (-,+), sign agreements, ties 50 0 0 21 0
+mean energies, normalized second moments (-,+,mixed) 4.97500 4.95222 0.81218 1.23578 -0.33503
+agreement 0.42000
+rho and limiting sign formula at this rho 0.00556 0.50177
+Deterministic sample from 2118760
+trials, energy failures (-,+), sign agreements, ties 12000 85 93 6031 9
+mean energies, normalized second moments (-,+,mixed) 5.00123 5.00978 0.99154 1.00001 0.00192
+agreement 0.50258
+X, M, pool, L, energy, windows 40000 336 100 6 1571 332
+All single deletions
+trials, energy failures (-,+), sign agreements, ties 100 0 0 48 0
+mean energies, normalized second moments (-,+,mixed) 4.97690 4.92322 0.96908 0.89958 0.10402
+agreement 0.48000
+rho and limiting sign formula at this rho -0.01340 0.49573
+Deterministic sample from 1192052400
+trials, energy failures (-,+), sign agreements, ties 12000 0 0 5991 0
+mean energies, normalized second moments (-,+,mixed) 4.99851 5.00331 1.01204 1.00237 -0.00738
+agreement 0.49925
+X, M, pool, L, energy, windows 160000 1006 200 7 4686 1002
+All single deletions
+trials, energy failures (-,+), sign agreements, ties 200 0 0 100 0
+mean energies, normalized second moments (-,+,mixed) 5.01427 4.99280 1.09067 0.93423 0.01109
+agreement 0.50000
+rho and limiting sign formula at this rho -0.01617 0.49485
+Deterministic sample from 2283896214600
+trials, energy failures (-,+), sign agreements, ties 12000 0 0 6029 0
+mean energies, normalized second moments (-,+,mixed) 5.00060 4.99922 1.00148 1.00675 0.00222
+agreement 0.50242
+X, M, pool, L, energy, windows 320000 1821 283 8 8306 1817
+All single deletions
+trials, energy failures (-,+), sign agreements, ties 283 0 0 151 0
+mean energies, normalized second moments (-,+,mixed) 5.00214 5.01450 0.96284 0.93090 -0.07857
+agreement 0.53357
+rho and limiting sign formula at this rho -0.02144 0.49318
+Deterministic sample from 923458157336331
+trials, energy failures (-,+), sign agreements, ties 12000 0 0 6030 0
+mean energies, normalized second moments (-,+,mixed) 5.00020 4.99899 1.00563 0.97665 0.00184
+agreement 0.50250
+Wide check X, M, trials, reconstructed factors 5000 72 60 43200
+sign, sum of energies, total windows, failures -1 19896 4080 0
+sign, sum of energies, total windows, failures 1 20727 4080 2

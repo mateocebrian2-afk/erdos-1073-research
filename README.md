@@ -23,6 +23,8 @@ See [NOTE.md](NOTE.md). Submissions to erdosproblemaday.com: [SUBMISSION.md](SUB
 
 **Unshifted interval bounds (25 December 2026).** [ENDPOINT.md](ENDPOINT.md) verifies mean energy at most $179/26$ throughout $2133/2\le X<757481/2$ and at most $272/39$ on every consecutive block of at least 114 certified prime pairs. It shows which moment constraints still allow arbitrary rotations in a relaxed model, and gives a reconstruction identity for actual characters. The asymptotic inequality remains open.
 
+**Paired deletions (25 December 2026).** [PAIRED_DELETIONS.md](PAIRED_DELETIONS.md) proves cancellation for the four lags after omitting common factors, on any sequence of dyadic blocks with growing pair count. Two complementary choices recover the original energy through a mixed second moment. A joint normal limit translates the remaining bound into a sign agreement criterion. The required upper bound on this agreement remains open.
+
 **Proved results.**
 * **Upper bound** ([UPPER_BOUND.md](UPPER_BOUND.md)): $A(x)\le(0.6484+o(1))\,x/\sqrt{\log x\log\log x}$, via a divisor count of $n!+1$ and Stewart's lemma. The same order was obtained earlier by Jain, and it is superseded by Rusakiewicz's $x/\log x$.
 * **Incidence criterion** ([PIGEONHOLE.md](PIGEONHOLE.md)): the answer is no as soon as $\#\{(n,q): n\le N,\ q\le N^K \text{ prime},\ q\mid n!+1\}\ge N+N^{2/3+\delta}$ infinitely often, for some fixed $K$. The data give $1.48N$ at $N=1000$, $K=3$, in agreement with the model $\approx\frac94\pi(N)+N\log K$. Unconditionally only $\pi(N)$ is known. Closing this gap, which amounts to equidistribution of $n!\bmod q$ at level $N^K$ with $K>e$, is where a solution would have to come from.
