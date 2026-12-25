@@ -27,6 +27,8 @@ See [NOTE.md](NOTE.md). Submissions to erdosproblemaday.com: [SUBMISSION.md](SUB
 
 **Local unit tests for the undeleted covariance (25 December 2026).** [UNIT_COVARIANCE.md](UNIT_COVARIANCE.md) recovers oriented phases from cyclotomic units at auxiliary primes and bounds the error of restricting the four lags to pairs where both phases are recoverable. The finite dyadic certificate still holds with 188 labels left arbitrary. The asymptotic local upper bound remains open.
 
+**Cyclotomic products at 7 and 13 (25 December 2026).** [SYMMETRY91.md](SYMMETRY91.md) identifies the relative rotation that recovers the factorial phase in 41 of 45 admissible classes modulo 91. Simultaneous Galois rotation preserves the phase. Even with the 431 remaining labels free, at least 30,677 of 48,310 pair incidences on the certified list have unequal phases. The note gives a sufficient criterion for a uniform bound above 60%.
+
 **Proved results.**
 * **Upper bound** ([UPPER_BOUND.md](UPPER_BOUND.md)): $A(x)\le(0.6484+o(1))\,x/\sqrt{\log x\log\log x}$, via a divisor count of $n!+1$ and Stewart's lemma. The same order was obtained earlier by Jain, and it is superseded by Rusakiewicz's $x/\log x$.
 * **Incidence criterion** ([PIGEONHOLE.md](PIGEONHOLE.md)): the answer is no as soon as $\#\{(n,q): n\le N,\ q\le N^K \text{ prime},\ q\mid n!+1\}\ge N+N^{2/3+\delta}$ infinitely often, for some fixed $K$. The data give $1.48N$ at $N=1000$, $K=3$, in agreement with the model $\approx\frac94\pi(N)+N\log K$. Unconditionally only $\pi(N)$ is known. Closing this gap, which amounts to equidistribution of $n!\bmod q$ at level $N^K$ with $K>e$, is where a solution would have to come from.

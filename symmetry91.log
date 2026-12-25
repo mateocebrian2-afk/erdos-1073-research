@@ -1,0 +1,48 @@
+direct 3 61 1 1 1
+direct 7 331 1 1 1
+direct 9 547 2 * *
+direct 17 1951 2 2 *
+direct 19 2437 2 * 2
+direct 23 3571 0 * 0
+direct 25 4219 0 0 0
+direct 33 7351 2 * 2
+direct 35 8269 1 1 *
+direct 37 9241 1 * 1
+direct 39 10267 1 1 1
+direct 45 13669 0 0 0
+direct 59 23497 2 2 2
+direct 61 25117 0 * *
+direct 91 55897 0 0 0
+direct 95 60919 1 1 *
+direct 105 74419 1 1 1
+direct 115 89269 0 0 0
+direct 117 92401 1 * 1
+direct 123 102121 0 0 0
+direct 129 112327 1 1 1
+direct 131 115837 2 * 2
+direct 137 126691 2 2 2
+direct 147 145861 1 1 *
+direct 159 170647 0 * 0
+direct 173 202021 2 * *
+direct 185 231019 0 0 0
+direct 189 241117 1 1 1
+direct 191 246247 0 * *
+direct 193 251431 0 0 0
+direct by type [((7, 'blind'), 11), ((7, 'inert'), 13), ((7, 'split'), 6), ((13, 'blind'), 8), ((13, 'inert'), 15), ((13, 'split'), 7)]
+lag mix 7 split 966 [585, 612, 618] unequal 1230 1815
+lag mix 7 inert 1944 [2674, 2458, 2559] unequal 5017 7691
+lag mix 7 visible 2910 [5735, 5769, 5853] unequal 11622 17357
+consecutive residue/residue/difference cells and minimum 7 75 45
+lag mix 13 split 1644 [1865, 1905, 1752] unequal 3657 5522
+lag mix 13 inert 2151 [2982, 3186, 3186] unequal 6372 9354
+lag mix 13 visible 3795 [9597, 10030, 9909] unequal 19939 29536
+consecutive residue/residue/difference cells and minimum 13 243 8
+residue/phase cells and minimum 135 22
+blind classes [(9, 114), (30, 93), (61, 107), (82, 117)]
+windows by hidden count [2981, 1563, 270, 16, 1, 0]
+weighted differences [29726, 30758, 30638] unequal 61396 91122 threshold 59535 91122
+lower bound on total mismatch 59833/96620
+all blocks M>=304 maximum E-7W -3 M=303 witness E/W 7
+all pairs worst E/W 28744/4831 minimum mismatch 30677/48310
+dyadic count, failures, largest failing block (M,s1,sM,E) 7466 36 (35, 2537, 4823, 220)
+dyadic M>=36 maximum mean, witness 109/16 (2887, 5267, 218, 32)
