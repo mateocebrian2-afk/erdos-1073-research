@@ -1,0 +1,38 @@
+direct evaluations 600 on hidden classes 80
+cross agreements at 2 and 4 [7955, 8212]
+category S
+erased False full D, denominator (16379, 24188)
+dyadic failures 0 latest t None
+dyadic minimum (Fraction(181, 286), (176, 20575, 41025, 543, 858))
+dyadic minimum M>=98 (Fraction(181, 286), (176, 20575, 41025, 543, 858))
+dyadic minimum after last failing length (Fraction(181, 286), (176, 20575, 41025, 543, 858))
+largest failing consecutive (197, 281803, 313323, 605, 992)
+suffix cutoff 22
+erased True full D, denominator (15170, 24188)
+dyadic failures 1128 latest t 191305
+largest failing dyadic (681, 95553, 191047, 2069, 3398)
+dyadic minimum (Fraction(79, 144), (31, 2245, 4365, 79, 144))
+dyadic minimum M>=98 (Fraction(245, 432), (177, 20575, 41083, 490, 864))
+dyadic minimum after last failing length (Fraction(1043, 1699), (682, 96203, 192097, 2086, 3398))
+largest failing consecutive (1273, 12117, 175667, 3911, 6412)
+category C
+erased False full D, denominator (16167, 24122)
+dyadic failures 172 latest t 13702
+largest failing dyadic (97, 6823, 13583, 269, 444)
+dyadic minimum (Fraction(31, 56), (30, 1067, 2133, 62, 112))
+dyadic minimum M>=98 (Fraction(11, 18), (106, 8375, 16553, 297, 486))
+dyadic minimum after last failing length (Fraction(11, 18), (106, 8375, 16553, 297, 486))
+largest failing consecutive (226, 1067, 16865, 660, 1082)
+suffix cutoff 22
+erased True full D, denominator (14912, 24122)
+dyadic failures 2154 latest t 278073
+largest failing dyadic (894, 138477, 276757, 2713, 4448)
+dyadic minimum (Fraction(61, 124), (30, 2195, 4275, 61, 124))
+dyadic minimum M>=98 (Fraction(1091, 1858), (392, 50645, 101203, 1091, 1858))
+dyadic minimum after last failing length (Fraction(1371, 2243), (902, 140677, 281297, 2742, 4486))
+largest failing consecutive (2430, 1057, 335975, 7287, 11946)
+agreement across roots 1651671 4951040
+t=1.. 1024 plus S min D, denominator, failures 15742 24188 0
+t=1.. 1024 plus C min D, denominator, failures 15546 24122 0
+t=1.. 1024 minus S min D, denominator, failures 15698 24188 0
+t=1.. 1024 minus C min D, denominator, failures 15674 24122 0
