@@ -33,6 +33,8 @@ See [NOTE.md](NOTE.md). Submissions to erdosproblemaday.com: [SUBMISSION.md](SUB
 
 **Paired dilations and multiplier 1 (25 December 2026).** [MIXED91.md](MIXED91.md) recovers the original energy exactly from paired agreement counts even when every individual sampled energy is close to its mean. A small-prime version has a power-saving error under polynomial pair growth. A separate identity uses just 2 and 4 and a split by parameter residues modulo 4. The fixed-multiplier lower bound remains open.
 
+**The two 61% tests and doubling units (25 December 2026).** [CUTS91.md](CUTS91.md) gives an order-three evaluation of the ordinary doubling products modulo 91 using specified representatives. Both fixed-multiplier tests pass on all certified dyadic blocks of at least 98 terms and all consecutive blocks of at least 227. A joint estimate for almost all common shifts leaves the canonical cut open.
+
 **Proved results.**
 * **Upper bound** ([UPPER_BOUND.md](UPPER_BOUND.md)): $A(x)\le(0.6484+o(1))\,x/\sqrt{\log x\log\log x}$, via a divisor count of $n!+1$ and Stewart's lemma. The same order was obtained earlier by Jain, and it is superseded by Rusakiewicz's $x/\log x$.
 * **Incidence criterion** ([PIGEONHOLE.md](PIGEONHOLE.md)): the answer is no as soon as $\#\{(n,q): n\le N,\ q\le N^K \text{ prime},\ q\mid n!+1\}\ge N+N^{2/3+\delta}$ infinitely often, for some fixed $K$. The data give $1.48N$ at $N=1000$, $K=3$, in agreement with the model $\approx\frac94\pi(N)+N\log K$. Unconditionally only $\pi(N)$ is known. Closing this gap, which amounts to equidistribution of $n!\bmod q$ at level $N^K$ with $K>e$, is where a solution would have to come from.
