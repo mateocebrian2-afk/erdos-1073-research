@@ -1,0 +1,48 @@
+minimum rational degree 7 split 1
+minimum rational degree 7 inert 3
+minimum rational degree 13 split 2
+minimum rational degree 13 inert 5
+deletion coefficient tests 900
+direct 3 61 1 1 1
+direct 7 331 1 1 1
+direct 9 547 2 * *
+direct 17 1951 2 2 *
+direct 19 2437 2 * 2
+direct 23 3571 0 * 0
+direct 25 4219 0 0 0
+direct 33 7351 2 * 2
+direct 35 8269 1 1 *
+direct 37 9241 1 * 1
+direct 39 10267 1 1 1
+direct 45 13669 0 0 0
+direct 59 23497 2 2 2
+direct 61 25117 0 * *
+direct 91 55897 0 0 0
+direct 95 60919 1 1 *
+direct 105 74419 1 1 1
+direct 115 89269 0 0 0
+direct 117 92401 1 * 1
+direct 123 102121 0 0 0
+direct 129 112327 1 1 1
+direct 131 115837 2 * 2
+direct 137 126691 2 2 2
+direct 147 145861 1 1 *
+direct 159 170647 0 * 0
+direct 173 202021 2 * *
+direct 185 231019 0 0 0
+direct 189 241117 1 1 1
+direct 191 246247 0 * *
+direct 193 251431 0 0 0
+tests by type [((7, 'hidden'), 11), ((7, 'inert'), 13), ((7, 'split'), 6), ((13, 'hidden'), 8), ((13, 'inert'), 15), ((13, 'split'), 7)]
+visible counts [1450, 1532, 1422]
+visible lag 1 [1408, 1491, 1504]
+visible lag 2 [1435, 1500, 1467]
+visible lag 3 [1501, 1425, 1475]
+visible lag 4 [1448, 1480, 1472]
+visible D, W, E 29617 4400 21149
+insertion bonuses 1048 1039
+bonus histogram [(0, 885), (1, 834), (2, 1284), (3, 1284), (4, 1320), (5, 726), (6, 174), (7, 48), (8, 6)] mean 5864/2187 qualifying gaps 312
+mismatch lower bound 6133/9662 energy upper bound 28780/4831
+inconclusive dyadic blocks 64 largest (37, Fraction(3, 5), 2887, 5275)
+minimum for M >= 38 (Fraction(217, 360), 184, 21707, 43125)
+dilations incl. 1 18 max upper E, multiplier (30718, 31) W 4831
