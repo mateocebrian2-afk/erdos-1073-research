@@ -1,0 +1,18 @@
+full 621 above 10^14 482
+short 172 above 10^14 131
+band 171 above 10^14 130
+largest band (product, p, q, d) (262661287800313861, 512494973, 512514857, 19884)
+coefficient 23/20 power 1/ 20 segments 281
+minimum (ratio squared, 2X left, 2X right, j, n) (Fraction(66355200, 48575819), 48302554, 48575819, 24, 10)
+coefficient 4 power 1/ 12 segments 979
+minimum (ratio squared, 2X left, 2X right, j, n) (Fraction(72000000, 3734399), 3714218, 3734399, 20, 15)
+log2(X)  band  full
+20 8 23
+21 5 16
+22 10 33
+23 16 40
+24 11 43
+25 14 67
+26 29 97
+27 31 112
+28 32 131
