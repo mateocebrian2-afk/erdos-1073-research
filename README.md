@@ -17,6 +17,8 @@ See [NOTE.md](NOTE.md). Submissions to erdosproblemaday.com: [SUBMISSION.md](SUB
 
 **25 December 2026.** [A second computation with explicit error bounds](CR_CERTIFIED.md) finds **1,597 of 4,836** W×T prime pairs with $pq<10^{25}$ satisfying $pq\mid(p-1)!+1$. It also finds 6,607 successes among 20,196 level-0 primes $q<610000000000$. The [table](cr_certified.tsv) gives exact Eisenstein coordinates for the character sum in Proposition C. [The unit index](UNIT_INDEX.md) is one for $q>7$. **The problem remains open.**
 
+**Class numbers and units (25 December 2026).** [UNIT_DISTRIBUTION.md](UNIT_DISTRIBUTION.md) derives the cyclotomic unit exponent modulo 27 from three character sums. For $q>7$ in the level-zero family the relative class number satisfies $h^-\equiv h^++3\pmod9$. The pairs $s=17,193$ have identical $(h^+,h^-)\bmod27$ and opposite factorial decisions. The note includes both distribution tables, the [code](unit_distribution.py) and [direct checks](unit_distribution.log).
+
 **Proved results.**
 * **Upper bound** ([UPPER_BOUND.md](UPPER_BOUND.md)): $A(x)\le(0.6484+o(1))\,x/\sqrt{\log x\log\log x}$, via a divisor count of $n!+1$ and Stewart's lemma. The same order was obtained earlier by Jain, and it is superseded by Rusakiewicz's $x/\log x$.
 * **Incidence criterion** ([PIGEONHOLE.md](PIGEONHOLE.md)): the answer is no as soon as $\#\{(n,q): n\le N,\ q\le N^K \text{ prime},\ q\mid n!+1\}\ge N+N^{2/3+\delta}$ infinitely often, for some fixed $K$. The data give $1.48N$ at $N=1000$, $K=3$, in agreement with the model $\approx\frac94\pi(N)+N\log K$. Unconditionally only $\pi(N)$ is known. Closing this gap, which amounts to equidistribution of $n!\bmod q$ at level $N^K$ with $K>e$, is where a solution would have to come from.

@@ -1,5 +1,7 @@
 # The cube root on level-0 primes as a question about units (24 December 2026)
 
+**Update, 25 December.** [The index proof](UNIT_INDEX.md) settles the qualification on the unit group below for every $q>7$ in the family. [The distribution note](UNIT_DISTRIBUTION.md) lifts Theorem 4 to modulus 27 and studies the two class numbers.
+
 ## Background: the condition (CR)
 
 The conditional "no" for #1073 goes through the doubly forced family W×T (JACOBI_FAMILY.md, Theorem 2; CUBE_ROOT.md §5). It needs at least $S^c$ odd $s\le S$ satisfying three conditions:
@@ -170,7 +172,7 @@ Chowla's theorem says the factorial is the residue at the ramified prime of a un
 
 **Class numbers.** For $q=61,331,547,1951,2437,3571,4219$ the log gives $N(\gamma')=N(\gamma_2)/4=1,1,4,4,7,7,28$. These are exactly the class numbers listed in Hoshi–Iida, "Simplest cubic fields with small class number" (arXiv 2603.18802), for $m'=39,93,120,228,255,309,336$; the value for $m'=336$ is in their §3 PARI listing, not in Tables 1–7. So $k=1$ for these seven fields.
 
-The round-9 referee extended the comparison to eight more fields ($m'=444,\dots,822$; $s=33,\dots,61$) and found agreement. That referee also argued from Cusick's lower bound for regulators, $R\ge\frac1{16}\log^2(D/4)$, together with Lemma 3, that $k=1$ for every level-0 $q>7$. We have not written that argument out, so we do not use it.
+The round-9 referee extended the comparison to eight more fields ($m'=444,\dots,822$; $s=33,\dots,61$) and found agreement. That referee also argued from Cusick's lower bound for regulators, $R\ge\frac1{16}\log^2(D/4)$, together with Lemma 3, that $k=1$ for every level-0 $q>7$. A proof is now given in [UNIT_INDEX.md](UNIT_INDEX.md).
 
 **No congruence subfamily.** `level0_bias.py` (log in `level0_bias.log`) uses `level0_1e9.txt`, which holds all 1128 level-0 primes with odd $s<12200$, $q<1.005\cdot10^9$. It tests $[c=0]$ against $s\bmod 3,9,27,81$: $\chi^2$ gives $p=0.13,\ 0.27,\ 0.59,\ 0.27$. Modulo 81 the expected counts in the $c=0$ cells are about 4.5, so the approximation is marginal there. There is no sign that (CR) is forced by a congruence on $s$ at these moduli.
 
