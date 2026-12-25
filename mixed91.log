@@ -1,0 +1,63 @@
+2 and 4, same unequal 16379 cross equal [7955, 8212] D 32546
+through 53 zero tags, collisions by lag [(0, 0), (0, 1), (0, 1), (0, 0)]
+through 59 zero tags, collisions by lag [(0, 0), (0, 0), (0, 0), (0, 0)]
+prime factors [3, 5, 7, 11, 13, 17, 19, 31, 37, 41, 43, 47, 53, 71, 73] offset 79
+sample size 14348907 augmented rank 17
+factorial
+lag 1 start 0 squared differences 31596293214 mixed x4 / N -247 D 3303
+lag 1 start 1 squared differences 31596293214 mixed x4 / N -247 D 3303
+lag 1 start 2 squared differences 31596293214 mixed x4 / N -247 D 3303
+lag 1 start 3 squared differences 31586727276 mixed x4 / N -244 D 3302
+lag 2 start 0 squared differences 31098864438 mixed x4 / N -91 D 3251
+lag 2 start 1 squared differences 31098864438 mixed x4 / N -91 D 3251
+lag 2 start 2 squared differences 31098864438 mixed x4 / N -91 D 3251
+lag 3 start 0 squared differences 30582303786 mixed x4 / N 71 D 3197
+lag 3 start 1 squared differences 30591869724 mixed x4 / N 68 D 3198
+lag 4 start 0 squared differences 30486644406 mixed x4 / N 101 D 3187
+N 14348907 W 4831 sum squares 311333018148 E 23137
+plus min max 21574 27094 minus min max 21406 27199 threshold 33817
+T / W 65092/14493
+constant
+lag 1 start 0 squared differences 0 mixed x4 / N 9662 D 0
+lag 1 start 1 squared differences 0 mixed x4 / N 9662 D 0
+lag 1 start 2 squared differences 0 mixed x4 / N 9662 D 0
+lag 1 start 3 squared differences 0 mixed x4 / N 9662 D 0
+lag 2 start 0 squared differences 0 mixed x4 / N 9662 D 0
+lag 2 start 1 squared differences 0 mixed x4 / N 9662 D 0
+lag 2 start 2 squared differences 0 mixed x4 / N 9662 D 0
+lag 3 start 0 squared differences 0 mixed x4 / N 9662 D 0
+lag 3 start 1 squared differences 0 mixed x4 / N 9662 D 0
+lag 4 start 0 squared differences 0 mixed x4 / N 9662 D 0
+N 14348907 W 4831 sum squares 0 E 120775
+plus min max 21430 27163 minus min max 21430 27163 threshold 33817
+T / W 0
+cyclic tags, offset 79
+sample size 19683 augmented rank 11
+factorial
+lag 1 start 0 squared differences 43341966 mixed x4 / N -247 D 3303
+lag 1 start 1 squared differences 43341966 mixed x4 / N -247 D 3303
+lag 1 start 2 squared differences 43341966 mixed x4 / N -247 D 3303
+lag 1 start 3 squared differences 43328844 mixed x4 / N -244 D 3302
+lag 2 start 0 squared differences 42659622 mixed x4 / N -91 D 3251
+lag 2 start 1 squared differences 42659622 mixed x4 / N -91 D 3251
+lag 2 start 2 squared differences 42659622 mixed x4 / N -91 D 3251
+lag 3 start 0 squared differences 41951034 mixed x4 / N 71 D 3197
+lag 3 start 1 squared differences 41964156 mixed x4 / N 68 D 3198
+lag 4 start 0 squared differences 41819814 mixed x4 / N 101 D 3187
+N 19683 W 4831 sum squares 427068612 E 23137
+plus min max 22156 26401 minus min max 22195 26284 threshold 33817
+T / W 65092/14493
+constant
+lag 1 start 0 squared differences 0 mixed x4 / N 9662 D 0
+lag 1 start 1 squared differences 0 mixed x4 / N 9662 D 0
+lag 1 start 2 squared differences 0 mixed x4 / N 9662 D 0
+lag 1 start 3 squared differences 0 mixed x4 / N 9662 D 0
+lag 2 start 0 squared differences 0 mixed x4 / N 9662 D 0
+lag 2 start 1 squared differences 0 mixed x4 / N 9662 D 0
+lag 2 start 2 squared differences 0 mixed x4 / N 9662 D 0
+lag 3 start 0 squared differences 0 mixed x4 / N 9662 D 0
+lag 3 start 1 squared differences 0 mixed x4 / N 9662 D 0
+lag 4 start 0 squared differences 0 mixed x4 / N 9662 D 0
+N 19683 W 4831 sum squares 0 E 120775
+plus min max 21898 26713 minus min max 21898 26713 threshold 33817
+T / W 0

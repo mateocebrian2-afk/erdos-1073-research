@@ -31,6 +31,8 @@ See [NOTE.md](NOTE.md). Submissions to erdosproblemaday.com: [SUBMISSION.md](SUB
 
 **Signed subsets and deleting hidden positions (25 December 2026).** [SIGNED91.md](SIGNED91.md) gives low-degree signed subset tests in all 41 visible classes. Deleting any positions can only decrease the total metric distance in equal-length sliding windows. This yields a four-lag criterion on the compressed visible word. Under explicit count conditions almost all small prime dilations give mean energy below 7 even with arbitrary hidden labels. The undilated asymptotic estimate remains open.
 
+**Paired dilations and multiplier 1 (25 December 2026).** [MIXED91.md](MIXED91.md) recovers the original energy exactly from paired agreement counts even when every individual sampled energy is close to its mean. A small-prime version has a power-saving error under polynomial pair growth. A separate identity uses just 2 and 4 and a split by parameter residues modulo 4. The fixed-multiplier lower bound remains open.
+
 **Proved results.**
 * **Upper bound** ([UPPER_BOUND.md](UPPER_BOUND.md)): $A(x)\le(0.6484+o(1))\,x/\sqrt{\log x\log\log x}$, via a divisor count of $n!+1$ and Stewart's lemma. The same order was obtained earlier by Jain, and it is superseded by Rusakiewicz's $x/\log x$.
 * **Incidence criterion** ([PIGEONHOLE.md](PIGEONHOLE.md)): the answer is no as soon as $\#\{(n,q): n\le N,\ q\le N^K \text{ prime},\ q\mid n!+1\}\ge N+N^{2/3+\delta}$ infinitely often, for some fixed $K$. The data give $1.48N$ at $N=1000$, $K=3$, in agreement with the model $\approx\frac94\pi(N)+N\log K$. Unconditionally only $\pi(N)$ is known. Closing this gap, which amounts to equidistribution of $n!\bmod q$ at level $N^K$ with $K>e$, is where a solution would have to come from.
