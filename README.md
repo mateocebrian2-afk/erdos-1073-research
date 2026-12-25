@@ -41,6 +41,8 @@ See [NOTE.md](NOTE.md). Submissions to erdosproblemaday.com: [SUBMISSION.md](SUB
 
 **Exact two-index tests (25 December 2026).** [SCALAR.md](SCALAR.md) gives 3,227 directly verified products in the specified family up to q = 8,388,608 and a finite lower bound on every dyadic interval in the stated range. A separate weighted sieve criterion starts with divisors of d! − 1. Its growth and distribution hypotheses remain open.
 
+**Signed Wilson-gap errors (25 December 2026).** [SIGNED_GAP.md](SIGNED_GAP.md) bounds the signed error by 23.5% of its weighted absolute sum throughout a finite range. A separate mean-square theorem allows both prime intervals to vary for almost all common factorial targets. The target 1 remains open at unbounded scales.
+
 **Proved results.**
 * **Upper bound** ([UPPER_BOUND.md](UPPER_BOUND.md)): $A(x)\le(0.6484+o(1))\,x/\sqrt{\log x\log\log x}$, via a divisor count of $n!+1$ and Stewart's lemma. The same order was obtained earlier by Jain, and it is superseded by Rusakiewicz's $x/\log x$.
 * **Incidence criterion** ([PIGEONHOLE.md](PIGEONHOLE.md)): the answer is no as soon as $\#\{(n,q): n\le N,\ q\le N^K \text{ prime},\ q\mid n!+1\}\ge N+N^{2/3+\delta}$ infinitely often, for some fixed $K$. The data give $1.48N$ at $N=1000$, $K=3$, in agreement with the model $\approx\frac94\pi(N)+N\log K$. Unconditionally only $\pi(N)$ is known. Closing this gap, which amounts to equidistribution of $n!\bmod q$ at level $N^K$ with $K>e$, is where a solution would have to come from.
