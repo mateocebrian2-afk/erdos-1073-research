@@ -1,0 +1,38 @@
+two-label mixtures [Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)] [Fraction(1, 10), Fraction(1, 10), Fraction(1, 10), Fraction(1, 10)]
+local checks 166 shift checks 75956
+q > 7, q < 610000000000
+20195 [6607, 6894, 6694] sum norm 64969 lags x2 [152, 306, 118, 17] E 102730 mean 5.08791 lower 1287 rainbow 12284
+q > 7, pairs with pq < 10^25
+4835 [1597, 1690, 1548] sum norm 15607 lags x2 [-247, -93, 70, 101] E 23137 mean 4.78928 lower 356 rainbow 3079
+dyadic 20000 40000
+168 [52, 60, 56] sum norm 48 lags x2 [13, 5, 12, -29] E 872 mean 5.31707 lower 10 rainbow 102
+dyadic 40000 80000
+336 [108, 114, 114] sum norm 36 lags x2 [1, 8, -27, -50] E 1571 mean 4.73193 lower 26 rainbow 209
+dyadic 80000 160000
+578 [191, 198, 189] sum norm 67 lags x2 [-10, -6, 19, 98] E 2959 mean 5.15505 lower 36 rainbow 357
+dyadic 160000 320000
+1006 [310, 353, 343] sum norm 1519 lags x2 [-81, -23, 38, 6] E 4686 mean 4.67665 lower 78 rainbow 657
+dyadic 320000 640000
+1821 [621, 639, 561] sum norm 5004 lags x2 [-164, -115, 84, 49] E 8306 mean 4.57127 lower 148 rainbow 1194
+dyadic 378739 757478
+2127 [730, 736, 661] sum norm 5211 lags x2 [-125, -37, -6, -23] E 9968 mean 4.69524 lower 164 rainbow 1364
+s > 700001
+311 [108, 114, 89] sum norm 511 lags x2 [-1, 9, -23, -7] E 1486 mean 4.84039 lower 23 rainbow 200
+H 16 sum over s of row energies 76955 M*H 77360
+h, multiplicities and square of absolute character sum
+0 1597 1690 1548 15607
+1 1638 1588 1609 1891
+2 1545 1616 1674 12523
+3 1630 1602 1603 757
+4 1633 1627 1575 3052
+5 1674 1586 1575 8833
+6 1596 1658 1581 4999
+7 1636 1563 1636 5329
+8 1599 1594 1642 2089
+9 1598 1575 1662 6097
+10 1626 1601 1608 499
+11 1582 1604 1649 3499
+12 1672 1579 1584 8209
+13 1565 1631 1639 4948
+14 1597 1585 1653 3952
+15 1605 1617 1613 112
