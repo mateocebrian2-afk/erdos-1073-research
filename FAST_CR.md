@@ -4,6 +4,8 @@ The conditional "no" for #1073 needs the condition **(CR)**: $((q-1)/3)!\equiv1\
 
 This note gives an algorithm that decides (CR) for one $q$ in about $3.6\sqrt q$ steps, and uses it far beyond that range. It produces evidence, not a proof.
 
+**Update, 25 December.** [CR_CERTIFIED.md](CR_CERTIFIED.md) checks the decisions independently with explicit error bounds, gives exact counts at the decimal cutoffs and extends the W×T search. The statistics below retain the original parameter cuts.
+
 ## 1. The algorithm
 
 Notation is as in LEVEL0_UNITS.md, with $m=(q-1)/3$.
@@ -33,15 +35,15 @@ $$\log\theta_i=\tfrac13\big(\log q+2\,\mathrm{Re}(\omega^iS)\big).$$
 
 **Cost.** One $q$ costs $O(\sqrt q)$ evaluations of exp, erfc and $E_1$, plus $\pi(N)$ modular exponentiations. That is about 0.3 s at $q\approx10^{11}$ and about 1.5 s at $q\approx7\cdot10^{12}$. Computing the factorial directly costs $q/3$ multiplications: about 2 minutes at $q\approx7\cdot10^{10}$.
 
-**Why the answer can be trusted.** A wrong $\varepsilon$, a wrong labelling or an inaccurate $L(1,\chi)$ would make $(a,b)$ non-integral. Integrality to within $10^{-5}$ is a strong internal check. There are also external checks:
+**Why the answer can be trusted.** Near-integrality can detect some errors, but cannot certify the labelling or the final decision. Integrality to within $10^{-5}$ is a strong internal check. There are also external checks:
 * *Agreement with the direct computation.* The algorithm agrees with the factorial for all 1127 level-0 primes $61\le q<1.005\cdot10^9$, where `level0_1e9.txt` has the factorial computed directly.
 * *Direct checks beyond $10^9$.* `level0_fast_directcheck.txt` runs `level0_fast ... check`, which also computes the factorial. All 9 computations near $q\approx6.8\cdot10^{10}$ and $q\approx2.7\cdot10^{11}$ agree, 3 of them with $c=0$.
 
 ## 2. Results
 
 **What was computed.**
-* *Run A:* all level-0 primes with $12201\le s\le300001$, i.e. $10^9<q<6.1\cdot10^{11}$. With `level0_1e9.txt` (direct factorials, $s<12200$) this gives every level-0 prime $q<6.1\cdot10^{11}$: 20153 primes.
-* *Run B:* the W×T pairs only (both $p=(9s^2+1)/2$ and $q$ prime) for $300003\le s\le700001$, i.e. $q<3.31\cdot10^{12}$. That is 2283 more pairs, for 4525 pairs in all.
+* *Run A:* all level-0 primes with $12201\le s\le300001$, together with the earlier direct factorials for $s<12200$, give 20153 primes through $s=300001$.
+* *Run B:* the W×T pairs only (both $p=(9s^2+1)/2$ and $q$ prime) for $300003\le s\le700001$. That is 2283 more pairs, for 4525 pairs in all.
 * All 21308 fast computations had integral $(a,b)$ (maximum residual $1.1\cdot10^{-5}$), passed the period-equation check, and gave the same cube root from both theta identities.
 
 **Checks against direct factorials.**
@@ -52,8 +54,8 @@ $$\log\theta_i=\tfrac13\big(\log q+2\,\mathrm{Re}(\omega^iS)\big).$$
 
 | set | $c=0$ | proportion | 95% CI | $p$ vs $1/3$ |
 |---|---|---|---|---|
-| all level-0 primes $q<6.1\cdot10^{11}$ | 6599 / 20153 | 0.3274 | 0.3210–0.3340 | 0.077 |
-| W×T pairs, $s<7\cdot10^5$ ($q<3.3\cdot10^{12}$) | 1489 / 4525 | 0.3291 | 0.3154–0.3430 | 0.55 |
+| all level-0 primes $s\le300001$ | 6599 / 20153 | 0.3274 | 0.3210–0.3340 | 0.077 |
+| W×T pairs, $s\le700001$ | 1489 / 4525 | 0.3291 | 0.3154–0.3430 | 0.55 |
 
 * *By range of $s$.* The proportion over all level-0 primes stays between 0.313 and 0.343 in each range of $s$, and the regression on $\log s$ is flat (slope $+0.0017\pm0.0030$).
 * *Congruences.* There is no dependence on $s$ modulo 3, 9, 27, 81, 5, 7, 8, 11 or 13: permutation $\chi^2$ tests give $p\ge0.18$.
@@ -71,12 +73,12 @@ $$\log\theta_i=\tfrac13\big(\log q+2\,\mathrm{Re}(\omega^iS)\big).$$
 
 The conditional prediction, Bateman–Horn times $1/3$, matches the observed number of members to within 0.3% at the end of the range.
 
-**Two things that are proved, not conjectured.**
+**Interpretation of the computation.**
 * Each of the 1489 members is an explicit composite $u=pq<7.3\cdot10^{24}$ with $u\mid(p-1)!+1$, by Wilson's theorem and the third-index lemma. They are therefore genuine elements of the set counted by $A(x)$.
-* The class-number element is computed exactly for each $q$. If $k=1$, which the round-9 referee argued holds for all level-0 $q>7$, then $N(\gamma')$ is the class number $h_q$ of the simplest cubic field of conductor $q$, for 19025 conductors up to $6.1\cdot10^{11}$.
+* [UNIT_INDEX.md](UNIT_INDEX.md) proves $k=1$ for every level-0 $q>7$. Thus $N(\gamma')=h_q$ there. The numerical estimates of this norm here have not been independently certified by the new computation, which checks (CR) only.
 
 **What this does and does not show.**
-* Up to $q\approx3\cdot10^{12}$, (CR) behaves exactly like an independent event of probability $1/3$ on the Bateman–Horn family. The conditional "no" is consistent with the data by a wide margin.
+* Up to $q\approx3\cdot10^{12}$, (CR) has an observed frequency consistent with $1/3$ on the Bateman–Horn family. This comparison cannot establish independence.
 * None of this is a proof. (CR) remains the non-standard input, as described in LEVEL0_UNITS.md.
 
 ## Files
