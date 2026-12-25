@@ -1,0 +1,28 @@
+auxiliaries [7, 13, 19, 31, 37, 43, 61, 67, 73]
+direct conductors, tests, (d,visible) 14 125 [((0, False), 7), ((0, True), 28), ((1, False), 19), ((1, True), 26), ((2, False), 17), ((2, True), 28)]
+M W E rho 4835 4831 23137 -509/48310
+all Frobenius classes
+prime count, last, unseen edges, missing weight, interval 1 7 12382 30953 -6221/19324 30877/48310
+prime count, last, unseen edges, missing weight, interval 2 13 4904 12281 -12967/96620 5969/24155
+prime count, last, unseen edges, missing weight, interval 3 19 3530 8844 -9709/96620 16823/96620
+prime count, last, unseen edges, missing weight, interval 4 31 2065 5144 -3011/48310 941/9662
+prime count, last, unseen edges, missing weight, interval 5 37 908 2270 -3277/96620 3533/96620
+prime count, last, unseen edges, missing weight, interval 10 79 43 109 -109/9662 -763/96620
+prime count, last, unseen edges, missing weight, interval 17 157 0 0 -509/48310 -509/48310
+split only
+prime count, last, unseen edges, missing weight, interval 1 7 18582 46495 -9311/19324 9293/9662
+prime count, last, unseen edges, missing weight, interval 2 13 16461 41166 -10276/24155 41197/48310
+prime count, last, unseen edges, missing weight, interval 3 19 16027 40106 -40213/96620 16021/19324
+prime count, last, unseen edges, missing weight, interval 4 31 15344 38419 -38593/96620 19166/24155
+prime count, last, unseen edges, missing weight, interval 5 37 14236 35672 -7217/19324 70931/96620
+prime count, last, unseen edges, missing weight, interval 10 79 10856 27254 -2785/9662 13478/24155
+prime count, last, unseen edges, missing weight, interval 20 193 6694 16860 -17323/96620 33257/96620
+prime count, last, unseen edges, missing weight, interval 30 313 3986 10075 -2183/19324 1931/9662
+prime count, last, unseen edges, missing weight, interval 43 463 2091 5272 -3143/48310 953/9662
+prime count, last, unseen edges, missing weight, interval 50 577 1540 3862 -1207/24155 3379/48310
+prime count, last, unseen edges, missing weight, interval 100 1279 122 311 -671/48310 -409/96620
+prime count, last, unseen edges, missing weight, interval 177 2467 0 0 -509/48310 -509/48310
+three primes, unseen, dyadic blocks, worst upper bound and endpoints 188 7466 179/26 1067 2133
+all blocks, minimum M, upper bound 235 7 strict
+all blocks, minimum M, upper bound 500 568/91 inclusive
+all blocks, minimum M, upper bound 1000 1073/179 inclusive

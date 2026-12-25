@@ -25,6 +25,8 @@ See [NOTE.md](NOTE.md). Submissions to erdosproblemaday.com: [SUBMISSION.md](SUB
 
 **Paired deletions (25 December 2026).** [PAIRED_DELETIONS.md](PAIRED_DELETIONS.md) proves cancellation for the four lags after omitting common factors, on any sequence of dyadic blocks with growing pair count. Two complementary choices recover the original energy through a mixed second moment. A joint normal limit translates the remaining bound into a sign agreement criterion. The required upper bound on this agreement remains open.
 
+**Local unit tests for the undeleted covariance (25 December 2026).** [UNIT_COVARIANCE.md](UNIT_COVARIANCE.md) recovers oriented phases from cyclotomic units at auxiliary primes and bounds the error of restricting the four lags to pairs where both phases are recoverable. The finite dyadic certificate still holds with 188 labels left arbitrary. The asymptotic local upper bound remains open.
+
 **Proved results.**
 * **Upper bound** ([UPPER_BOUND.md](UPPER_BOUND.md)): $A(x)\le(0.6484+o(1))\,x/\sqrt{\log x\log\log x}$, via a divisor count of $n!+1$ and Stewart's lemma. The same order was obtained earlier by Jain, and it is superseded by Rusakiewicz's $x/\log x$.
 * **Incidence criterion** ([PIGEONHOLE.md](PIGEONHOLE.md)): the answer is no as soon as $\#\{(n,q): n\le N,\ q\le N^K \text{ prime},\ q\mid n!+1\}\ge N+N^{2/3+\delta}$ infinitely often, for some fixed $K$. The data give $1.48N$ at $N=1000$, $K=3$, in agreement with the model $\approx\frac94\pi(N)+N\log K$. Unconditionally only $\pi(N)$ is known. Closing this gap, which amounts to equidistribution of $n!\bmod q$ at level $N^K$ with $K>e$, is where a solution would have to come from.
