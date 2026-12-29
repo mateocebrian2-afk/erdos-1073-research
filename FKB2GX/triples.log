@@ -1,0 +1,5 @@
+Rows, triples, component sizes 956 1373 [(1, 872), (2, 35), (3, 2), (4, 2)]
+Matching and cover 937 937
+All double-sided rows checked mod q^2
+Minimum in (Y,2Y] and first j (Fraction(109, 1903), 131071)
+Dyadic counts [(4096, 60), (8192, 102), (16384, 146), (32768, 219), (65536, 327)]

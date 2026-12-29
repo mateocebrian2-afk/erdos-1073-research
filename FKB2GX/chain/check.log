@@ -1,0 +1,9 @@
+Número de parejas comprobadas 24
+Intervalo de P cubierto, extremo superior abierto 4096 34476064531
+Meta incluida 34359738368 hasta x = 4722366482869645213696
+Máximo de d 64668
+Mayor producto 1188601255043817340669
+Menor solapamiento medido en 2P 63
+Máximo de q/p 7333/6803
+Verificados los cortes q < p^(9/8) y q < p^(3/2)
+Mínimo de U4 usando solo los testigos q <= 2P y p > P 8444815717602003045601/135060899450829847381441

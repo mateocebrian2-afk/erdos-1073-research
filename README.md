@@ -1,5 +1,19 @@
 # Research on Erdős problem 1073
 
+## Erdős Problem a Day · FKB2GX · 29 December 2026
+
+> «Vamos a concentrarnos directamente en demostrar que existen suficientes índices $n$ para los que $n!+1$ posee dos factores primos distintos suficientemente pequeños.»
+>
+> — Mateo Cebrián Fraile
+
+[**Exact matchings for prime divisors of Wilson quotients**](FKB2GX/EXACT_1073.md) · [Verification guide and data](FKB2GX/README.md) · [Lean checks](FKB2GX/lean.log)
+
+This branch contains supporting material for submission **FKB2GX** on [Erdős problem 1073](https://www.erdosproblemaday.com/problem/1073). The selection theorem applies to all prime rows in a fixed window under an explicit hypothesis on the lists. Its application to simple divisors uses classical $abc$. The finite computation certifies 937 disjoint triples within the recorded table. A polynomial lower bound for $A(x)$ remains open here.
+
+Mateo Cebrián Fraile directed the project. OpenAI GPT-6 (Codex) developed the arguments, wrote the technical text and code, and ran the checks. No independent human verification or priority is claimed.
+
+## Earlier research
+
 [Problem 1073](https://www.erdosproblems.com/1073) asks: let $A(x)$ count the composite $u<x$ with $u\mid n!+1$ for some $n$. Is $A(x)\le x^{o(1)}$? The sequence is OEIS [A256519](https://oeis.org/A256519): 25, 121, 169, 437, 551, …
 
 **25 December 2026 · [Reduction to semiprimes and improved upper bound](THREE_FACTORS.md).** The full set and its semiprimes (including squares) have exactly the same upper growth exponent. For three or more prime factors counted with multiplicity we obtain $O(x(\log\log x)^2/\log^3 x)$. In combination with the known factorial fibre estimate this gives $A(x)\le(\log(8/5)+o(1))x/\log x$, with $\log(8/5)=0.4700036292\ldots$. The [finite checks](three_factors.log) accompany the proof. The problem remains open.
