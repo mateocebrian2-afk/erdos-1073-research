@@ -1,0 +1,3 @@
+'OddReflectionLower1073.oddWitnessGood' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddReflectionLower1073.oddWitnessInjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddReflectionLower1073.lowerFinite' depends on axioms: [propext, Classical.choice, Quot.sound]
