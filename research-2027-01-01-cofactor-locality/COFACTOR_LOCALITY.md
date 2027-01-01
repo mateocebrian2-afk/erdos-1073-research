@@ -85,6 +85,20 @@ If one retained the *entire* F modulus and 0<m<F, then p m≡1
 mod F determines W uniquely. The missing 2-adic digits are thus a
 real information loss, not an actual change to W_p.
 
+### Exact position of the true Wilson cofactor
+
+There is no free randomness in the missing digits. Set 2^j=p t+h
+with 0<=h<p. Because F=2^j D' and F≡-1 mod p, we have
+D' h+1≡0 mod p. If D'>1, then
+a=(D' h+1)/p is an integer in [0,D'), and
+W = D' floor(2^j/p) + a.
+Thus the canonical position in the congruence progression is exactly
+floor(2^j/p), with the residue a correspondingly correlated to it.
+Varying j does not create independent trials of the prime-divisor event:
+the exact equality pW=F+1 persists. A transfer of the local model to
+this canonical position needs new information about the exact factorial
+products across p.
+
 ### Implication and limitation
 Neither the size of the Wilson quotient (even to relative error
 W^(alpha-1)) nor a large system of genuine factorial prime-power
