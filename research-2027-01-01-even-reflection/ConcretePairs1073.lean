@@ -2060,123 +2060,153 @@ theorem prime_4498990032296049864443764715000903587 : Nat.Prime 4498990032296049
     · exact power_ne_one 4498990032296049864443764715000903587 2 3452793578124366741706649819647662 286970164674572134603013959624761557 [false,true,true,true,false,true,false,true,false,true,true,true,false,false,false,true,true,true,false,false,false,false,false,true,false,true,true,true,true,true,true,true,false,false,true,true,true,false,true,true,false,true,false,false,false,false,false,true,false,false,false,false,false,false,true,true,true,false,true,false,true,false,true,true,true,false,false,true,true,false,true,true,false,false,false,true,true,true,true,true,false,true,false,false,false,false,true,true,true,false,false,false,false,true,true,false,false,false,true,true,true,true,false,false,false,true,false,true,false,true,false,true] (by decide) (by decide) (by decide)
     · exact power_ne_one 4498990032296049864443764715000903587 2 14263081613975499903544542 1098452418710839402980189686099568154 [false,true,true,true,true,false,true,true,false,false,true,true,false,true,false,false,true,true,true,true,false,false,false,true,true,true,true,true,false,false,true,false,true,false,true,false,true,false,false,true,true,false,false,false,true,false,true,true,true,true,true,true,true,false,false,false,false,false,true,false,true,true,false,false,true,true,false,false,true,false,true,false,false,false,true,true,false,false,true,true,true,true,false,true] (by decide) (by decide) (by decide)
     · exact power_ne_one 4498990032296049864443764715000903587 2 71514701079938526 2268240444570823272163596054058911401 [false,true,true,true,true,false,true,true,true,false,true,false,false,false,false,true,false,true,true,false,true,false,false,false,false,true,false,false,false,true,true,true,true,false,true,true,true,true,false,false,false,true,false,false,true,false,false,false,false,true,true,true,true,true,true,true] (by decide) (by decide) (by decide)
-theorem pair_1 : 23*19 ∣ (18:ℕ).factorial+1 := by
+theorem witness_1 : (19:ℕ)-1=18 := by decide
+theorem pair_1 : 23*19 ∣ ((19:ℕ)-1).factorial+1 := by
   have H := (evenReflectionWilson 23 19 4 prime_23 prime_19 (by decide) ⟨2,by decide⟩ (by decide)).mp (by decide)
   exact H
 #print axioms pair_1
-theorem pair_2 : 29*19 ∣ (18:ℕ).factorial+1 := by
+theorem witness_2 : (19:ℕ)-1=18 := by decide
+theorem pair_2 : 29*19 ∣ ((19:ℕ)-1).factorial+1 := by
   have H := (evenReflectionWilson 29 19 10 prime_29 prime_19 (by decide) ⟨5,by decide⟩ (by decide)).mp (by decide)
   exact H
 #print axioms pair_2
-theorem pair_3 : 479001599*479001587 ∣ (479001586:ℕ).factorial+1 := by
+theorem witness_3 : (479001587:ℕ)-1=479001586 := by decide
+theorem pair_3 : 479001599*479001587 ∣ ((479001587:ℕ)-1).factorial+1 := by
   have H := (evenReflectionWilson 479001599 479001587 12 prime_479001599 prime_479001587 (by decide) ⟨6,by decide⟩ (by decide)).mp (by decide)
   exact H
 #print axioms pair_3
-theorem pair_4 : 59*41 ∣ (40:ℕ).factorial+1 := by
+theorem witness_4 : (41:ℕ)-1=40 := by decide
+theorem pair_4 : 59*41 ∣ ((41:ℕ)-1).factorial+1 := by
   have H := (evenReflectionWilson 59 41 18 prime_59 prime_41 (by decide) ⟨9,by decide⟩ (by decide)).mp (by decide)
   exact H
 #print axioms pair_4
-theorem pair_5 : 625793187653*625793187629 ∣ (625793187628:ℕ).factorial+1 := by
+theorem witness_5 : (625793187629:ℕ)-1=625793187628 := by decide
+theorem pair_5 : 625793187653*625793187629 ∣ ((625793187629:ℕ)-1).factorial+1 := by
   have H := (evenReflectionWilson 625793187653 625793187629 24 prime_625793187653 prime_625793187629 (by decide) ⟨12,by decide⟩ (by decide)).mp (by decide)
   exact H
 #print axioms pair_5
-theorem pair_6 : 239*211 ∣ (210:ℕ).factorial+1 := by
+theorem witness_6 : (211:ℕ)-1=210 := by decide
+theorem pair_6 : 239*211 ∣ ((211:ℕ)-1).factorial+1 := by
   have H := (evenReflectionWilson 239 211 28 prime_239 prime_211 (by decide) ⟨14,by decide⟩ (by decide)).mp (by decide)
   exact H
 #print axioms pair_6
-theorem pair_7 : 61*19 ∣ (18:ℕ).factorial+1 := by
+theorem witness_7 : (19:ℕ)-1=18 := by decide
+theorem pair_7 : 61*19 ∣ ((19:ℕ)-1).factorial+1 := by
   have H := (evenReflectionWilson 61 19 42 prime_61 prime_19 (by decide) ⟨21,by decide⟩ (by decide)).mp (by decide)
   exact H
 #print axioms pair_7
-theorem pair_8 : 61*17 ∣ (16:ℕ).factorial+1 := by
+theorem witness_8 : (17:ℕ)-1=16 := by decide
+theorem pair_8 : 61*17 ∣ ((17:ℕ)-1).factorial+1 := by
   have H := (evenReflectionWilson 61 17 44 prime_61 prime_17 (by decide) ⟨22,by decide⟩ (by decide)).mp (by decide)
   exact H
 #print axioms pair_8
-theorem pair_9 : 83*37 ∣ (36:ℕ).factorial+1 := by
+theorem witness_9 : (37:ℕ)-1=36 := by decide
+theorem pair_9 : 83*37 ∣ ((37:ℕ)-1).factorial+1 := by
   have H := (evenReflectionWilson 83 37 46 prime_83 prime_37 (by decide) ⟨23,by decide⟩ (by decide)).mp (by decide)
   exact H
 #print axioms pair_9
-theorem pair_10 : 6089*6043 ∣ (6042:ℕ).factorial+1 := by
+theorem witness_10 : (6043:ℕ)-1=6042 := by decide
+theorem pair_10 : 6089*6043 ∣ ((6043:ℕ)-1).factorial+1 := by
   have H := (evenReflectionWilson 6089 6043 46 prime_6089 prime_6043 (by decide) ⟨23,by decide⟩ (by decide)).mp (by decide)
   exact H
 #print axioms pair_10
-theorem pair_11 : 67*19 ∣ (18:ℕ).factorial+1 := by
+theorem witness_11 : (19:ℕ)-1=18 := by decide
+theorem pair_11 : 67*19 ∣ ((19:ℕ)-1).factorial+1 := by
   have H := (evenReflectionWilson 67 19 48 prime_67 prime_19 (by decide) ⟨24,by decide⟩ (by decide)).mp (by decide)
   exact H
 #print axioms pair_11
-theorem pair_12 : 967*919 ∣ (918:ℕ).factorial+1 := by
+theorem witness_12 : (919:ℕ)-1=918 := by decide
+theorem pair_12 : 967*919 ∣ ((919:ℕ)-1).factorial+1 := by
   have H := (evenReflectionWilson 967 919 48 prime_967 prime_919 (by decide) ⟨24,by decide⟩ (by decide)).mp (by decide)
   exact H
 #print axioms pair_12
-theorem pair_13 : 167381*167329 ∣ (167328:ℕ).factorial+1 := by
+theorem witness_13 : (167329:ℕ)-1=167328 := by decide
+theorem pair_13 : 167381*167329 ∣ ((167329:ℕ)-1).factorial+1 := by
   have H := (evenReflectionWilson 167381 167329 52 prime_167381 prime_167329 (by decide) ⟨26,by decide⟩ (by decide)).mp (by decide)
   exact H
 #print axioms pair_13
-theorem pair_14 : 601*547 ∣ (546:ℕ).factorial+1 := by
+theorem witness_14 : (547:ℕ)-1=546 := by decide
+theorem pair_14 : 601*547 ∣ ((547:ℕ)-1).factorial+1 := by
   have H := (evenReflectionWilson 601 547 54 prime_601 prime_547 (by decide) ⟨27,by decide⟩ (by decide)).mp (by decide)
   exact H
 #print axioms pair_14
-theorem pair_15 : 951628008911*951628008853 ∣ (951628008852:ℕ).factorial+1 := by
+theorem witness_15 : (951628008853:ℕ)-1=951628008852 := by decide
+theorem pair_15 : 951628008911*951628008853 ∣ ((951628008853:ℕ)-1).factorial+1 := by
   have H := (evenReflectionWilson 951628008911 951628008853 58 prime_951628008911 prime_951628008853 (by decide) ⟨29,by decide⟩ (by decide)).mp (by decide)
   exact H
 #print axioms pair_15
-theorem pair_16 : 352600227238301502049958597925403*352600227238301502049958597925341 ∣ (352600227238301502049958597925340:ℕ).factorial+1 := by
+theorem witness_16 : (352600227238301502049958597925341:ℕ)-1=352600227238301502049958597925340 := by decide
+theorem pair_16 : 352600227238301502049958597925403*352600227238301502049958597925341 ∣ ((352600227238301502049958597925341:ℕ)-1).factorial+1 := by
   have H := (evenReflectionWilson 352600227238301502049958597925403 352600227238301502049958597925341 62 prime_352600227238301502049958597925403 prime_352600227238301502049958597925341 (by decide) ⟨31,by decide⟩ (by decide)).mp (by decide)
   exact H
 #print axioms pair_16
-theorem pair_17 : 431*367 ∣ (366:ℕ).factorial+1 := by
+theorem witness_17 : (367:ℕ)-1=366 := by decide
+theorem pair_17 : 431*367 ∣ ((367:ℕ)-1).factorial+1 := by
   have H := (evenReflectionWilson 431 367 64 prime_431 prime_367 (by decide) ⟨32,by decide⟩ (by decide)).mp (by decide)
   exact H
 #print axioms pair_17
-theorem pair_18 : 1823*1753 ∣ (1752:ℕ).factorial+1 := by
+theorem witness_18 : (1753:ℕ)-1=1752 := by decide
+theorem pair_18 : 1823*1753 ∣ ((1753:ℕ)-1).factorial+1 := by
   have H := (evenReflectionWilson 1823 1753 70 prime_1823 prime_1753 (by decide) ⟨35,by decide⟩ (by decide)).mp (by decide)
   exact H
 #print axioms pair_18
-theorem pair_19 : 262819*262747 ∣ (262746:ℕ).factorial+1 := by
+theorem witness_19 : (262747:ℕ)-1=262746 := by decide
+theorem pair_19 : 262819*262747 ∣ ((262747:ℕ)-1).factorial+1 := by
   have H := (evenReflectionWilson 262819 262747 72 prime_262819 prime_262747 (by decide) ⟨36,by decide⟩ (by decide)).mp (by decide)
   exact H
 #print axioms pair_19
-theorem pair_20 : 4224758601013*4224758600939 ∣ (4224758600938:ℕ).factorial+1 := by
+theorem witness_20 : (4224758600939:ℕ)-1=4224758600938 := by decide
+theorem pair_20 : 4224758601013*4224758600939 ∣ ((4224758600939:ℕ)-1).factorial+1 := by
   have H := (evenReflectionWilson 4224758601013 4224758600939 74 prime_4224758601013 prime_4224758600939 (by decide) ⟨37,by decide⟩ (by decide)).mp (by decide)
   exact H
 #print axioms pair_20
-theorem pair_21 : 521*443 ∣ (442:ℕ).factorial+1 := by
+theorem witness_21 : (443:ℕ)-1=442 := by decide
+theorem pair_21 : 521*443 ∣ ((443:ℕ)-1).factorial+1 := by
   have H := (evenReflectionWilson 521 443 78 prime_521 prime_443 (by decide) ⟨39,by decide⟩ (by decide)).mp (by decide)
   exact H
 #print axioms pair_21
-theorem pair_22 : 1270747*1270667 ∣ (1270666:ℕ).factorial+1 := by
+theorem witness_22 : (1270667:ℕ)-1=1270666 := by decide
+theorem pair_22 : 1270747*1270667 ∣ ((1270667:ℕ)-1).factorial+1 := by
   have H := (evenReflectionWilson 1270747 1270667 80 prime_1270747 prime_1270667 (by decide) ⟨40,by decide⟩ (by decide)).mp (by decide)
   exact H
 #print axioms pair_22
-theorem pair_23 : 661*577 ∣ (576:ℕ).factorial+1 := by
+theorem witness_23 : (577:ℕ)-1=576 := by decide
+theorem pair_23 : 661*577 ∣ ((577:ℕ)-1).factorial+1 := by
   have H := (evenReflectionWilson 661 577 84 prime_661 prime_577 (by decide) ⟨42,by decide⟩ (by decide)).mp (by decide)
   exact H
 #print axioms pair_23
-theorem pair_24 : 853*769 ∣ (768:ℕ).factorial+1 := by
+theorem witness_24 : (769:ℕ)-1=768 := by decide
+theorem pair_24 : 853*769 ∣ ((769:ℕ)-1).factorial+1 := by
   have H := (evenReflectionWilson 853 769 84 prime_853 prime_769 (by decide) ⟨42,by decide⟩ (by decide)).mp (by decide)
   exact H
 #print axioms pair_24
-theorem pair_25 : 4498990032296049864443764715000903587*4498990032296049864443764715000903501 ∣ (4498990032296049864443764715000903500:ℕ).factorial+1 := by
+theorem witness_25 : (4498990032296049864443764715000903501:ℕ)-1=4498990032296049864443764715000903500 := by decide
+theorem pair_25 : 4498990032296049864443764715000903587*4498990032296049864443764715000903501 ∣ ((4498990032296049864443764715000903501:ℕ)-1).factorial+1 := by
   have H := (evenReflectionWilson 4498990032296049864443764715000903587 4498990032296049864443764715000903501 86 prime_4498990032296049864443764715000903587 prime_4498990032296049864443764715000903501 (by decide) ⟨43,by decide⟩ (by decide)).mp (by decide)
   exact H
 #print axioms pair_25
-theorem pair_26 : 1638982174979*1638982174891 ∣ (1638982174890:ℕ).factorial+1 := by
+theorem witness_26 : (1638982174891:ℕ)-1=1638982174890 := by decide
+theorem pair_26 : 1638982174979*1638982174891 ∣ ((1638982174891:ℕ)-1).factorial+1 := by
   have H := (evenReflectionWilson 1638982174979 1638982174891 88 prime_1638982174979 prime_1638982174891 (by decide) ⟨44,by decide⟩ (by decide)).mp (by decide)
   exact H
 #print axioms pair_26
-theorem pair_27 : 193*103 ∣ (102:ℕ).factorial+1 := by
+theorem witness_27 : (103:ℕ)-1=102 := by decide
+theorem pair_27 : 193*103 ∣ ((103:ℕ)-1).factorial+1 := by
   have H := (evenReflectionWilson 193 103 90 prime_193 prime_103 (by decide) ⟨45,by decide⟩ (by decide)).mp (by decide)
   exact H
 #print axioms pair_27
-theorem pair_28 : 103*7 ∣ (6:ℕ).factorial+1 := by
+theorem witness_28 : (7:ℕ)-1=6 := by decide
+theorem pair_28 : 103*7 ∣ ((7:ℕ)-1).factorial+1 := by
   have H := (evenReflectionWilson 103 7 96 prime_103 prime_7 (by decide) ⟨48,by decide⟩ (by decide)).mp (by decide)
   exact H
 #print axioms pair_28
-theorem pair_29 : 883*787 ∣ (786:ℕ).factorial+1 := by
+theorem witness_29 : (787:ℕ)-1=786 := by decide
+theorem pair_29 : 883*787 ∣ ((787:ℕ)-1).factorial+1 := by
   have H := (evenReflectionWilson 883 787 96 prime_883 prime_787 (by decide) ⟨48,by decide⟩ (by decide)).mp (by decide)
   exact H
 #print axioms pair_29
-theorem pair_30 : 499*401 ∣ (400:ℕ).factorial+1 := by
+theorem witness_30 : (401:ℕ)-1=400 := by decide
+theorem pair_30 : 499*401 ∣ ((401:ℕ)-1).factorial+1 := by
   have H := (evenReflectionWilson 499 401 98 prime_499 prime_401 (by decide) ⟨49,by decide⟩ (by decide)).mp (by decide)
   exact H
 #print axioms pair_30
