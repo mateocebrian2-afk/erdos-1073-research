@@ -48,3 +48,19 @@ for(const X of [50,100,200,400,700]){
   }
 }
 console.log(JSON.stringify({cases,pairs,ratioChecks,tuples,maskedTuples,last},null,2));
+
+function sieve(n){let a=[],s=new Uint8Array(n+1);for(let i=2;i<=n;i++)if(!s[i]){a.push(i);if(i*i<=n)for(let j=i*i;j<=n;j+=i)s[j]=1}return a}
+let highBand=[];
+for(let X of [128,512,1024,2048]){
+ let Y=Math.floor(X**1.5/8),Q=sieve(2*Y).filter(q=>q>Y&&q>X),A=sieve(X).filter(p=>p>=X/2).map(p=>p-1);
+ let F=Q.map(q=>{let f=[1];for(let n=1;n<X;n++)f.push(f[n-1]*n%q);return f});
+ let off=0n;
+ for(let i=0;i<A.length;i++)for(let j=0;j<i;j++){
+   let r=0;for(let f of F)r+=f[A[i]]===f[A[j]];
+   assert(r<=A[i]-A[j]);off+=2n*fall(r,3);
+ }
+ let den=fall(Q.length,3);
+ assert(off*BigInt(Q.length)**3n <= den*BigInt(A.length*(A.length-1))*BigInt(X)**3n);
+ highBand.push({X,anchors:A.length,Q:Q.length,offNumerator:String(off),denom:String(den)});
+}
+console.log(JSON.stringify({highBand},null,2));
