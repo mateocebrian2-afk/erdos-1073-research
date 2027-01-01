@@ -1,0 +1,7 @@
+'TripleShort1073.shortCandidateDvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleShort1073.checkTrue' depends on axioms: [propext, Lean.ofReduceBool, Lean.trustCompiler]
+'TripleShort1073.noTripleShort' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
