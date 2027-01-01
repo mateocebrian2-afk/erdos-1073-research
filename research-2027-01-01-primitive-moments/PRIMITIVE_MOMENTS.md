@@ -173,6 +173,25 @@ a specific analytic target in maximal-order character moments,
 rather than treating lower-order character sums as a surrogate for
 the exact factorial target. It is not necessarily faster computationally.
 
+
+### Principal Fourier reference for the fifth moment
+
+This reference is an exact group average, not an expectation justified
+for the actual factorial residues. By the order formula,
+\[
+ \frac1m\sum_{u\in\mathbb F_q^\times/\{\pm1\}}R_q(u)^5
+ =\frac1m\sum_{h\mid m}\frac{\mu(h)}{\varphi(h)^4}
+ =\frac1m\prod_{\ell\mid m}\left(1-(\ell-1)^{-4}\right).
+\]
+Thus the principal term in the factorial fifth moment is
+\(M_5=\sum_{{\cal T}_X}m^{-1}\prod_{\ell\mid m}(1-(\ell-1)^{-4})
+=(1+O(X^{-24/25}))M\gg X/\log^4X\).
+The analogous reference for \(S_8\) is
+\(m^{-1}\prod_{\ell\mid m}(1+(\ell-1)^{-7})\).
+The signed fifth moment suffices for a negative answer if its
+nonprincipal sum exceeds \(-M_5+X^{1/400}\) on arbitrarily large
+scales. The positive principal term by itself gives no such inequality.
+
 ## Scope and next target
 
 The supply theorem and algebraic moment reductions apply on all
