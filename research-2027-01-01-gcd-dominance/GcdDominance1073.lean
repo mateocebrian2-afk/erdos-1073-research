@@ -46,24 +46,24 @@ theorem capValuations (a w : ℕ) {ι : Type*} (s : Finset ι) (v : ι→ℕ)
     exact h
 
 theorem rowDominance {ι : Type*} [DecidableEq ι] (s : Finset ι) (j : ι)
-    (e v : ι→ℤ) (hj : j∈s) (hne : 0<|e j|)
-    (hmax : ∀ i∈s, |e i|≤|e j|)
-    (hd : (∑ i ∈ s.erase j, |v i|)<|v j|)
+    (e v : ι→ℤ) (hj : j∈s) (hne : 0 < abs (e j))
+    (hmax : ∀ i∈s, abs (e i) ≤ abs (e j))
+    (hd : (∑ i ∈ s.erase j, abs (v i)) < abs (v j))
     (hr : (∑ i ∈ s, e i*v i)=0) : False := by
   have hsplit := Finset.sum_erase_add s (fun i => e i*v i) hj
   rw [hr] at hsplit
   have heq : e j*v j = -(∑ i ∈ s.erase j, e i*v i) := by omega
-  have hle : |e j|*|v j| ≤ |e j|*(∑ i ∈ s.erase j, |v i|) := by
+  have hle : abs (e j) * abs (v j) ≤ abs (e j) * (∑ i ∈ s.erase j, abs (v i)) := by
     calc
-      |e j|*|v j| = |e j*v j| := (abs_mul _ _).symm
-      _ = |∑ i ∈ s.erase j, e i*v i| := by rw [heq,abs_neg]
-      _ ≤ ∑ i ∈ s.erase j, |e i*v i| := Finset.abs_sum_le_sum_abs _ _
-      _ = ∑ i ∈ s.erase j, |e i|*|v i| := by simp only [abs_mul]
-      _ ≤ ∑ i ∈ s.erase j, |e j|*|v i| := by
+      abs (e j) * abs (v j) = abs (e j*v j) := (abs_mul _ _).symm
+      _ = abs (∑ i ∈ s.erase j, e i*v i) := by rw [heq,abs_neg]
+      _ ≤ ∑ i ∈ s.erase j, abs (e i*v i) := Finset.abs_sum_le_sum_abs _ _
+      _ = ∑ i ∈ s.erase j, abs (e i) * abs (v i) := by simp only [abs_mul]
+      _ ≤ ∑ i ∈ s.erase j, abs (e j) * abs (v i) := by
         apply Finset.sum_le_sum
         intro i hi
         exact mul_le_mul_of_nonneg_right (hmax i (Finset.mem_of_mem_erase hi)) (abs_nonneg _)
-      _ = |e j|*(∑ i ∈ s.erase j, |v i|) := by rw [Finset.mul_sum]
+      _ = abs (e j) * (∑ i ∈ s.erase j, abs (v i)) := by rw [Finset.mul_sum]
   exact (not_le_of_gt (mul_lt_mul_of_pos_left hd hne)) hle
 
 theorem distinctDominance {a b sa sb : ℕ}
