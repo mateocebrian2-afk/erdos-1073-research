@@ -150,14 +150,12 @@ theorem topParity {G : Type*} [Group G] [Fintype G] [DecidableEq G]
     (hfix : ∀ a : G, a⁻¹=a → a=1) (f : G→ℕ) (hf : ∀ a, f a⁻¹=f a) :
     (∑ a : G, (f a).choose (f 1))%2=1 := by
   rw [binomialParity hfix f hf (f 1),Nat.choose_self]
-  decide
 
 theorem aboveTopParity {G : Type*} [Group G] [Fintype G] [DecidableEq G]
     (hfix : ∀ a : G, a⁻¹=a → a=1) (f : G→ℕ) (hf : ∀ a, f a⁻¹=f a)
     (j : ℕ) (h : f 1<j) :
     (∑ a : G, (f a).choose j)%2=0 := by
   rw [binomialParity hfix f hf j,Nat.choose_eq_zero_of_lt h]
-  decide
 
 /-- For q=3 mod 4, inversion has no other fixed point on the
 nonzero square representatives of the quotient by signs. -/
