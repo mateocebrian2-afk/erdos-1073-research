@@ -1,0 +1,9 @@
+sign-free lower bound 34 individual both-prime 34
+multi-offset improvements 0 []
+distinct eligible q 1126 multiple offsets 5
+exact pairs 171 new relative to prior union 139
+band 0 4096 norm 34 prime anchor 18 both 7 actual 16
+band 4096 65536 norm 68 prime anchor 29 both 6 actual 16
+band 65536 1048576 norm 234 prime anchor 74 both 6 actual 42
+band 1048576 16777216 norm 795 prime anchor 187 both 15 actual 97
+max product (7946539, 15879527, 126187280607053)
