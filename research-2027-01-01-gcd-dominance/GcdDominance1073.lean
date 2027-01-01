@@ -50,9 +50,11 @@ theorem rowDominance {ι : Type*} [DecidableEq ι] (s : Finset ι) (j : ι)
     (hmax : ∀ i∈s, abs (e i) ≤ abs (e j))
     (hd : (∑ i ∈ s.erase j, abs (v i)) < abs (v j))
     (hr : (∑ i ∈ s, e i*v i)=0) : False := by
-  have hsplit := Finset.sum_erase_add s (fun i => e i*v i) hj
-  rw [hr] at hsplit
-  have heq : e j*v j = -(∑ i ∈ s.erase j, e i*v i) := by omega
+  have hsplit : (∑ i ∈ s.erase j, e i*v i) + e j*v j = 0 := by
+    calc
+      _ = ∑ i ∈ s, e i*v i := Finset.sum_erase_add s (fun i => e i*v i) hj
+      _ = 0 := hr
+  have heq : e j*v j = -(∑ i ∈ s.erase j, e i*v i) := by linear_combination hsplit
   have hle : abs (e j) * abs (v j) ≤ abs (e j) * (∑ i ∈ s.erase j, abs (v i)) := by
     calc
       abs (e j) * abs (v j) = abs (e j*v j) := (abs_mul _ _).symm
