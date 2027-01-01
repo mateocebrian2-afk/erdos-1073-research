@@ -33,4 +33,4 @@ jobs:
           cd "$GITHUB_WORKSPACE/research-2027-01-01-direct-sign-type-i"
           lean DirectSignTypeI1073.lean | tee lean-ci.log
           ! grep -E 'sorryAx|declaration uses .sorry.|error:|Lean.ofReduceBool|trustCompiler' lean-ci.log
-          test "$(grep -c 'DirectSignTypeI1073.*depends on axioms' lean-ci.log)" -eq 9
+          test "$(grep -c 'DirectSignTypeI1073.*depends on axioms' lean-ci.log)" -eq 10
