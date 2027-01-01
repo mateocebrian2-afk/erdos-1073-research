@@ -1,0 +1,13 @@
+N=64, Q=N^3=262144
+New prime interval sieved: 65537..262144
+New primes checked: 16458
+New distinct labels: 5
+New incidences: 5
+Full distinct labels D: 66
+D-N: 2
+Full incidences I: 92
+Least-witness rows R: 46
+D-R: 20
+Distinct squarefree semiprimes using all rows: 60
+All prime labels and positive incidences independently verified by trial division and direct modular factorials.
+Three independently segmented shards + prior restriction match full prior set: 92

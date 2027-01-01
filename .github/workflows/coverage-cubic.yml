@@ -1,0 +1,59 @@
+name: Exact cubic factorial coverage 1073
+on:
+  push:
+    branches:
+      - research/1073-triple-gap
+    paths:
+      - '.github/workflows/coverage-cubic.yml'
+permissions:
+  contents: read
+jobs:
+  scan:
+    name: Cubic prime shard ${{ matrix.shard }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libgmp-dev
+          g++ -O3 -fopenmp research-2027-01-01-triples/segmented.cpp -lgmpxx -lgmp -o segmented
+      - name: Scan one disjoint prime interval
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir results
+          lo=$((1073741825 + ${{ matrix.shard }} * 536870912))
+          hi=$((lo + 536870911))
+          OMP_NUM_THREADS=2 ./segmented 2048 "$lo" "$hi" 134217728 > results/incidences.tsv 2> results/scan.log
+          cat results/scan.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cubic-shard-${{ matrix.shard }}
+          path: results/
+          retention-days: 7
+  assemble:
+    name: Exact cubic coverage and independent witness checks
+    runs-on: ubuntu-latest
+    needs: scan
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: cubic-shard-*
+          path: artifacts
+      - run: |
+          echo "c507d785bb5df24de9d64240830ac71fa5fbad88a4e65eb7e00ca9a20f4b609d  research-2027-01-01-coverage/incidences.tsv" | sha256sum -c -
+          python3 research-2027-01-01-triples/assemble_cubic.py artifacts research-2027-01-01-coverage/incidences.tsv cubic_results
+          (cd cubic_results && sha256sum *.tsv cubic_summary.txt > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cubic-coverage-verified
+          path: cubic_results/
+          retention-days: 7

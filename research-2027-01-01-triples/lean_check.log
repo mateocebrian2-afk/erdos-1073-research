@@ -1,0 +1,3 @@
+'TripleGap1073.unitSampleBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleGap1073.noCommonMonicFactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleGap1073.disjointBlocks' depends on axioms: [propext, Classical.choice, Quot.sound]

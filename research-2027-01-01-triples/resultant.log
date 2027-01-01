@@ -1,0 +1,17 @@
+Nonzero resultants: 1024 ; independent exact determinant cross-checks: 64
+Max resultant bit length: 4953
+Exhaustive primes<=10000, short triples / types / max root count: (26, 26, 1)
+Prior complete scan, short triples / types / max root count: (26, 26, 1)
+Prior scan restricted p>4096: (0, 0, 0)
+BLOCKS 512 8 64 bad 0 positive occupied-row surplus 60 positive full-row surplus 42 max occupied-row surplus in good block 14
+BLOCKS 512 16 32 bad 0 positive occupied-row surplus 31 positive full-row surplus 25 max occupied-row surplus in good block 19
+BLOCKS 512 32 16 bad 0 positive occupied-row surplus 16 positive full-row surplus 14 max occupied-row surplus in good block 32
+BLOCKS 1024 8 128 bad 0 positive occupied-row surplus 119 positive full-row surplus 68 max occupied-row surplus in good block 10
+BLOCKS 1024 16 64 bad 0 positive occupied-row surplus 62 positive full-row surplus 37 max occupied-row surplus in good block 16
+BLOCKS 1024 32 32 bad 1 positive occupied-row surplus 32 positive full-row surplus 23 max occupied-row surplus in good block 26
+BLOCKS 2048 8 256 bad 0 positive occupied-row surplus 235 positive full-row surplus 117 max occupied-row surplus in good block 13
+BLOCKS 2048 16 128 bad 0 positive occupied-row surplus 125 positive full-row surplus 72 max occupied-row surplus in good block 16
+BLOCKS 2048 32 64 bad 0 positive occupied-row surplus 64 positive full-row surplus 35 max occupied-row surplus in good block 22
+BLOCKS 4096 8 512 bad 0 positive occupied-row surplus 464 positive full-row surplus 175 max occupied-row surplus in good block 11
+BLOCKS 4096 16 256 bad 0 positive occupied-row surplus 252 positive full-row surplus 87 max occupied-row surplus in good block 14
+BLOCKS 4096 32 128 bad 0 positive occupied-row surplus 128 positive full-row surplus 39 max occupied-row surplus in good block 25
