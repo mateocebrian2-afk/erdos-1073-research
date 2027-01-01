@@ -1,0 +1,31 @@
+CentralObstructions1073.lean:12:0: warning: automatically included section variable(s) unused in theorem `CentralObstructions1073.residualInjection`:
+  [DecidableEq E]
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq E] [DecidableEq V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+CentralObstructions1073.lean:47:0: warning: automatically included section variable(s) unused in theorem `CentralObstructions1073.productDeficientHit`:
+  [DecidableEq P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+CentralObstructions1073.lean:70:0: warning: automatically included section variable(s) unused in theorem `CentralObstructions1073.weightedHitBound`:
+  [DecidableEq I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+CentralObstructions1073.lean:93:0: warning: automatically included section variable(s) unused in theorem `CentralObstructions1073.weightedProductBound`:
+  [DecidableEq P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'CentralObstructions1073.residualInjection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CentralObstructions1073.deficientHit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CentralObstructions1073.productDeficientHit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CentralObstructions1073.weightedHitBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CentralObstructions1073.weightedProductBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CentralObstructions1073.obstructionPacking' depends on axioms: [propext, Classical.choice, Quot.sound]
