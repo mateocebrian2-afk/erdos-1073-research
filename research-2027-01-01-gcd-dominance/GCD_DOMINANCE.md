@@ -121,6 +121,23 @@ large prime factors they contain is made.
 This strengthens the cutoff-conditioned local rank
 consequence in PR #51 at the square-root scale.
 
+There is a stronger logarithmic form. For a good row n define its
+excess cofactor E_n by giving each p the nonnegative exponent
+
+    max(v_p(C_n) − Σ_{m≠n} v_p(C_m), 0).
+
+Then the E_n are pairwise coprime and supported on primes >Y.
+The elementary inequality min(a,Σb_i)≤Σ min(a,b_i) gives
+
+    log E_n ≥ log C_n − Σ_{m≠n} log gcd(C_n,C_m)
+            ≥ (1−c²/2+o(1))N log N.
+
+Thus the dominant label is not just one isolated valuation:
+on each good row an entire disjoint excess cofactor must have
+nearly factorial-scale logarithmic height (for fixed c<sqrt(2)).
+This makes especially clear why the existence of many large
+independent labels is compatible with ordinary product heights.
+
 ## 4. An unconditional local dichotomy
 
 Let B be the number of bad rows a_n>Y. Each has at least
