@@ -167,6 +167,98 @@ that forces enough labels in the polynomial band.
 The local theorem supplies an improved independence tool,
 not a proof of that input or of Erdős #1073.
 
+## 4a. New cutoff-conditioned cofactor independence
+
+There is nevertheless a useful strengthening in exactly the
+direction of the cutoff problem. Fix K>0, Y=N^K, and assume
+for a subset S={n_1<...<n_s} of I, s≥2, that
+
+    n_i!+1 = a_i c_i,
+
+where a_i is the full prime-power part supported on primes
+≤Y, and a_i≤N^K (so all prime factors of c_i exceed Y).
+Set T=floor(N/(64(1+2K)H)) and assume T≥1.
+For any exponent vector d=(d_1,...,d_{s−1}) with |d_i|≤T,
+
+    prod_{i=1}^{s−1} (c_i/c_{i+1})^d_i=1
+
+implies d=0. Thus the adjacent cofactor ratios inherit a
+bounded-height independence even after all polynomial-size
+prime factors have been deleted, under the stated small-part
+hypothesis.
+
+Proof. Expand the relation to ∏c_i^e_i=1 where
+e_1=d_1, e_i=d_i−d_{i−1}, e_s=−d_{s−1}. In particular
+∑e_i=0 and |e_i|≤2T. With R_n=(n!+1)/n!, this implies
+
+    ∏ R_{n_i}^e_i = (∏ a_i^e_i)/(∏ (n_i!)^e_i).
+
+The factorial part telescopes as
+∏(n_i!/n_{i+1}!)^d_i: the intervals between successive
+n_i are disjoint, of total length at most H.
+Its reduced numerator and denominator are each at most
+N^(TH). The small-part products cost at most N^(2KTH).
+Therefore the right side is a positive rational whose
+reduced denominator ≤N^((1+2K)TH)≤N^(N/64).
+
+On the other hand,
+|log ∏ R_{n_i}^e_i|≤2TH/(N−H)!<1/2. Hence its distance
+from 1 is at most 4TH/(N−H)!, strictly below N^(−N/64)
+by the factorial lower bound in §1 (N≥256).
+A rational of denominator ≤N^(N/64) at that distance
+must be 1. The local independence theorem applies since
+2T≤N^(J−1), so e_i=0 and hence d_i=0.
+
+Consequently, regarding the c_i as vectors of prime
+valuations, all (T+1)^(s−1) products of adjacent ratios with
+exponents between 0 and T are distinct. For each prime
+p>Y the absolute value of a corresponding valuation is
+at most 2sT (N log N+log 2)/(K log N)=O_K(N²).
+Thus the number of distinct primes above Y in these
+cofactors is at least
+
+    D_{>Y}(S) ≥ (s−1) log(T+1) / (2 log N+O_K(1)).      (2)
+
+In particular with H=floor(N^α), 0<α<1 fixed,
+and s=(1−o(1))H, this yields
+D_{>Y}(S)≥((1−α)/2−o(1))H.
+
+We can make (2) a necessary local consequence of a
+hypothetical affirmative answer to Erdős #1073.
+If some n!+1 has at least two prime factors ≤Y counted
+with multiplicity, then it has a composite divisor
+u≤Y². For each such u select a prime divisor p of u.
+Since p>n for its witnesses, p>N−H>H. To count its
+witnesses in I, order them and let D=ceil(H^(1/3)).
+There are O(H/D) consecutive gaps >D. For any smaller
+gap d, the earlier witness n is a root of the nonzero
+degree-d polynomial prod_{j=1}^d(n+j)−1 over F_p.
+Because H<p there are at most d such earlier witnesses.
+Summing gives O(H^(2/3)) witnesses per composite u,
+uniformly without a primality assumption on n+1.
+
+If A(x)=x^o(1), the number of rows with two small
+prime factors is therefore
+O(H^(2/3) A(Y²+1))=o(H) for H=floor(N^α).
+On all remaining rows the full small-prime part a_i
+is at most Y. Equation (2) applies with s=(1−o(1))H,
+giving the conditional conclusion:
+
+> If the #1073 conjecture is true, for every fixed K>0
+> and 0<α<1, every sufficiently large block ending at N of
+> length floor(N^α) has at least ((1−α)/2−o(1)) floor(N^α)
+> distinct prime divisors >N^K of its factorial-plus-one values.
+
+(The block length condition of §1 is met by
+J=floor(N/(16H)) for large N.) This is stronger than
+merely forcing one huge factor in almost every row:
+the enormous cofactor primes must provide a linear
+number of distinct labels locally. It is not a
+contradiction to any known large-factor theorem; no
+upper bound on these enormous labels is available.
+It sharpens the precise cutoff obstruction, rather than
+assuming that multiplicative independence forces small primes.
+
 ## 5. Formalization and verification scope
 
 Lean verifies the elementary factorial-denominator
@@ -175,7 +267,8 @@ power-loss inequality, the tail-exponent inequality,
 the integer truncation step, the cardinality-exponent
 rearrangement, and the rank height inequality.
 The analytic logarithm/tail argument, Cramer's-rule rank
-argument, Hall matching and Mertens estimates are written
+argument, Hall matching, Mertens estimates and cutoff-conditioned
+cofactor sparsity/independence deduction are written
 mathematical proofs, not fully Lean-formalized.
 
 The exact integer audit checks 192 truncated-tail numerator
