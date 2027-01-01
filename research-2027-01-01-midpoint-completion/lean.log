@@ -1,0 +1,3 @@
+'MidpointCompletion1073.midpointCompletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MidpointCompletion1073.midpointInjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MidpointCompletion1073.midpointCount' depends on axioms: [propext, Classical.choice, Quot.sound]
