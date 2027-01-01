@@ -4,7 +4,8 @@ on:
     branches:
       - research/1073-primitive-moments
     paths:
-      - research-2027-01-01-primitive-moments/**
+      - research-2027-01-01-primitive-moments/*.lean
+      - research-2027-01-01-primitive-moments/*.js
       - .github/workflows/erdos1073-primitive-moments.yml
 permissions:
   contents: read
@@ -27,7 +28,7 @@ jobs:
         run: |
           set -euo pipefail
           cd /tmp/mathlib
-          lake exe cache get Mathlib/NumberTheory/Wilson.lean Mathlib/Tactic/Ring.lean Mathlib/Tactic/LinearCombination.lean Mathlib/Tactic/NormNum.lean Mathlib/Tactic/Linarith.lean Mathlib/Tactic/Positivity.lean Mathlib/Algebra/Order/BigOperators/Group/Finset.lean
+          lake exe cache get Mathlib/Data/Real/Basic.lean Mathlib/NumberTheory/Wilson.lean Mathlib/Tactic/Ring.lean Mathlib/Tactic/LinearCombination.lean Mathlib/Tactic/NormNum.lean Mathlib/Tactic/Linarith.lean Mathlib/Tactic/Positivity.lean Mathlib/Algebra/Order/BigOperators/Group/Finset.lean
           mkdir -p "$RUNNER_TEMP/lean-objs"
           export LEAN_PATH="$RUNNER_TEMP/lean-objs:$(lake env printenv LEAN_PATH)"
           cd "$GITHUB_WORKSPACE/research-2027-01-01-half-center"
