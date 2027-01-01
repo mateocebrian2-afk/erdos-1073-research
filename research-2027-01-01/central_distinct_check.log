@@ -1,0 +1,3 @@
+all center-label graphs (3 centers, 3 labels) 512
+all sign orientations and label vertex-cover bounds checked 19683
+sharpness examples: d=2,...,16

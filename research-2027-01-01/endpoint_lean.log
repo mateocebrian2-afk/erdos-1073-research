@@ -1,0 +1,11 @@
+EndpointReflection1073.lean:13:4: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+EndpointReflection1073.lean:59:58: warning: unused variable `hr`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'Endpoint1073.reflectedProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint1073.reflectedHit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint1073.reflectedPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint1073.orderedPrimeProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endpoint1073.oppositeSigns' depends on axioms: [propext, Classical.choice, Quot.sound]

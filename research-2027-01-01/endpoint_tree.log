@@ -1,0 +1,11 @@
+100 300 1 raw incidences 2 pairs with witnesses 0
+1000 2000 4 raw incidences 17 pairs with witnesses 2
+4096 8192 2 raw incidences 13 pairs with witnesses 1
+16384 32768 1 raw incidences 16 pairs with witnesses 0
+central exact subset 4096 96 raw 11 edges 9 J 0 U 0
+central exact subset 16384 181 raw 9 edges 6 J 1 U 0
+central exact subset 65536 362 raw 32 edges 15 J 1 U 0
+general factorial incidence 30 500 35
+general factorial incidence 70 5000 81
+general factorial incidence 150 22500 163
+All exact tree checks passed.

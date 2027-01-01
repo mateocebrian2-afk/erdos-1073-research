@@ -1,0 +1,6 @@
+prime range 536838144 1073741824 count 26208930 Mbits 774592181
+block 0 / 128
+block 32 / 128
+block 64 / 128
+block 96 / 128
+X 536870912 Y 1073741824 k 1 H 32768 active 1087 raw_positive_offset_incidence 1087 filtered_positive_offset_incidence 914 groups 914 pairs 48 Wilson 48 nonWilson 0 nonWilson_only 0 seconds 958.114
