@@ -16,7 +16,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Exact CRT and Bonferroni audit
-        run: node research-2027-01-01-cofactor-locality/audit.js
+        run: |
+          node research-2027-01-01-cofactor-locality/audit.js
+          node research-2027-01-01-cofactor-locality/sharp-audit.js
       - name: Pinned Lean and Mathlib
         run: |
           set -euo pipefail
