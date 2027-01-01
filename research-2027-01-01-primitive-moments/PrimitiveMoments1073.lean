@@ -1,4 +1,5 @@
 import HalfCenter1073
+import Mathlib.Data.Real.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
@@ -80,8 +81,7 @@ theorem cubicMinorant (a b : ℝ) (hit : Prop) [Decidable hit]
   by_cases h : hit
   · rw [if_pos h,hhit h]
     apply (div_le_iff₀ hd).mpr
-    ring_nf
-    rfl
+    norm_num
   · rw [if_neg h]
     exact div_nonpos_of_nonpos_of_nonneg (cubicNonhit a b (hno h)) (le_of_lt hd)
 
