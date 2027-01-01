@@ -194,6 +194,47 @@ cancel it. Showing that the actual fourth moment exceeds
 reduces the degree from the signed fifth moment and has a power
 margin over the quantified spurious contribution.
 
+
+### Optimizing the two exponents
+
+The proof of (3) works for any fixed \(1/5<\theta<1/4\) and
+\(\eta>5/8\) with \(\eta<1\). For each such \(\theta\), simply
+run the rough-modulus lower linear sieve at a fixed level exponent
+strictly between \(2\theta\) and \(1/2\); the number of prime factors
+of \(m\) remains at most four. The Coppola–Laporta theorem gives
+(1) at every \(\eta>5/8\). Taking
+\(\eta=5/8+\epsilon,\theta=1/4-\epsilon\) with small fixed
+\(\epsilon>0\), (3) has nonhit exponents
+\[
+  s=4:\ 9/16+5\epsilon,\qquad
+  s=6:\ 1/16+7\epsilon,\qquad
+  s=8:\ -7/16+9\epsilon .
+\]
+For example, \(\epsilon=1/1000\) reduces the sufficient unsigned
+sixth-moment target to \(U_6(X)\ge X^{3/40}\) along unbounded scales,
+still with the unconditional principal reference of order
+\(X^\eta/\log^4 X\).
+
+A further possible optimization uses the sharper almost-equal-prime
+result of Jia and Mikawa **as reported** in Coppola–Laporta, p. 246,
+equation (1.2): nearly all even \(n\in(2P,2P+U)\) have
+\(\gg U/\log^2 P\) prime pairs in the displayed intervals with
+\(U=P^{7/12+40\varepsilon}\). Tiling dyadic intervals with these
+intervals of comparable length would supply (1) for every fixed
+\(\eta>7/12\) (constant window factors are harmless). The original
+Jia paper, *Three primes theorem in a short interval (VII)* (1994),
+[DOI](https://doi.org/10.1007/BF02582033), is paywalled in the
+available source and its internal lower-bound statement has not
+been independently inspected here; we record this sharpening
+separately instead of using it for the fully checked supply above.
+With this reported input one could take
+\(\eta=7/12+\epsilon,\theta=1/4-\epsilon\) and the nonhit
+exponent for the sixth moment becomes \(7\epsilon\).
+For \(\epsilon=1/10000\) the **unsigned** sixth-moment lower bound
+\(U_6(X)\ge X^{1/400}\) would then suffice for the original
+\(1/800\) limsup-exponent target. The lower bound itself remains
+entirely open.
+
 ### Optional exact parity criterion from the same collision data
 
 On the full reflected central list, counted with both endpoints,
