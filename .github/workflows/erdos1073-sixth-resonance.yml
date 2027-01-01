@@ -1,0 +1,43 @@
+name: Erdős 1073 sixth resonance
+on:
+  push:
+    branches:
+      - research/1073-sixth-resonance
+    paths:
+      - research-2027-01-01-sixth-resonance/*.lean
+      - research-2027-01-01-sixth-resonance/*.js
+      - .github/workflows/erdos1073-sixth-resonance.yml
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exact integer convolution audit
+        run: node research-2027-01-01-sixth-resonance/audit.js
+      - name: Pinned Lean and Mathlib
+        run: |
+          set -euo pipefail
+          curl -L --fail --retry 4 https://github.com/leanprover/lean4/releases/download/v4.24.0/lean-4.24.0-linux.tar.zst -o /tmp/lean.tar.zst
+          tar --zstd -xf /tmp/lean.tar.zst -C /tmp
+          echo /tmp/lean-4.24.0-linux/bin >> "$GITHUB_PATH"
+          git clone --depth 1 --branch v4.24.0 https://github.com/leanprover-community/mathlib4.git /tmp/mathlib
+      - name: Kernel check of recurrence, constants and unique rounding
+        run: |
+          set -euo pipefail
+          cd /tmp/mathlib
+          lake exe cache get Mathlib/Data/Real/Basic.lean Mathlib/Data/Rat/Defs.lean Mathlib/Tactic/Ring.lean Mathlib/Tactic/Linarith.lean Mathlib/Tactic/NormNum.lean Mathlib/Tactic/LinearCombination.lean
+          export LEAN_PATH="$(lake env printenv LEAN_PATH)"
+          cd "$GITHUB_WORKSPACE/research-2027-01-01-sixth-resonance"
+          lean SixthResonance1073.lean | tee lean-ci.log
+          ! grep -E 'sorryAx|declaration uses .sorry.|error:|Lean.ofReduceBool|trustCompiler' lean-ci.log
+          test "$(grep -c 'SixthResonance1073.*depends on axioms' lean-ci.log)" -eq 8
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lean-sixth-resonance
+          path: research-2027-01-01-sixth-resonance/lean-ci.log
+          if-no-files-found: warn
+          retention-days: 7
