@@ -109,6 +109,21 @@ modulus-character pairs, the Type II bound is uniform over
 every pair of bounded coefficient vectors. For coefficients
 bounded by X^{o(1)}, the same power exponent up to o(1) follows.
 
+A sharper asymmetric partition is available when D≥M.
+Do not partition the shorter t interval at all: V≈M, and
+U≈sqrt(Q/M), rounded to an integer, for the d blocks
+(assuming Q≥M and Q≲DM, as in the intended ranges).
+Then 1/U and UM/Q are both O(sqrt(M/Q)); the same Minkowski
+argument gives
+  ||B*||_4 ≪ X [1/M + sqrt(M/Q)]^(1/4).
+For Q≫X/log²X and DM≍X this is
+  ≪ X [1/M + D^(-1/2) log X]^(1/4).
+Consequently when M=X^(alpha+o(1)), D=X^(1-alpha+o(1)),
+0<alpha≤1/2, the averaged uniform saving is
+min(alpha,(1−alpha)/2)/4 (up to o(1)), attaining 1/12
+near the exponent pair (1/3,2/3) and retaining 1/16 at
+(1/2,1/2). One may interchange rows and columns if M>D.
+
 Conditioning on nonprincipal characters only, or a family
 of characters of relative density bounded below, costs just
 a constant in the averaged inequality because the trace and
