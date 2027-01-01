@@ -1,0 +1,5 @@
+'WilsonDirect1073.quotientIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonDirect1073.smallestWilsonFactor' depends on axioms: [propext, Quot.sound]
+'WilsonDirect1073.sortedPrimeProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonDirect1073.directWilsonBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilsonDirect1073.directWilsonRationalBound' depends on axioms: [propext, Classical.choice, Quot.sound]
