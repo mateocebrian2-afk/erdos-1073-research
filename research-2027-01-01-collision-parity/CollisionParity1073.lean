@@ -110,7 +110,8 @@ theorem supportParity {G : Type*} [Group G] [Fintype G] [DecidableEq G]
       ∑ a : G, (if 0<f a then (1:ℕ) else 0) := by
     rw [Finset.card_eq_sum_ones,Finset.sum_filter]
   rw [he,H]
-  split <;> decide
+  change ((if 0<f 1 then (1:ℕ) else 0)%2) = (if 0<f 1 then 1 else 0)
+  by_cases hh : 0<f 1 <;> simp [hh]
 
 theorem histogramParity {G : Type*} [Group G] [Fintype G] [DecidableEq G]
     (hfix : ∀ a : G, a⁻¹=a → a=1) (f : G→ℕ) (hf : ∀ a, f a⁻¹=f a) (j : ℕ) :
@@ -122,7 +123,8 @@ theorem histogramParity {G : Type*} [Group G] [Fintype G] [DecidableEq G]
       ∑ a : G, (if f a=j then (1:ℕ) else 0) := by
     rw [Finset.card_eq_sum_ones,Finset.sum_filter]
   rw [he,H]
-  split <;> decide
+  change ((if f 1=j then (1:ℕ) else 0)%2) = (if f 1=j then 1 else 0)
+  by_cases hh : f 1=j <;> simp [hh]
 
 /-- In each binomial collision count, inverse classes cancel modulo two. -/
 theorem binomialParity {G : Type*} [Group G] [Fintype G] [DecidableEq G]
