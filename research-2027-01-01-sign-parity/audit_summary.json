@@ -1,0 +1,23 @@
+{
+  "candidate_count": 6998,
+  "distinct_q": 6869,
+  "class_negative": 3534,
+  "parity_cells": {
+    "10": 1698,
+    "11": 1756,
+    "00": 1778,
+    "01": 1766
+  },
+  "strip_candidates_checked": 315519088,
+  "prior_positive_sign_matches": 2242,
+  "small_prime_checks": 618,
+  "dual_witness_opposite": 0,
+  "dual_witness_same": 0,
+  "dual_modular_steps": 1205018392,
+  "reverse_candidates": 3880,
+  "reverse_above_1e12": 187,
+  "reverse_positive_new": 96,
+  "reverse_full_steps": 50563916,
+  "new_union_count": 33766,
+  "cloud_lean_check": "pending pinned CI"
+}

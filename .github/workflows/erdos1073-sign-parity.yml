@@ -1,0 +1,45 @@
+name: Erdős 1073 verify sign-free midpoint lemma
+on:
+  push:
+    branches:
+      - research/1073-sign-parity
+    paths:
+      - research-2027-01-01-sign-parity/SignFreeMidpoint1073.lean
+      - .github/workflows/erdos1073-sign-parity.yml
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pinned Lean and Mathlib
+        run: |
+          set -euo pipefail
+          curl -L --fail --retry 4 https://github.com/leanprover/lean4/releases/download/v4.24.0/lean-4.24.0-linux.tar.zst -o /tmp/lean.tar.zst
+          tar --zstd -xf /tmp/lean.tar.zst -C /tmp
+          echo /tmp/lean-4.24.0-linux/bin >> "$GITHUB_PATH"
+          git clone --depth 1 --branch v4.24.0 https://github.com/leanprover-community/mathlib4.git /tmp/mathlib
+      - name: Verify the exact modular implication
+        run: |
+          set -euo pipefail
+          cd /tmp/mathlib
+          lake exe cache get Mathlib/NumberTheory/Wilson.lean Mathlib/Tactic/Ring.lean Mathlib/Tactic/LinearCombination.lean Mathlib/Tactic/NormNum.lean Mathlib/Data/Finset/Card.lean
+          mkdir -p "$RUNNER_TEMP/lean-objs"
+          export LEAN_PATH="$RUNNER_TEMP/lean-objs:$(lake env printenv LEAN_PATH)"
+          cd "$GITHUB_WORKSPACE/research-2027-01-01-half-center"
+          lean -o "$RUNNER_TEMP/lean-objs/HalfCenter1073.olean" HalfCenter1073.lean
+          cd "$GITHUB_WORKSPACE/research-2027-01-01-reflected-collisions"
+          lean -o "$RUNNER_TEMP/lean-objs/ReflectedCollisions1073.olean" ReflectedCollisions1073.lean
+          cd "$GITHUB_WORKSPACE/research-2027-01-01-sign-parity"
+          lean SignFreeMidpoint1073.lean | tee lean-ci.log
+          ! grep -E 'sorryAx|declaration uses .sorry.|error:' lean-ci.log
+          grep 'SignFreeMidpoint1073.signFreeCompletion.*depends on axioms' lean-ci.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lean-sign-free-check
+          path: research-2027-01-01-sign-parity/lean-ci.log
+          if-no-files-found: warn
+          retention-days: 7
