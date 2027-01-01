@@ -1,0 +1,10 @@
+sample.tsv verified witness rows 23 distinct products 23
+middle.tsv verified witness rows 16 distinct products 16
+sample.tsv exact agreement with previous positive list 23
+middle.tsv exact agreement with previous positive list 16
+extended.tsv verified witness rows 48 distinct products 48
+new Wilson pairs 48 all narrow 220 all band 219
+largest new product (1134347101148823253, 1065046049, 1065068597, 22548)
+continuous sweep: 2097152 1073741824 m 20 segments 362 minimum counts/interval (4194304, 4608407, 5) coefficient 23/20 minimum coefficient squared (Fraction(66355200, 48575819), 48302554, 48575819, 10)
+continuous sweep: 2097152 1073741824 m 12 segments 1159 minimum counts/interval (3714218, 3734399, 15) coefficient None minimum coefficient squared None
+continuous sweep: 536870912 1073741824 m 12 segments 83 minimum counts/interval (732500558, 736840037, 31) coefficient None minimum coefficient squared None

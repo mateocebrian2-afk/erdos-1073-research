@@ -1,0 +1,25 @@
+CentralDistinct1073.lean:57:0: warning: automatically included section variable(s) unused in theorem `CentralDistinct1073.starCover`:
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+CentralDistinct1073.lean:118:0: warning: automatically included section variable(s) unused in theorem `CentralDistinct1073.symmetricCard`:
+  [DecidableEq R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+CentralDistinct1073.lean:138:0: warning: automatically included section variable(s) unused in theorem `CentralDistinct1073.unionPairsCard`:
+  [DecidableEq V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'CentralDistinct1073.localDegreeBound' depends on axioms: [propext, Quot.sound]
+'CentralDistinct1073.sumSquaresLe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CentralDistinct1073.distinctPairBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CentralDistinct1073.starCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CentralDistinct1073.actualSetBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CentralDistinct1073.symmetricCard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CentralDistinct1073.sharpLabelPairBound' depends on axioms: [propext, Classical.choice, Quot.sound]
