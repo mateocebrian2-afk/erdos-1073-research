@@ -1,0 +1,12 @@
+N=2048, Q=N^3=8589934592
+New prime interval sieved: 1073741825..8589934592
+New primes checked: 339215778
+New distinct labels: 166
+New incidences: 166
+Full distinct labels D: 2463
+D-N: 415
+Full incidences I: 2961
+Least-witness rows R: 1401
+D-R: 1062
+Distinct squarefree semiprimes using all rows: 2149
+All prime labels and positive incidences independently verified by trial division and direct modular factorials.
