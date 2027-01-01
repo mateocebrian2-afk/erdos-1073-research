@@ -1,0 +1,3 @@
+'RatioNonvanishing1073.ratioNumeratorLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RatioNonvanishing1073.factorialRatioLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RatioNonvanishing1073.signedFactorialNonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
