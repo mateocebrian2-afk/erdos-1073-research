@@ -1,0 +1,2 @@
+'PrimeMass1073.distinctPrimeProductDvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeMass1073.primeDivisorPowerBound' depends on axioms: [propext, Classical.choice, Quot.sound]
