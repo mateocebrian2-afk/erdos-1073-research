@@ -36,7 +36,7 @@ Since all matrix entries are nonnegative, T <= S^(3/2). Each unordered pair has 
 ```
 sum_{u in F, Omega(u)=3} u^{-s} <= (2 D_B(s))^(3/2).
 ```
-That is the bridge: triples need not be investigated independently. `PairEnergy1073.lean` checks the finite Cauchy–Schwarz inequality and divisibility transitivity; the Euler-product and limiting steps below are given in ordinary mathematics, not claimed as a complete Lean formalization.
+That is the bridge: triples need not be investigated independently. `PairEnergy1073.lean` checks the finite Cauchy–Schwarz inequality and divisibility transitivity; the Euler-product and limiting steps below are given in ordinary mathematics, not claimed as a complete Lean formalization. Lean 4.24.0 / Mathlib v4.24.0 verified both triangle formulations at commit a912f93867995c3561527efb8ceadb369f1e690c in [CI run 53165324147](https://github.com/mateocebrian2-afk/erdos-1073-research/actions/runs/53165324147); the axioms are propext, Classical.choice, Quot.sound, with no sorryAx. The divisibility lemma uses propext only.
 
 ## 3. All higher multiplicities
 
@@ -68,7 +68,7 @@ A further exact two-column join against the independent December 22 external cat
 ## References and scope
 
 - Original problem: https://www.erdosproblems.com/1073
-- Prior public reductions, including the separate triple-series hypothesis, are summarized in https://proofxiv.org/problems/erdos-problem-1073-erdos-1073 (the triangle argument here eliminates the independent triple hypothesis). No claim of historical priority.
+- Prior public reductions, including the separate triple-series hypothesis, are summarized in https://proofxiv.org/problems/erdos-problem-1073-erdos-1073 (the triangle argument here eliminates the independent triple hypothesis). See the primary [Munkhammar reduction PR #143481](https://github.com/lefttosolve2/open-math-agents/pull/143481), merged December 3, 2026: it reduces the complementary case to separate square and triple inverse-power series by considering cubes in a multiplicative closure. The triangle inequality here implies its triple-series hypothesis whenever the distinct-pair and square series both converge at the same s. Our direct block argument additionally keeps the exponent unchanged. No claim of historical priority.
 - Jain dataset: https://github.com/BhavJain07/open-problems-results/blob/f43c20a22a654d3e85a3ccdf5ce332f817278532/results/erdos-1073/data/u_1e12.txt
 - Jain preprint: https://aixiv.online/abs/2612.04324
 
