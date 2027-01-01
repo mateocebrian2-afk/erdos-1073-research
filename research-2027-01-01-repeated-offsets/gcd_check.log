@@ -1,0 +1,11 @@
+23 [3, 7] sign sets [5] [19] forced 1 actual [19]
+61 [12, 14, 22] sign sets [19, 17] [43, 53] forced 2 actual [17, 19]
+389 [4, 36] sign sets [191] [199] forced 1 actual [199]
+607 [25, 31] sign sets [] [] forced 0 actual []
+661 [12, 36] sign sets [] [367] forced 0 actual []
+2371 [1011, 1041] sign sets [] [] forced 0 actual []
+2377 [466, 468, 496] sign sets [1657] [] forced 0 actual []
+3541 [1220, 1236] sign sets [] [] forced 0 actual []
+35597 [12698, 12722] sign sets [5101, 5077] [30497] forced 1 actual [30497]
+91309 [13988, 13994] sign sets [31667] [] forced 0 actual [31667]
+raw 47 eligible 14 prime labels 10 forced joint 5 forced both-prime 4 actual 6 new 0

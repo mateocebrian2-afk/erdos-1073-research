@@ -1,0 +1,2 @@
+'RepeatedOffsets1073.repeatedNormIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RepeatedOffsets1073.threeEvenImpossible' depends on axioms: [propext, Classical.choice, Quot.sound]
