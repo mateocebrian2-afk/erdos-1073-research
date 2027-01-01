@@ -24,7 +24,7 @@ for(let q=7;q<=N;q+=4)if(prime[q]){
     const h=m/gcd(m,j);
     let c=0;
     for(const d of md)if(j%d===0)c+=d*muMap.get(m/d);
-    assert.equal(c*phiMap.get(h),muMap.get(h)*ph);
+    assert(c*phiMap.get(h)===muMap.get(h)*ph);
     assert.equal(h===1,j===0);
     if(h>1&&muMap.get(h)>0)assert(phiMap.get(h)>=(least-1)**2);
     quotientValues++;
