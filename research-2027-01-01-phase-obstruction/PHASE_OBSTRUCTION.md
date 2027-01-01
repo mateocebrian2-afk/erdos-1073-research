@@ -184,7 +184,64 @@ of the complete actual recurrence. This comparison need not preserve
 multiplicities across different blocks; section 1 does preserve them
 within each full half.
 
-## 4. Consequence for subsequent work
+## 4. Actual factorial data: almost every common integer phase has many shifted hits
+
+There is also a positive unconditional asymptotic theorem in the
+**shifted** target problem, using the actual factorial values (no
+artificial comparisons or independence assumptions). For \(q\in{\cal Q}_X\)
+and integer \(b\), put
+\[
+ F_q(b)=\#\{n\in C_q:b\,a_n\equiv\pm1\bmod q\},\quad
+ F(b)=\sum_{q\in{\cal Q}_X}F_q(b),\quad
+ \mu_q=2K_q/q,\quad M_b=\sum_q\mu_q .
+\]
+These periodic functions vanish when \(q\mid b\). Each lower endpoint
+has exactly two residue classes of \(b\bmod q\) giving a hit, so the
+complete-period mean is \(\mu_q\). The unconditional supply from
+PR #36 gives \(M_b\gg X/\log^4 X\). The fixed-residue bound yields
+\(\sup_b F_q(b)\ll q^{2/3}\). The actual desired count is \(F(1)=P(X)\).
+
+Let \(I\) be any interval of \(B\) consecutive integers, regardless
+of its starting point. For a nonnegative function \(g\) of period \(Q\)
+and full-period mean \(\bar g\), the difference between its mean on
+\(I\) and \(\bar g\) is at most \(Q\bar g/B\): tile the interval by
+complete periods and a remainder whose sum and expected sum both
+lie between zero and the complete-period total.
+For distinct primes \(q,r\), the Chinese remainder theorem makes
+the complete-period mean of \(F_q F_r\) exactly \(\mu_q\mu_r\)
+over period \(qr\). Hence their contribution to the finite-interval
+second-moment error is at most \(qr\mu_q\mu_r/B\);
+summing gives \(O(X^2 M_b^2/B)\).
+The diagonal complete-period means satisfy
+\(\overline{F_q^2}\ll X^{2/3}\mu_q\); their finite-interval error
+sums to \(O(X^{5/3}M_b/B)\). Also
+\(\left|\mathbb E_I F-M_b\right|\le 2XM_b/B\).
+Expanding the centered second moment therefore gives, for \(B\ge X\),
+\[
+ \mathbb E_I(F-M_b)^2
+    \ll X^{2/3}M_b+X^2M_b^2/B.
+\]
+By Chebyshev, uniformly in the translate \(I\),
+\[
+ \frac{\#\{b\in I:F(b)<M_b/2\}}{B}
+ \ll X^{-1/3}\log^4 X+X^2/B.
+\]
+In particular, for any fixed \(\epsilon>0\), on **every** interval of
+length \(\lceil X^{2+\epsilon}\rceil\), a fraction \(1-o(1)\) of the
+ordinary integer phases has \(\gg X/\log^4 X\) shifted hits. This is
+a real lower bound for the shifted congruences, far larger than the
+\(X^{1/400}\) target. There is no assertion that these shifted hits are
+unshifted composite divisors. The integer \(b=1\) can be in the
+exceptional set of every interval and scale.
+
+This differs from merely averaging a Fourier proxy: it directly counts
+the shifted target on the actual prime-anchor factorial values.
+It emphasizes that the next step must distinguish the fixed phase 1
+from the average common multiplier. For the unshifted \(S_5\) this
+problem is not ameliorated by extending the range of multiplier
+averaging, even when the average has small relative variance.
+
+## 5. Consequence for subsequent work
 
 The actual target \(S_5(X)\ge X^{1/400}\) is unresolved.
 These are comparison sequences, NOT counterexamples to Erdős #1073
