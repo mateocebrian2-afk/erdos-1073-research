@@ -26,7 +26,7 @@ In particular, M≤H; taking H=min(N,floor(Q^{k/(k+1)})) gives
 
 E |S|² ≪ (1+N/Q^{k/(k+1)}) B0                         (2)
 
-with an absolute constant, even for k varying, K≥1 as specified.
+with an absolute constant, even for k varying as specified.
 This is a quadratic-form bound, not a random-residue assumption.
 
 ### Proof
@@ -97,6 +97,14 @@ distinct joint residue vectors is at least K²/E(qtuple), namely
 In particular for at least half of prime pairs, the true joint
 factorial map on prime anchors occupies ≫X^{2/3}/log^{4/3} X
 different residue vectors.
+
+For a growing number of moduli, choose k≥ceil(log_2 Q), k≤Q,
+and H=min(N,floor(Q/2)). Then H(H/Q)^k≤1, and (1) gives
+E|S|²≪(1+N/Q)B0. For prime anchors this is O(X); for at least
+half of such k-tuples it implies at least ≫X/log² X distinct
+joint residue vectors. This is within one logarithmic factor of
+the number of available prime anchors. It does not improve the
+lower bound on the mass at any prescribed joint residue.
 
 ## Scope of classical inputs and exact remaining obstruction
 Garaev–Luca–Shparlinski (2004/2005), Theorem 1,
