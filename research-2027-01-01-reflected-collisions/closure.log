@@ -1,0 +1,14 @@
+exact direct Wilson overlap 1452 all prior positives below cutoff 4068
+external incidences 251638 added reflected incidences 27632
+external positives 29985 prior positives 5285 intersection 4068 old union 31202
+new reflected semiprimes 226 both reflected 185 only one reflected 41
+new distinct prime labels 449
+largest 48907076765159 (6916685, 6980137, 7006607, 63451, 89921, 1, 1) sum of large witness lengths 322859314
+union 31428 largest 56962232523224745323
+interval 10000 576460752303423488 power 1 4 events 31377 pass True worst_event 576460752303423488 count 31403
+interval 4398046511104 73786976294838206464 power 9 40 events 883 pass True worst_event 73786976294838206464 count 31428
+band 0 100000000 all 719 semiprime 689 Wilson 311 half-p 70 half-q 27 odd-witness 234
+band 100000000 1000000000 all 1118 semiprime 1104 Wilson 487 half-p 112 half-q 54 odd-witness 374
+band 1000000000 10000000000 all 2725 semiprime 2697 Wilson 1118 half-p 286 half-q 120 odd-witness 974
+band 10000000000 100000000000 all 7040 semiprime 6986 Wilson 2880 half-p 731 half-q 309 odd-witness 2596
+band 100000000000 1000000000000 all 18383 semiprime 18289 Wilson 7769 half-p 1908 half-q 782 odd-witness 6585
