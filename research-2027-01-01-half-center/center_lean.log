@@ -1,0 +1,9 @@
+center1073/HalfCenter1073.lean:21:4: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+'HalfCenter1073.upperHalf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfCenter1073.halfCenterSigns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfCenter1073.normCondition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfCenter1073.normForcesPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfCenter1073.primeFactorThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfCenter1073.twoThreeFactors' depends on axioms: [propext, Classical.choice, Quot.sound]
