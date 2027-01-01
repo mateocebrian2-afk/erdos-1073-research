@@ -122,7 +122,7 @@ theorem histogramParity {G : Type*} [Group G] [Fintype G] [DecidableEq G]
       ∑ a : G, (if f a=j then (1:ℕ) else 0) := by
     rw [Finset.card_eq_sum_ones,Finset.sum_filter]
   rw [he,H]
-  split <;> simp_all
+  split <;> decide
 
 /-- In each binomial collision count, inverse classes cancel modulo two. -/
 theorem binomialParity {G : Type*} [Group G] [Fintype G] [DecidableEq G]
