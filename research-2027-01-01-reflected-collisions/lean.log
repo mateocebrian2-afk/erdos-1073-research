@@ -1,0 +1,6 @@
+external1073/ReflectedCollisions1073.lean:32:54: warning: unused variable `hq`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'ReflectedCollisions1073.reflectOdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflectedCollisions1073.reflectPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReflectedCollisions1073.reflectedLabelBound' depends on axioms: [propext, Classical.choice, Quot.sound]
