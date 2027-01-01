@@ -49,8 +49,8 @@ ell_4 lies in [z,U], and both ell_4 and 2a ell_4+1 must be prime.
 An absolute upper bound is O(U/log²U), uniformly in a in this
 range. Here is why the possible growth of a causes no issue:
 
-Use a dimension-two Selberg upper sieve on integers t≤U and
-the polynomial t(2at+1). Choose level D0=U^(1/8), and sieve by
+Use a dimension-two Selberg upper sieve on the multiset of
+polynomial values t(2at+1) for integers t≤U. Choose level D0=U^(1/8), and sieve by
 all primes r<U^c0 for sufficiently small absolute c0>0
 (with c0<1/2, in particular). Since U≤X^(1/4+3epsilon),
 the sieving primes are <z for small epsilon. No such odd prime
@@ -115,8 +115,8 @@ the new restricted family.
 
 ## 3. Cubic signed filter
 
-Let L be the largest prime divisor of m, a=(z−1)^(-2),
-b=1/(L−1). Define the normalized real cubic
+Let ell_min and L be the smallest and largest prime divisors of m,
+a=(ell_min−1)^(-2)≤(z−1)^(-2), b=1/(L−1). Define the normalized real cubic
 
   F_m(x)=x (x−a)(x+b) / ((1−a)(1+b)).
 
