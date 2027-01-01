@@ -13,7 +13,7 @@ for(let mask=1;mask<(1<<P.length);mask++){
    let [num,den]=value(mu,f,A,B);assert(den>0n);
    if(h===1)assert.equal(num,den);
    else if(k<=2)assert(num<=0n);
-   else {assert.equal(h,m);assert(num*BigInt(f)*0n===0n); // check exact upper r(r+a)b / D
+   else {assert.equal(h,m);// check exact upper r(r+a)b / D
      const d=BigInt(f);
      // bound numerator/den <= (A+d)/(d²*(A-1)*(B+1))
      assert(num<=d*(A+d));
