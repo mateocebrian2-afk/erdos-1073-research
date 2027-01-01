@@ -26,7 +26,7 @@ theorem negativeIff {K : Type*} [Field K] (y L C P Q : K) (hC : C≠0)
   · intro hy
     rw [hy] at h3 h4
     constructor
-    · simpa using h4.symm
+    · linear_combination -h4
     · linear_combination -h3
   · rintro ⟨hp,hs⟩
     have hr := reconstruction y L C P Q h3 h4
