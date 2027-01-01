@@ -19,7 +19,9 @@ theorem evenReflectionWilson (p q a : ℕ) (hp : p.Prime) (hq : q.Prime)
     norm_num
   rw [hsign] at H
   have hcast : a.factorial % p = 1 ↔ (a.factorial : ZMod p)=1 := by
-    rw [← Nat.cast_one, ZMod.natCast_eq_natCast_iff', Nat.mod_eq_of_lt hp.one_lt]
+    have hh := (ZMod.natCast_eq_natCast_iff' a.factorial 1 p).symm
+    rw [Nat.mod_eq_of_lt hp.one_lt] at hh
+    simpa only [Nat.cast_one] using hh
   constructor
   · intro h
     rw [hcast.mp h,mul_one] at H
