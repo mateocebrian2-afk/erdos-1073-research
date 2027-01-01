@@ -6,7 +6,7 @@ import Mathlib.Tactic.NormNum
 
 namespace DirectSignTypeI1073
 
-def gate (j s : ℝ) : ℝ := (1+s)/2*j
+noncomputable def gate (j s : ℝ) : ℝ := (1+s)/2*j
 
 theorem trueTarget : gate 1 1 = 1 := by norm_num [gate]
 
@@ -33,6 +33,9 @@ theorem typeIMargin {delta eps : ℚ} (hd : 0<delta) (he : 0≤eps) (hsmall : ep
   have hh := mul_nonneg (le_of_lt hd) he
   nlinarith
 
+theorem typeIICorrelationExponent (delta : ℚ) :
+    -(1/8 : ℚ)+(1/4-delta)/2 = -delta/2 := by ring
+
 theorem tailExponent : (7/8 : ℚ) < 1-1/9 := by norm_num
 
 #print axioms trueTarget
@@ -43,6 +46,7 @@ theorem tailExponent : (7/8 : ℚ) < 1-1/9 := by norm_num
 #print axioms principalPositive
 #print axioms typeIExponent
 #print axioms typeIMargin
+#print axioms typeIICorrelationExponent
 #print axioms tailExponent
 
 end DirectSignTypeI1073
