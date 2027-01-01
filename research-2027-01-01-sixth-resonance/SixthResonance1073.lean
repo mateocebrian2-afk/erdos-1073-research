@@ -3,7 +3,7 @@ import Mathlib.Data.Rat.Defs
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
-import Mathlib.Tactic
+import Mathlib.Tactic.LinearCombination
 
 namespace SixthResonance1073
 
@@ -39,14 +39,16 @@ theorem zeroSix (l : ℤ) :
     l*(localCounts l 6).1=(l-1)^6+(l-1) := by
   have H := localTotal l 6
   have J := localDifference l 6
-  norm_num only [neg_pow,Even.neg_pow (by decide : Even 6),one_pow] at J
+  have hh : (-1:ℤ)^6=1 := by norm_num
+  rw [hh] at J
   linear_combination H+(l-1)*J
 
 theorem nonzeroSix (l : ℤ) :
     l*(localCounts l 6).2=(l-1)^6-1 := by
   have H := localTotal l 6
   have J := localDifference l 6
-  norm_num only [neg_pow,Even.neg_pow (by decide : Even 6),one_pow] at J
+  have hh : (-1:ℤ)^6=1 := by norm_num
+  rw [hh] at J
   linear_combination H-J
 
 /-- Exact rational gap in the reported Baker–Harman sieve constants. -/
