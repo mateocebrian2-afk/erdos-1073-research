@@ -61,6 +61,30 @@ a p-smooth modulus of size <= W^gamma and adjusting its residue
 to W; the CRT proof is unchanged. The requirement log D<=gamma log F
 is important.
 
+## Stronger corollary: retain the entire odd part of the factorial
+
+The fixed-fraction modulus above can be drastically strengthened.
+Let j=ceil(log_2 p)^2 (the square of the ceiling), and use
+D'=F/2^j. For all sufficiently large p, j<=v_2(F), since
+v_2(F)>=floor((p-1)/2). Use L'=2^floor(j/2).
+Then D' contains **every odd prime power in F, and all but j
+factors of 2**. In particular log D'=log F-O((log p)^2), and
+D' divides F. For 1<=t<=L' the modified values W+D't satisfy
+the exact factorial congruence p(W+D't)≡1 (mod D'), and
+0 < (D't)/W < p 2^(-ceil(j/2)).
+This relative difference decreases faster than any power of p.
+All primes in Q_p are again coprime to D'. The interval length
+L'=p^{omega(1)}, so the exact same factorial-moment/CRT proof applies.
+We obtain the identical 1/C and 1-1/C proportions despite retaining
+all the original congruences except O(log² p) bits at the prime 2.
+
+This version is especially useful as a barrier: retaining nearly
+the full factorial congruence modulus AND arbitrarily high polynomial
+relative precision does not determine the desired prime-divisor event.
+If one retained the *entire* F modulus and 0<m<F, then p m≡1
+mod F determines W uniquely. The missing 2-adic digits are thus a
+real information loss, not an actual change to W_p.
+
 ### Implication and limitation
 Neither the size of the Wilson quotient (even to relative error
 W^(alpha-1)) nor a large system of genuine factorial prime-power
@@ -86,8 +110,11 @@ exact values W_p across prime p, not just strengthening CRT data.
 The accompanying Lean file certifies the first two pointwise
 Bonferroni bounds and their finite sums using the kernel. The general
 CRT/Mertens limiting argument above is a written proof, not a Lean
-proof. The integer audit verifies exact residue-class counts and
-two-term inclusion-exclusion bounds for finite examples. All
+proof. The integer audits verify exact residue-class counts and
+two-term inclusion-exclusion bounds for both versions. The sharp audit
+checks 4,972 individual residue counts, 515,627 pair CRT classes and
+constructs both types of nearby values for every tested p for which
+2^j divides F. All
 conclusions about m_t are distinct from claims about W itself.
 
 Standard analytic input: Mertens' theorem
