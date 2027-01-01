@@ -28,12 +28,22 @@ theorem lowerTwo (z : ℕ) :
 
 theorem finiteUpper {ι : Type*} (s : Finset ι) (z : ι → ℕ) :
     (∑ i ∈ s, seen (z i)) ≤ ∑ i ∈ s, (z i : ℤ) := by
-  exact Finset.sum_le_sum (fun i _ => upperOne (z i))
+  classical
+  induction s using Finset.induction_on with
+  | empty => simp
+  | @insert a s ha ih =>
+    simp only [Finset.sum_insert ha]
+    exact add_le_add (upperOne (z a)) ih
 
 theorem finiteLower {ι : Type*} (s : Finset ι) (z : ι → ℕ) :
     (∑ i ∈ s, (2 * (z i : ℤ) - (z i : ℤ) * ((z i : ℤ) - 1))) ≤
       ∑ i ∈ s, 2 * seen (z i) := by
-  exact Finset.sum_le_sum (fun i _ => lowerTwo (z i))
+  classical
+  induction s using Finset.induction_on with
+  | empty => simp
+  | @insert a s ha ih =>
+    simp only [Finset.sum_insert ha]
+    exact add_le_add (lowerTwo (z a)) ih
 
 #print axioms upperOne
 #print axioms lowerTwo
