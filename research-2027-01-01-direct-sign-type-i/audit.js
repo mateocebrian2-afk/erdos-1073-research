@@ -53,4 +53,24 @@ for(let q of P.filter(x=>x>7&&x%4===3)){
  }
  qcases++;
 }
-console.log(JSON.stringify({qcases,vchecks,wchecks,pairs,hits,neg,ratios},null,2));
+
+let bilinearChecks=0;
+for(let q of P.filter(x=>x>=31&&x<=131)){
+ const f=[1];for(let n=1;n<q;n++)f.push(f[n-1]*n%q);
+ for(let t1=1;t1<=7;t1++)for(let t2=t1+1;t2<=8;t2++)for(let h=1;h<=4;h++){
+   if(h*t2>=q)continue;
+   const roots=t=>new Set(Array.from({length:h*t},(_,j)=>(q-j*powmod(t,q-2,q)%q)%q));
+   const R1=roots(t1),R2=roots(t2);
+   assert.equal(R1.size,h*t1);assert.equal(R2.size,h*t2);
+   assert([...R2].some(x=>!R1.has(x)));
+   for(let d=1;d<=7;d++){
+     if((d+h)*t2-1>=q)continue;
+     let B1=1,B2=1;for(let j=0;j<h*t1;j++)B1=B1*(d*t1+j)%q;
+     for(let j=0;j<h*t2;j++)B2=B2*(d*t2+j)%q;
+     let lhs=f[(d+h)*t1-1]*powmod(f[(d+h)*t2-1],q-2,q)%q;
+     lhs=lhs*f[d*t2-1]%q*powmod(f[d*t1-1],q-2,q)%q;
+     assert.equal(lhs,B1*powmod(B2,q-2,q)%q);bilinearChecks++;
+   }
+ }
+}
+console.log(JSON.stringify({qcases,vchecks,wchecks,pairs,hits,neg,ratios,bilinearChecks},null,2));
