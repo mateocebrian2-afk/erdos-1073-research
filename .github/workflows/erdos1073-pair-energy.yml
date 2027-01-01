@@ -31,6 +31,7 @@ jobs:
           lean PairEnergy1073.lean | tee lean-ci.log
           ! grep -E 'sorryAx|declaration uses .sorry.|error:' lean-ci.log
           grep 'PairEnergy1073.triangle_energy.*depends on axioms' lean-ci.log
+          grep 'PairEnergy1073.triangle_cycle.*depends on axioms' lean-ci.log
           grep 'PairEnergy1073.pair_inherits_witness.*depends on axioms' lean-ci.log
       - uses: actions/upload-artifact@v4
         if: always()

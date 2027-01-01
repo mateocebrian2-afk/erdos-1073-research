@@ -29,7 +29,16 @@ theorem triangle_energy {ι : Type*} (s : Finset ι) (w : ι → ι → ℝ) :
   classical
   have houter := Finset.sum_mul_sq_le_sq_mul_sq (s.product s)
     (fun ij => w ij.1 ij.2) (fun ij => D ij.1 ij.2)
-  simp only [Finset.sum_product] at houter
+  have h1 : (∑ ij ∈ s.product s, w ij.1 ij.2 * D ij.1 ij.2) =
+      (∑ i ∈ s, ∑ j ∈ s, w i j * D i j) :=
+    Finset.sum_product s s (fun ij => w ij.1 ij.2 * D ij.1 ij.2)
+  have h2 : (∑ ij ∈ s.product s, (w ij.1 ij.2)^2) =
+      (∑ i ∈ s, ∑ j ∈ s, (w i j)^2) :=
+    Finset.sum_product s s (fun ij => (w ij.1 ij.2)^2)
+  have h3 : (∑ ij ∈ s.product s, (D ij.1 ij.2)^2) =
+      (∑ i ∈ s, ∑ j ∈ s, (D i j)^2) :=
+    Finset.sum_product s s (fun ij => (D ij.1 ij.2)^2)
+  rw [h1, h2, h3] at houter
   change (∑ i ∈ s, ∑ j ∈ s, w i j * D i j)^2 ≤
     S * (∑ i ∈ s, ∑ j ∈ s, (D i j)^2) at houter
   change (∑ i ∈ s, ∑ j ∈ s, w i j * D i j)^2 ≤ S^3
@@ -38,11 +47,31 @@ theorem triangle_energy {ι : Type*} (s : Finset ι) (w : ι → ι → ℝ) :
     _ ≤ S * S^2 := mul_le_mul_of_nonneg_left hd hS
     _ = S^3 := by ring
 
+/-- Specialization to the cyclic triangle sum of a symmetric matrix. -/
+theorem triangle_cycle {ι : Type*} (s : Finset ι) (w : ι → ι → ℝ)
+    (hs : ∀ i j, w i j = w j i) :
+    (∑ i ∈ s, ∑ j ∈ s, ∑ k ∈ s, w i j * w j k * w k i)^2 ≤
+      (∑ i ∈ s, ∑ j ∈ s, (w i j)^2)^3 := by
+  have heq : (∑ i ∈ s, ∑ j ∈ s, ∑ k ∈ s, w i j * w j k * w k i) =
+      (∑ i ∈ s, ∑ j ∈ s, w i j * (∑ k ∈ s, w i k * w j k)) := by
+    apply Finset.sum_congr rfl
+    intro i hi
+    apply Finset.sum_congr rfl
+    intro j hj
+    rw [Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro k hk
+    rw [hs k i]
+    ring
+  rw [heq]
+  exact triangle_energy s w
+
 /-- Divisibility closure for every pair of prime-factor occurrences. -/
 theorem pair_inherits_witness (u p q n : ℕ)
     (hu : u ∣ n.factorial + 1) (hpq : p*q ∣ u) :
     p*q ∣ n.factorial + 1 := dvd_trans hpq hu
 
 #print axioms triangle_energy
+#print axioms triangle_cycle
 #print axioms pair_inherits_witness
 end PairEnergy1073
