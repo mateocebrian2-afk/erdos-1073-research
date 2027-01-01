@@ -2,8 +2,7 @@
 
 Erdős #1073 — follow-up to PR #45. This removes the Goldbach
 pair restriction entirely, increases the principal reference,
-and proves a uniform factorial Type I estimate for progressions
-of indices. It does NOT prove the signed aggregate or solve #1073.
+and proves uniform factorial Type I and unbalanced Type II estimates. It does NOT prove the signed aggregate or solve #1073.
 
 ## 1. Keep the actual sign instead of requiring a reflected prime
 
@@ -148,9 +147,41 @@ Vaughan decomposition of a von Mangoldt-weighted sum
 Σ_{n∈(X/2,X]} Λ(n) chi((n−1)!) (with the parameter product
 chosen below X^(1/4−delta)). We do not claim a prime-sum bound.
 
-### Explicit remaining Type II problem
+### A genuine partial Type II saving
 
-The remaining bilinear terms have shape
+We can also treat the unbalanced Type II range. Suppose DM≍X,
+both D,M grow at least as a fixed power of X, and one factor,
+say M, satisfies M≤X^(1/4−delta). With coefficients
+|alpha_d|, |beta_t|≤X^{o(1)}, consider
+ B=Σ_{d∼D} alpha_d Σ_{t∼M, X/2<dt≤X} beta_t chi((dt−1)!).
+
+Cauchy–Schwarz in d yields, up to X^{o(1)} factors,
+ |B|² ≪ D (DM+Σ_{t1≠t2∼M}|C_{t1,t2}|),
+where C is the sum over the intersection interval of permitted
+d of chi((dt1−1)!/(dt2−1)!). On shifting d by h within this
+interval, the character argument becomes the rational function
+ prod_{j=0}^{ht1−1}(dt1+j) / prod_{j=0}^{ht2−1}(dt2+j).
+Each polynomial has distinct roots modulo q because ht_i<q
+and t_i<q. Since t1≠t2 and h>0, the root-set cardinalities
+ht1, ht2 are different. After common roots cancel there is
+still at least one simple zero or pole. Hence the rational
+function is not a constant times a power of order ord(chi).
+Weil and interval completion give O(h M sqrt(q) log q)
+for each shift. Exactly the same differencing argument as
+(1) yields, uniformly over the intersection interval,
+ |C_{t1,t2}| ≪ D^(3/4) M^(1/4) q^(1/8) (log q)^(1/4)
+               ≪ D X^(−delta/2) (log X)^(1/4),
+since DM≍X and q≍X. Therefore
+ |B|² ≪ X^{2+o(1)}(1/M+X^(−delta/2)).
+If M≥X^sigma for some fixed sigma>0 this yields a genuine
+power-saving Type II bound, with exponent saving
+min(sigma/2,delta/4) up to X^{o(1)}.
+By switching variables it also holds when D is the small factor.
+This does not require the inner bilinear weights to be constant.
+
+### Explicit remaining balanced Type II problem
+
+The genuinely remaining bilinear terms (both factors larger than X^(1/4−delta)) have shape
   Σ_{d∼D} alpha_d Σ_{t∼M} beta_t chi((dt−1)!),
 with both factors moderately large. Cauchy in one variable
 leads to correlations
@@ -162,7 +193,7 @@ The degree can now be of order h(t_1+t_2), far larger than
 the useful Type I degree when the t_i are large; cancellations
 and nondegeneracy need separate treatment. Merely applying
 the above Weil bound with a large degree provides no sufficient
-bilinear estimate. No Type II saving is asserted here.
+bilinear estimate. No saving for that balanced Type II range is asserted here.
 
 Even a prime-weighted *individual* character saving would
 not by itself settle the signed aggregate (the principal
