@@ -1,6 +1,6 @@
 # Erdős 1073: reduction to the two-prime layer, with the same growth exponent
 
-**Status:** unconditional reduction, not a resolution of the Erdős question. The decisive asymptotic estimate for the two-prime layer is still open. No random-residue or class-number hypothesis is used.
+**Status:** consolidation and independent Lean verification of a reduction already recorded in our [PR #16](https://github.com/mateocebrian2-afk/erdos-1073-research/pull/16) (26 December 2026), not a newly discovered reduction or resolution of the Erdős question. The decisive asymptotic estimate for the two-prime layer is still open. No random-residue or class-number hypothesis is used.
 
 ## 1. Statement
 
