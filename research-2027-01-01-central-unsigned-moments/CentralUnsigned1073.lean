@@ -14,8 +14,10 @@ theorem midpointOne (q m : ℕ) [Fact q.Prime] (hq : q=2*m+1) (hm : Odd m) :
   rw [←pow_two] at H
   obtain ⟨j,hj⟩ := hm
   have he : m+1=2*(j+1) := by omega
-  rw [he,pow_mul] at H
-  norm_num at H
+  have hone : (-1:ZMod q)^(m+1)=1 := by
+    rw [he,pow_mul]
+    norm_num
+  rw [hone] at H
   exact H
 
 theorem centralSquare (q m k : ℕ) [Fact q.Prime]
@@ -48,7 +50,6 @@ theorem oddTailModTwo (i d : ℕ) : oddTail i d % 2 = 1 := by
     rw [oddTail,Nat.mul_mod,ih]
     have h : (2*(i+d)+1)%2=1 := by omega
     rw [h]
-    decide
 
 theorem powerTwoModTwo (d : ℕ) (hd : 0<d) : (2:ℕ)^d % 2 = 0 := by
   cases d with
