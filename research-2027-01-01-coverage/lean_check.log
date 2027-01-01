@@ -1,0 +1,2 @@
+'DistinctCoverage1073.coverageSurplus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctCoverage1073.coverageBound' depends on axioms: [propext, Classical.choice, Quot.sound]
