@@ -30,8 +30,10 @@ theorem weightedEven {ι : Type*} [DecidableEq ι] (g : ι→ι)
       have hgx : g x∈T.erase x := Finset.mem_erase.mpr ⟨hNo x hx,hMap x hx⟩
       have hc1 := Finset.card_erase_of_mem hx
       have hc2 := Finset.card_erase_of_mem hgx
+      have hpos : 0<T.card := Finset.card_pos.mpr ⟨x,hx⟩
       have hlt : U.card<n := by
-        dsimp [U]
+        change ((T.erase x).erase (g x)).card<n
+        rw [hc2,hc1,hn]
         omega
       have hUMap : ∀ y∈U, g y∈U := by
         intro y hy
@@ -103,19 +105,19 @@ theorem supportParity {G : Type*} [Group G] [Fintype G] [DecidableEq G]
     (Finset.univ.filter (fun a : G => 0<f a)).card%2 =
       if 0<f 1 then 1 else 0 := by
   have H := inversionParity hfix (fun a => if 0<f a then 1 else 0)
-    (fun a => by rw [hf a])
+    (fun a => by change (if 0<f a⁻¹ then (1:ℕ) else 0) = (if 0<f a then 1 else 0); rw [hf a])
   have he : (Finset.univ.filter (fun a : G => 0<f a)).card =
       ∑ a : G, (if 0<f a then (1:ℕ) else 0) := by
     rw [Finset.card_eq_sum_ones,Finset.sum_filter]
   rw [he,H]
-  split <;> simp_all
+  split <;> decide
 
 theorem histogramParity {G : Type*} [Group G] [Fintype G] [DecidableEq G]
     (hfix : ∀ a : G, a⁻¹=a → a=1) (f : G→ℕ) (hf : ∀ a, f a⁻¹=f a) (j : ℕ) :
     (Finset.univ.filter (fun a : G => f a=j)).card%2 =
       if f 1=j then 1 else 0 := by
   have H := inversionParity hfix (fun a => if f a=j then 1 else 0)
-    (fun a => by rw [hf a])
+    (fun a => by change (if f a⁻¹=j then (1:ℕ) else 0) = (if f a=j then 1 else 0); rw [hf a])
   have he : (Finset.univ.filter (fun a : G => f a=j)).card =
       ∑ a : G, (if f a=j then (1:ℕ) else 0) := by
     rw [Finset.card_eq_sum_ones,Finset.sum_filter]
@@ -126,14 +128,14 @@ theorem histogramParity {G : Type*} [Group G] [Fintype G] [DecidableEq G]
 theorem binomialParity {G : Type*} [Group G] [Fintype G] [DecidableEq G]
     (hfix : ∀ a : G, a⁻¹=a → a=1) (f : G→ℕ) (hf : ∀ a, f a⁻¹=f a) (j : ℕ) :
     (∑ a : G, (f a).choose j)%2=((f 1).choose j)%2 :=
-  inversionParity hfix (fun a => (f a).choose j) (fun a => by rw [hf a])
+  inversionParity hfix (fun a => (f a).choose j) (fun a => by change (f a⁻¹).choose j=(f a).choose j; rw [hf a])
 
 theorem chooseTwoParity (P : ℕ) : ((2*P).choose 2)%2=P%2 := by
   by_cases h : P=0
   · simp [h]
-  · have H := Nat.two_mul_choose_two (2*P)
-    rw [show 2*P*(2*P-1)=2*(P*(2*P-1)) by ring] at H
-    have hh : (2*P).choose 2=P*(2*P-1) := by omega
+  · have hh : (2*P).choose 2=P*(2*P-1) := by
+      rw [Nat.choose_two_right,show 2*P*(2*P-1)=(P*(2*P-1))*2 by ring]
+      omega
     have ho : (2*P-1)%2=1 := by omega
     rw [hh,Nat.mul_mod,ho]
     simp
