@@ -30,7 +30,7 @@ jobs:
         run: |
           set -euo pipefail
           cd /tmp/mathlib
-          lake exe cache get Mathlib/Data/Nat/Prime/Basic.lean Mathlib/Data/Finset/Prod.lean Mathlib/Data/Finset/Card.lean Mathlib/Algebra/BigOperators/Group/Finset/Sigma.lean Mathlib/Tactic/Ring.lean
+          lake exe cache get Mathlib/Data/Nat/Prime/Basic.lean Mathlib/Data/Finset/Prod.lean Mathlib/Data/Finset/Card.lean Mathlib/Algebra/BigOperators/Group/Finset/Sigma.lean Mathlib/Algebra/Order/BigOperators/Group/Finset.lean Mathlib/Tactic/Ring.lean
           export LEAN_PATH="$(lake env printenv LEAN_PATH)"
           cd "$GITHUB_WORKSPACE/research-2027-01-01-matching-surplus"
           lean MatchingSurplus1073.lean | tee lean-ci.log

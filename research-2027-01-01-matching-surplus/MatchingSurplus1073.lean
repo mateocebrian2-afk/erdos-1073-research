@@ -2,6 +2,7 @@ import Mathlib.Data.Nat.Prime.Basic
 import Mathlib.Data.Finset.Prod
 import Mathlib.Data.Finset.Card
 import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Tactic.Ring
 
 open scoped BigOperators
@@ -50,11 +51,11 @@ theorem matchedRows (M : Finset ℕ) (neighbors : ℕ → Finset ℕ)
     (hinj : Set.InjOn anchor (↑M : Set ℕ))
     (hp : ∀ n∈M, ∀ p∈neighbors n, p.Prime)
     (hB : ∀ n∈M, ∀ p∈neighbors n, ∀ q∈neighbors n, p≠q → p*q∈B) :
-    (∑ n∈M, (neighbors n).card-1) ≤ 2*B.card := by
+    (∑ n∈M, ((neighbors n).card-1)) ≤ 2*B.card := by
   let S := M.sigma (fun n => (neighbors n).erase (anchor n))
   let f : (Σ _ : ℕ, ℕ) → ℕ×ℕ := fun x => (anchor x.1,x.2)
   let E := S.image f
-  have hc : S.card = ∑ n∈M, (neighbors n).card-1 := by
+  have hc : S.card = ∑ n∈M, ((neighbors n).card-1) := by
     dsimp [S]
     rw [Finset.card_sigma]
     exact Finset.sum_congr rfl fun n hn => Finset.card_erase_of_mem (ha n hn)
