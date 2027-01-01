@@ -106,6 +106,39 @@ joint residue vectors. This is within one logarithmic factor of
 the number of available prime anchors. It does not improve the
 lower bound on the mass at any prescribed joint residue.
 
+## Almost injective exact joint residue maps inside the target factor band
+
+The same proof works with any finite band of Q primes all larger
+than X: only the inequality r_{n,m}≤|n−m| was used. In particular
+take q in (Y,2Y] with Y=c X^C, fixed c>0 and C>1.
+For the prime anchors of the preceding section, use a single
+block H=N if Q≥N (true for large X). Without any Cauchy loss,
+the exact collision expectation satisfies
+
+K ≤ E_{qtuple} E(qtuple) ≤ K+K(K−1)(X/Q)^k,
+
+where K is the prime anchor count. Since Q≫X^C/log X, the surplus
+divided by K is O(X^{1−k(C−1)} (log X)^{k−1}), which tends to
+zero whenever C>1+1/k. If D(qtuple) is the distinct vector count,
+then K−D(qtuple)≤(E(qtuple)−K)/2, because for each fibre of
+size u≥1, u(u−1)≥2(u−1). Thus for a proportion 1−o(1) of
+ordered prime tuples, D=(1−o(1))K.
+
+**Concrete target-band corollary.** For C=3/2, c=1/8, k=3,
+every prime q in the band (X^{3/2}/8, X^{3/2}/4] lies in
+(p,p^{3/2}] for any prime anchor p=n+1 in [X/2,X], for
+all sufficiently large X. Here Q≫X^{3/2}/log X and
+
+E_{qtuple}[E(qtuple)−K] ≪ X^{1/2} log X.
+
+By Markov, except for O(X^{-1/4} log X) of the ordered distinct
+prime triples in this band, at most O(X^{3/4}) anchors are lost
+to collisions. Hence the real joint residue map is almost
+injective on the prime anchors in precisely the polynomial
+factor band relevant to the cofactor attack. It is still possible
+that (-1,-1,-1) is absent from every such tuple, and a fortiori
+this does not prove a positive abundance of semiprime witnesses.
+
 ## Scope of classical inputs and exact remaining obstruction
 Garaev–Luca–Shparlinski (2004/2005), Theorem 1,
 https://arxiv.org/abs/math/0403422, obtains individual character
